@@ -1,6 +1,8 @@
 // Texts of the presentation page (/story)
 export default {
   en: {
+    open: 'Setu in 2 minutes',
+    openShort: '2 min',
     next: 'Next',
     back: 'Back',
     again: 'Start again',
@@ -100,6 +102,8 @@ export default {
     },
   },
   bn: {
+    open: '২ মিনিটে সেতু',
+    openShort: '২ মিনিট',
     next: 'পরের ধাপ',
     back: 'আগের ধাপ',
     again: 'আবার শুরু করুন',

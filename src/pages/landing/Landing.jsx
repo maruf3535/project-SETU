@@ -14,6 +14,7 @@ import {
   Medal,
   Pencil,
   Phone,
+  Play,
   Scale,
   ShieldCheck,
   Store,
@@ -94,9 +95,19 @@ function Header() {
         <span className="hidden sm:block">
           <ThemeToggle />
         </span>
+        {/* The quickest way to understand Setu, so it is the one filled button up here */}
+        <Link
+          to="/story"
+          aria-label={t('story.open')}
+          className="inline-flex min-h-10 items-center gap-2 rounded-full bg-accent px-3.5 text-sm font-semibold whitespace-nowrap text-accent-ink ring-4 ring-accent/25 transition-transform hover:-translate-y-px sm:px-4"
+        >
+          <Play className="size-4 fill-current" aria-hidden="true" />
+          <span className="max-sm:hidden">{t('story.open')}</span>
+          <span className="sm:hidden">{t('story.openShort')}</span>
+        </Link>
         <Link
           to="/welcome"
-          className="hidden rounded-full bg-accent px-4 py-2 text-sm font-semibold whitespace-nowrap text-accent-ink transition-transform hover:-translate-y-px sm:inline-block"
+          className="hidden min-h-10 items-center rounded-full border border-brand-ink/30 px-4 text-sm font-semibold whitespace-nowrap text-brand-ink transition-colors hover:bg-brand-ink/10 md:inline-flex"
         >
           {t('landing.nav.demo')}
         </Link>
