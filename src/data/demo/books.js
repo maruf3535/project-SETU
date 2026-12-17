@@ -110,6 +110,84 @@ export const books = [
       { en: 'C and HTML practice sets', bn: 'সি ও এইচটিএমএল অনুশীলনী' },
     ],
   },
+  {
+    id: 'bk-medical', publisherId: 'alokito', publisher: 'Alokito Publications', level: 'admission',
+    title: { en: 'Medical Admission Timed Sets', bn: 'মেডিকেল ভর্তি সময়ভিত্তিক সেট' },
+    cls: { en: 'Medical · Dental', bn: 'মেডিকেল · ডেন্টাল' }, subject: 'all',
+    price: 190, pages: 420, syllabus: 2026, rating: 4.5, readers: 1450, sold: 0, status: 'live', cover: 'teal',
+    about: { en: '40 timed sets of 100 questions in the pattern of the medical admission test.', bn: 'মেডিকেল ভর্তি পরীক্ষার ধাঁচে ১০০ প্রশ্নের ৪০টি সময়ভিত্তিক সেট।' },
+    inside: [
+      { en: '40 timed sets', bn: '৪০টি সময়ভিত্তিক সেট' },
+      { en: 'Weak-chapter checklist', bn: 'দুর্বল অধ্যায়ের চেকলিস্ট' },
+    ],
+  },
+  {
+    id: 'bk-ssc-revision', publisherId: 'gyankosh', publisher: 'Gyankosh Prokash', level: 'school',
+    title: { en: 'SSC Final Revision, all subjects', bn: 'এসএসসি চূড়ান্ত রিভিশন, সব বিষয়' },
+    cls: { en: 'Class 10', bn: '১০ম শ্রেণি' }, subject: 'all',
+    price: 140, pages: 380, syllabus: 2026, rating: 4.5, readers: 1080, sold: 0, status: 'live', cover: 'teal',
+    about: { en: 'One short chapter per subject for the last 60 days before the exam, with a daily plan.', bn: 'পরীক্ষার আগের শেষ ৬০ দিনের জন্য প্রতি বিষয়ের ছোট অধ্যায় ও দৈনিক পরিকল্পনা।' },
+    inside: [
+      { en: '60-day plan', bn: '৬০ দিনের পরিকল্পনা' },
+      { en: 'Ten model tests', bn: '১০টি মডেল টেস্ট' },
+    ],
+  },
+  {
+    id: 'bk-data-structures', publisherId: 'shikkhalok', publisher: 'Shikkhalok Publishers', level: 'university',
+    title: { en: 'Data Structures in C, a Workbook', bn: 'সি-তে ডেটা স্ট্রাকচার ওয়ার্কবুক' },
+    cls: { en: 'CSE · 1st–2nd year', bn: 'সিএসই · ১ম–২য় বর্ষ' }, subject: 'algorithms',
+    price: 210, pages: 264, syllabus: 2026, rating: 4.6, readers: 720, sold: 0, status: 'live', cover: 'amber',
+    about: { en: 'Lists, trees, heaps and hashing with drawings and short C programs.', bn: 'চিত্র ও ছোট সি প্রোগ্রামসহ লিস্ট, ট্রি, হিপ ও হ্যাশিং।' },
+    inside: [
+      { en: '90 short programs', bn: '৯০টি ছোট প্রোগ্রাম' },
+      { en: 'Lab tasks with answers', bn: 'উত্তরসহ ল্যাবের কাজ' },
+    ],
+  },
+  {
+    id: 'bk-hsc-bangla', publisherId: 'gyankosh', publisher: 'Gyankosh Prokash', level: 'college',
+    title: { en: 'HSC Bangla Literature Companion', bn: 'এইচএসসি বাংলা সাহিত্য সহচর' },
+    cls: { en: 'Class 11–12', bn: 'একাদশ–দ্বাদশ শ্রেণি' }, subject: 'bangla',
+    price: 130, pages: 300, syllabus: 2026, rating: 4.4, readers: 880, sold: 0, status: 'live', cover: 'mist',
+    about: { en: 'Summaries, word meanings and model creative answers for every text.', bn: 'প্রতিটি পাঠের সারাংশ, শব্দার্থ ও নমুনা সৃজনশীল উত্তর।' },
+    inside: [
+      { en: 'All prose and poems', bn: 'সব গদ্য ও কবিতা' },
+      { en: '80 model answers', bn: '৮০টি নমুনা উত্তর' },
+    ],
+  },
+  {
+    id: 'bk-ssc-ict', publisherId: 'shikkhalok', publisher: 'Shikkhalok Publishers', level: 'school',
+    title: { en: 'SSC ICT with Pictures', bn: 'ছবিতে এসএসসি আইসিটি' },
+    cls: { en: 'Class 9–10', bn: '৯ম–১০ম শ্রেণি' }, subject: 'ict',
+    price: 85, pages: 180, syllabus: 2026, rating: 0, readers: 0, sold: 0, status: 'review', cover: 'teal',
+    about: { en: 'Short lessons on spreadsheets, safety and basic programming.', bn: 'স্প্রেডশিট, নিরাপত্তা ও প্রাথমিক প্রোগ্রামিংয়ের ছোট পাঠ।' },
+    inside: [
+      { en: '6 chapters', bn: '৬টি অধ্যায়' },
+      { en: 'Practice screens in colour', bn: 'রঙিন অনুশীলনী স্ক্রিন' },
+    ],
+  },
+  {
+    id: 'bk-hsc-bio', publisherId: 'alokito', publisher: 'Alokito Publications', level: 'college',
+    title: { en: 'HSC Biology Diagram Book', bn: 'এইচএসসি জীববিজ্ঞান চিত্র বই' },
+    cls: { en: 'Class 11–12', bn: 'একাদশ–দ্বাদশ শ্রেণি' }, subject: 'biology',
+    price: 140, pages: 220, syllabus: 2026, rating: 0, readers: 0, sold: 0, status: 'review', cover: 'amber',
+    about: { en: '150 labelled diagrams with the questions boards ask about each one.', bn: '১৫০টি চিহ্নিত চিত্র ও প্রতিটি নিয়ে বোর্ডের প্রশ্ন।' },
+    inside: [
+      { en: '150 labelled diagrams', bn: '১৫০টি চিহ্নিত চিত্র' },
+      { en: 'Board questions per diagram', bn: 'চিত্রভিত্তিক বোর্ড প্রশ্ন' },
+    ],
+  },
+  {
+    id: 'bk-os', publisherId: 'brightpage', publisher: 'Brightpage Publications', level: 'university',
+    title: { en: 'Operating Systems Short Notes', bn: 'অপারেটিং সিস্টেম সংক্ষিপ্ত নোট' },
+    cls: { en: 'CSE · 3rd year', bn: 'সিএসই · ৩য় বর্ষ' }, subject: 'ict',
+    price: 160, pages: 150, syllabus: 2026, rating: 0, readers: 0, sold: 0, status: 'fix', cover: 'mist',
+    reviewNote: { en: 'Chapter 5 has no source for its diagrams. Add credits or redraw them.', bn: 'অধ্যায় ৫-এর চিত্রের উৎস দেওয়া নেই। উৎস লিখুন বা নতুন করে আঁকুন।' },
+    about: { en: 'Scheduling, memory and files explained in short sections.', bn: 'শিডিউলিং, মেমরি ও ফাইল সিস্টেমের সংক্ষিপ্ত ব্যাখ্যা।' },
+    inside: [
+      { en: '8 short chapters', bn: '৮টি ছোট অধ্যায়' },
+      { en: 'Worked timelines', bn: 'সমাধানকৃত টাইমলাইন' },
+    ],
+  },
 ]
 
 export const SAMPLE_PAGES = 12

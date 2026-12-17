@@ -1,12 +1,14 @@
 import { BadgeCheck, Check, MapPin, RotateCcw, Search, Send, SlidersHorizontal, Star } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import Avatar from '../../components/Avatar'
+import ClosestNote from '../../components/ClosestNote'
 import { buttonStyles, Dialog, inputStyles, Panel, SkillChip } from '../../components/ui'
 import { SKILLS } from '../../data/demo/challenges'
 import { students as seedStudents } from '../../data/demo/talent'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useDemo } from '../../store/DemoStore'
 import PublicProfileLink from '../../components/PublicProfileLink'
+import { matchOrClosest } from '../../utils/closest'
 
 const DIVISIONS = ['dhaka', 'chattogram', 'rajshahi', 'khulna', 'barishal', 'sylhet', 'rangpur', 'mymensingh']
 const LEVELS = ['school', 'college', 'university']
@@ -52,23 +54,23 @@ export default function FindStudents({ topics, onInvite }) {
   const years = [...new Set(pool.filter((s) => !f.level || s.level === f.level).map((s) => s.year).filter(Boolean))].sort((a, b) => a - b)
 
   const q = f.query.trim().toLowerCase()
-  const results = pool
-    .map((s) => ({ student: s, match: skillMatch(s, f.skills, f.verifiedOnly) }))
-    .filter(({ student: s, match }) => {
-      if (q && ![s.name, s.university, s.field ?? ''].some((x) => x.toLowerCase().includes(q))) return false
-      if (f.skills.length && match === 0) return false
-      if (f.division && s.division !== f.division) return false
-      if (f.district && s.district !== f.district) return false
-      if (f.institution && s.university !== f.institution) return false
-      if (f.level && s.level !== f.level) return false
-      if (f.field && s.field !== f.field) return false
-      if (f.year && String(s.year) !== f.year) return false
-      if (s.rating < f.minRating) return false
-      if (s.completed < f.minWork) return false
-      if (f.availableOnly && s.available === false) return false
-      return true
-    })
-    .sort((a, b) => {
+  const { shown, exact, closest } = matchOrClosest(
+    pool.map((s) => ({ student: s, match: skillMatch(s, f.skills, f.verifiedOnly) })),
+    [
+      f.skills.length && ((x) => x.match > 0),
+      f.division && ((x) => x.student.division === f.division),
+      f.district && ((x) => x.student.district === f.district),
+      f.institution && ((x) => x.student.university === f.institution),
+      f.level && ((x) => x.student.level === f.level),
+      f.field && ((x) => x.student.field === f.field),
+      f.year && ((x) => String(x.student.year) === f.year),
+      f.minRating && ((x) => x.student.rating >= f.minRating),
+      f.minWork && ((x) => x.student.completed >= f.minWork),
+      f.availableOnly && ((x) => x.student.available !== false),
+    ].filter(Boolean),
+    [({ student: s }) => !q || [s.name, s.university, s.field ?? ''].some((x) => x.toLowerCase().includes(q))],
+  )
+  const results = shown.sort((a, b) => {
       if (f.sort === 'rating') return b.student.rating - a.student.rating
       if (f.sort === 'work') return b.student.completed - a.student.completed
       return (b.match ?? 0) - (a.match ?? 0) || b.student.rating - a.student.rating
@@ -85,7 +87,7 @@ export default function FindStudents({ topics, onInvite }) {
   return (
     <Panel
       title={t('teacher.find.title')}
-      action={<span className="text-sm text-ink-2 tabular-nums">{t('teacher.find.results', { n: num(results.length) })}</span>}
+      action={<span className="text-sm text-ink-2 tabular-nums">{t('teacher.find.results', { n: num(exact) })}</span>}
     >
       <div className="grid gap-4 border-b border-line p-5">
         <div className="flex flex-wrap gap-2">
@@ -210,6 +212,7 @@ export default function FindStudents({ topics, onInvite }) {
         )}
       </div>
 
+      {closest && <ClosestNote className="mx-5 mt-5" />}
       {results.length ? (
         <ul className="grid gap-3 p-5 md:grid-cols-2">
           {results.map(({ student: s, match }) => (

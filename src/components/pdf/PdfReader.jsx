@@ -26,7 +26,7 @@ function PageCanvas({ doc, number, width, className = '' }) {
       canvas.style.height = `${viewport.height / ratio}px`
       task = page.render({ canvas, canvasContext: canvas.getContext('2d'), viewport })
       task.promise.catch(() => {})
-    })
+    }).catch(() => {}) // the file was closed while its page was loading
     return () => {
       cancelled = true
       task?.cancel()
@@ -65,6 +65,8 @@ export default function PdfReader({ open, onClose, src, title, initialPage = 1, 
       .catch(() => !cancelled && setError(true))
     return () => {
       cancelled = true
+      // Drop the document first: pages of a destroyed one cannot be drawn when the reader opens again
+      setDoc(null)
       // Closing happens on the loading task; the document itself has no destroy()
       task?.destroy()
     }

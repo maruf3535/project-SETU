@@ -3,13 +3,14 @@ import bnBase from './bn'
 import enBase from './en'
 import account from './portals/account'
 import courses from './portals/courses'
+import filters from './portals/filters'
 import government from './portals/government'
 import publisher from './portals/publisher'
 import reviews from './portals/reviews'
 import teacher from './portals/teacher'
 
 // Portal text lives in its own file per portal, mounted under the portal's name (t('teacher.…'))
-const portalTexts = { account, teacher, government, publisher, reviews, courses }
+const portalTexts = { account, teacher, government, publisher, reviews, courses, filters }
 const en = { ...enBase, ...Object.fromEntries(Object.entries(portalTexts).map(([k, v]) => [k, v.en])) }
 const bn = { ...bnBase, ...Object.fromEntries(Object.entries(portalTexts).map(([k, v]) => [k, v.bn])) }
 const dictionaries = { en, bn }

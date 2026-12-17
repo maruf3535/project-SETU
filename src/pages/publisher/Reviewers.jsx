@@ -1,6 +1,7 @@
 import { Check, Megaphone, Send, ShieldAlert, Trophy, UserCheck, X } from 'lucide-react'
 import { useState } from 'react'
 import Avatar from '../../components/Avatar'
+import ClosestNote from '../../components/ClosestNote'
 import PublicProfileLink from '../../components/PublicProfileLink'
 import { usePasscode } from '../../components/Passcode'
 import { useToast } from '../../components/Toast'
@@ -12,6 +13,7 @@ import { useDemo } from '../../store/DemoStore'
 import { BookReviews, LevelBadge, PublicRankingLink, PublisherReviewActions } from '../reviews/components'
 import { QualificationNote } from '../reviews/ReviewerDesk'
 import { allReviewers, isBlocked, newId, nowIso, pagesNeeded, publisherRanking, qualification, reviewerInfo, reviewerStats } from '../reviews/reviewData'
+import { matchOrClosest } from '../../utils/closest'
 import { BookCover, useMyBooks } from './shared'
 
 const DIVISIONS = ['dhaka', 'chattogram', 'rajshahi', 'khulna', 'barishal', 'sylhet', 'rangpur', 'mymensingh']
@@ -128,9 +130,12 @@ export default function Reviewers() {
   const taken = new Set(copies.filter((c) => c.status !== 'declined').map((c) => c.reviewerId))
   const honorarium = reviewCalls.find((c) => c.bookId === book.id)?.honorarium ?? DEFAULT_HONORARIUM
 
-  const candidates = allReviewers(demo)
-    .map((info) => ({ info, q: qualification(info, book) }))
-    .filter(({ info, q }) => q && !taken.has(info.id) && (roleFilter === 'all' || info.role === roleFilter) && (!division || info.division === division))
+  const { shown: candidates, closest } = matchOrClosest(
+    allReviewers(demo).map((info) => ({ info, q: qualification(info, book) })),
+    [roleFilter !== 'all' && (({ info }) => info.role === roleFilter), division && (({ info }) => info.division === division)].filter(Boolean),
+    // Only qualified people without a copy can ever be invited
+    [({ info, q }) => q && !taken.has(info.id)],
+  )
 
   async function invite(info) {
     if (!(await confirmPasscode(t('passcode.actions.sendCopy', { title: L(book.title), name: info.name })))) return
@@ -227,7 +232,7 @@ export default function Reviewers() {
                   <ReviewerLine key={copy.id} info={info}>
                     <p className="mt-1 text-xs font-semibold">
                       {t(`reviews.pub.copyStatus.${copy.status}`)}
-                      {copy.status === 'reading' && <span className="font-normal text-ink-2"> · {t('reviews.desk.progress', { seen: num(copy.pagesSeen.length), need: num(need) })}</span>}
+                      {copy.status === 'reading' && <span className="font-normal text-ink-2"> · {t('reviews.desk.progress', { seen: num(Math.min(copy.pagesSeen.length, need)), need: num(need) })}</span>}
                     </p>
                   </ReviewerLine>
                 )
@@ -267,6 +272,7 @@ export default function Reviewers() {
           </label>
           <span className="text-sm text-ink-2">{t('reviews.pub.inviteHonorarium', { amount: money(honorarium) })}</span>
         </div>
+        {closest && <ClosestNote className="mx-5 mt-4" />}
         {candidates.length ? (
           <ul className="grid divide-y divide-line md:grid-cols-2 md:divide-y-0">
             {candidates.map(({ info, q }) => {

@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import mysql from 'mysql2/promise'
 import { config } from './config.js'
 import { seedRegistry } from './registry.js'
-import { seedSampleIfEmpty } from './sample.js'
+import { addMissingSample } from './sample.js'
 
 const folder = new URL('../migrations/', import.meta.url)
 
@@ -25,7 +25,7 @@ export async function migrate(log = console.log) {
       log(`Applied ${name}`)
     }
     await seedRegistry(db)
-    await seedSampleIfEmpty(db)
+    await addMissingSample(db)
   } finally {
     await db.end()
   }

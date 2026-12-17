@@ -1,4 +1,5 @@
 import { questionBank } from '../../data/demo/questions'
+import { moreQuestions } from '../../data/demo/questionsMore'
 import { studentLevels } from '../../data/demo/studentLevels'
 
 // Optional data modules: the extra subjects and the subject → chapter → topic catalog.
@@ -22,7 +23,7 @@ export function catalogFor(level) {
 export function questionsFor(level) {
   const meta = catalogModule.existingMeta ?? {}
   const base = questionBank[level].map((q) => ({ ...q, ...(meta[q.id] ?? {}) }))
-  return [...base, ...(extraModule.extraQuestions?.[level] ?? [])]
+  return [...base, ...(extraModule.extraQuestions?.[level] ?? []), ...moreQuestions[level]]
 }
 
 // Difficulty from the share of students who answered correctly

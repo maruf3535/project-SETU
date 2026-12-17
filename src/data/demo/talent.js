@@ -1,3 +1,5 @@
+import { moreStudents } from './talentMore.js'
+
 // Verified students in the talent pool. Any student with the skills can attempt a challenge, school to university.
 // Text fields that differ by language are { en, bn }.
 // Skill levels key into common.levels; divisions key into common.divisions.
@@ -220,4 +222,5 @@ export const students = [
       { title: { en: 'Low-cost soil moisture sensor', bn: 'স্বল্পমূল্যের মাটির আর্দ্রতা সেন্সর' }, kind: 'project', by: { en: 'Reviewed by mentor', bn: 'মেন্টর পর্যালোচিত' } },
     ],
   },
+  ...moreStudents,
 ]

@@ -3,6 +3,7 @@ import { useToast } from '../components/Toast'
 import { books } from '../data/demo/books'
 import { challenges } from '../data/demo/challenges'
 import { notes } from '../data/demo/notes'
+import { samplePortalState } from '../data/demo/portalState'
 import { initialsOf } from '../data/demo/profiles'
 import { projects } from '../data/demo/projects'
 import { bookReviews, reviewCalls, reviewCopies, reviewerCases } from '../data/demo/reviews'
@@ -15,7 +16,7 @@ import { useSession } from './Session'
 // Accounts, challenges, students and notes come from the server (see serverActions.js) and win over
 // the sample copies below. Everything else is still sample data kept in this browser, per account.
 // Bump the version whenever the seed data changes, so browsers drop their old copy
-const STORAGE_KEY = 'setu.demo.v7'
+const STORAGE_KEY = 'setu.demo.v8'
 
 function seed() {
   return structuredClone({
@@ -34,7 +35,7 @@ function seed() {
     sales: [],
     promotions: [],
     profiles: {},
-    portalState: {},
+    portalState: samplePortalState,
     seen: [],
     // What sample-only screens (book reviews) add to a student, on top of the server's record
     extras: {},
@@ -44,6 +45,7 @@ function seed() {
     freeCopies: [
       { studentId: 'st-rahim', bookId: 'bk-physics', from: 'Md. Kamrul Hasan', at: '2026-10-08' },
       { studentId: 'st-tasnim', bookId: 'bk-hsc-chem', from: 'Mymensingh Govt. College, Chemistry dept.', at: '2026-09-21' },
+      { studentId: 'st-nusrat', bookId: 'bk-algo', from: 'Dr. Mahbubur Rahman', at: '2026-09-12' },
     ],
     // Last page read per `${studentId}:${bookId}`: { page, pages, at }
     reading: {},

@@ -5,7 +5,7 @@ import { assignments, courses, enrollments, ratings, watched } from '../data/dem
 // Courses and video lectures keep their own browser-only store, next to the shared demo store.
 // Reward points still live in the demo store: a points purchase also dispatches addPoints there.
 // Bump the version whenever the seed data changes, so browsers drop their old copy
-const STORAGE_KEY = 'setu.courses.v2'
+const STORAGE_KEY = 'setu.courses.v3'
 
 function seed() {
   return structuredClone({

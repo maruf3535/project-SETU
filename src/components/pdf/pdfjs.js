@@ -1,7 +1,8 @@
-// pdf.js is large, so it loads only when something first needs it
+// pdf.js is large, so it loads only when something first needs it.
+// The legacy build also runs in browsers a year or more old; the modern one stops there with "could not be opened".
 let pdfjsPromise = null
 export function loadPdfjs() {
-  pdfjsPromise ??= Promise.all([import('pdfjs-dist'), import('pdfjs-dist/build/pdf.worker.min.mjs?url')]).then(([lib, worker]) => {
+  pdfjsPromise ??= Promise.all([import('pdfjs-dist/legacy/build/pdf.mjs'), import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url')]).then(([lib, worker]) => {
     lib.GlobalWorkerOptions.workerSrc = worker.default
     return lib
   })

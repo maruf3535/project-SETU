@@ -1,8 +1,10 @@
 import { Bookmark, Check, RotateCcw, Search, SlidersHorizontal, Sparkles } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import ClosestNote from '../../components/ClosestNote'
 import { inputStyles, PageIntro } from '../../components/ui'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useCurrentStudent, useDemo } from '../../store/DemoStore'
+import { matchOrClosest } from '../../utils/closest'
 import { boards, catalogFor, difficultyOf, questionsFor } from './questionPool'
 
 const TYPES = ['all', 'mcq', 'creative']
@@ -136,17 +138,19 @@ function LearnLevel({ level }) {
   const yearOptions = [...new Set(inSubject.map((q) => q.year).filter(Boolean))].sort((a, b) => b - a)
 
   const q = f.query.trim().toLowerCase()
-  const shown = inSubject.filter((item) => {
-    if (f.chapters.length && !f.chapters.includes(item.chapter)) return false
-    if (f.topics.length && !f.topics.includes(item.topic)) return false
-    if (f.type !== 'all' && item.type !== f.type) return false
-    if (f.board && item.board !== f.board) return false
-    if (f.year && String(item.year) !== f.year) return false
-    if (f.difficulty !== 'all' && difficultyOf(item) !== f.difficulty) return false
-    if (f.savedOnly && !savedIds.includes(item.id)) return false
-    if (q && ![L(item.q), ...(item.options ?? []).map((o) => L(o))].some((text) => text.toLowerCase().includes(q))) return false
-    return true
-  })
+  const checks = [
+    f.chapters.length && ((item) => f.chapters.includes(item.chapter)),
+    f.topics.length && ((item) => f.topics.includes(item.topic)),
+    f.type !== 'all' && ((item) => item.type === f.type),
+    f.board && ((item) => item.board === f.board),
+    f.year && ((item) => String(item.year) === f.year),
+    f.difficulty !== 'all' && ((item) => difficultyOf(item) === f.difficulty),
+  ].filter(Boolean)
+  // Saved questions and a typed search are never loosened
+  const { shown, exact, closest } = matchOrClosest(inSubject, checks, [
+    (item) => !f.savedOnly || savedIds.includes(item.id),
+    (item) => !q || [L(item.q), ...(item.options ?? []).map((o) => L(o))].some((text) => text.toLowerCase().includes(q)),
+  ])
 
   function chooseSubject(value) {
     setSubject(value)
@@ -228,7 +232,7 @@ function LearnLevel({ level }) {
             {activeMore > 0 && <span className="rounded-full bg-accent px-1.5 text-xs text-accent-ink tabular-nums">{num(activeMore)}</span>}
           </button>
           <div className="flex items-center gap-4">
-            <span className="text-sm text-ink-2 tabular-nums">{t('student.learn.count', { n: num(shown.length) })}</span>
+            <span className="text-sm text-ink-2 tabular-nums">{t('student.learn.count', { n: num(exact) })}</span>
             {anyFilter ? (
               <button type="button" onClick={() => setF(EMPTY)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
                 <RotateCcw className="size-4" /> {t('student.learn.clear')}
@@ -275,6 +279,7 @@ function LearnLevel({ level }) {
         )}
       </section>
 
+      {closest && <ClosestNote className="mb-3" />}
       {shown.length ? (
         <ul className="grid gap-3">
           {shown.map((question) => (

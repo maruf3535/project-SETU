@@ -5,6 +5,7 @@ import { usePasscode } from '../../components/Passcode'
 import { useToast } from '../../components/Toast'
 import { buttonStyles, inputStyles, PageIntro, Panel } from '../../components/ui'
 import { questionBank } from '../../data/demo/questions'
+import { moreQuestions } from '../../data/demo/questionsMore'
 import { extraQuestions } from '../../data/demo/teacher'
 import { useI18n } from '../../i18n/I18nProvider'
 import { Eyebrow } from './shared'
@@ -104,7 +105,7 @@ function GeneratorForm() {
   const [published, setPublished] = useState(null)
 
   const pool = useMemo(
-    () => [...questionBank[level], ...extraQuestions[level]].filter((q) => q.subject === subject && topics.includes(q.chapter)),
+    () => [...questionBank[level], ...extraQuestions[level], ...moreQuestions[level]].filter((q) => q.subject === subject && topics.includes(q.chapter)),
     [level, subject, topics],
   )
   const mcqPool = pool.filter((q) => q.type === 'mcq')

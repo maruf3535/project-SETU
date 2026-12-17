@@ -33,7 +33,7 @@ function SuspendedPanel({ reviewerId }) {
   const record = caseOf(demo, reviewerId)
   const [text, setText] = useState('')
 
-  if (!record) return null
+  if (!record || record.status === 'cleared') return null
   const sent = record.status === 'clarified'
   const upheld = record.status === 'upheld'
 
@@ -102,7 +102,7 @@ function ReviewForm({ copy, book, onClose }) {
         criteria,
         text: text.trim(),
         at: nowIso(),
-        readPct: Math.round((copy.pagesSeen.length / pages) * 100),
+        readPct: Math.min(100, Math.round((copy.pagesSeen.length / pages) * 100)),
         readHours: hoursSince(copy.at),
         status: 'public',
       },
@@ -305,7 +305,7 @@ export default function ReviewerDesk({ reviewerId }) {
                   <div className="h-1.5 max-w-sm rounded-full bg-surface-2">
                     <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, (seen / need) * 100)}%` }} />
                   </div>
-                  <p className="mt-1 text-xs text-ink-2 tabular-nums">{t('reviews.desk.progress', { seen: num(seen), need: num(need) })}</p>
+                  <p className="mt-1 text-xs text-ink-2 tabular-nums">{t('reviews.desk.progress', { seen: num(Math.min(seen, need)), need: num(need) })}</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <button type="button" onClick={() => read(copy)} className={`${buttonStyles.accent} py-2`}>
                       <BookOpenText className="size-4" /> {t('reviews.desk.read')}

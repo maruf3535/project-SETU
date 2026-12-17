@@ -2,11 +2,13 @@ import { Award, BadgeCheck, BookCheck, FlaskConical, FolderGit2, MapPin, Search,
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Avatar from '../../components/Avatar'
+import ClosestNote from '../../components/ClosestNote'
 import { useToast } from '../../components/Toast'
 import { buttonStyles, Dialog, inputStyles, PageIntro, SkillChip } from '../../components/ui'
 import { SKILLS } from '../../data/demo/challenges'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useDemo } from '../../store/DemoStore'
+import { matchOrClosest } from '../../utils/closest'
 import { useOwnChallenges } from './shared'
 import PublicProfileLink from '../../components/PublicProfileLink'
 
@@ -25,13 +27,14 @@ export default function Talent() {
   const [inviting, setInviting] = useState(null)
 
   const q = query.trim().toLowerCase()
-  const results = students.filter((s) => {
-    const skillPool = verifiedOnly ? s.skills.filter((x) => x.verified) : s.skills
-    if (skill && !skillPool.some((x) => x.name === skill)) return false
-    if (division && s.division !== division) return false
-    if (!q) return true
-    return [s.name, s.university, ...s.skills.map((x) => x.name)].some((text) => text.toLowerCase().includes(q))
-  })
+  const { shown: results, exact, closest } = matchOrClosest(
+    students,
+    [
+      skill && ((s) => s.skills.some((x) => x.name === skill && (x.verified || !verifiedOnly))),
+      division && ((s) => s.division === division),
+    ].filter(Boolean),
+    [(s) => !q || [s.name, s.university, ...s.skills.map((x) => x.name)].some((text) => text.toLowerCase().includes(q))],
+  )
 
   async function invite(challenge) {
     if (!(await dispatch({ type: 'invite', id: challenge.id, studentId: inviting.id }))) return
@@ -89,10 +92,11 @@ export default function Talent() {
             />
             {t('industry.talent.verifiedOnly')}
           </label>
-          <span className="text-sm text-ink-2 tabular-nums">{t('industry.talent.results', { n: num(results.length) })}</span>
+          <span className="text-sm text-ink-2 tabular-nums">{t('industry.talent.results', { n: num(exact) })}</span>
         </div>
       </div>
 
+      {closest && <ClosestNote className="mt-5" />}
       {results.length ? (
         <ul className="mt-5 grid gap-4 md:grid-cols-2">
           {results.map((student) => {

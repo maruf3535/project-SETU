@@ -1,3 +1,5 @@
+import { moreBookReviews, moreReviewers, sampleReviewerCases } from './reviewersMore.js'
+
 // Book reviewers: publishers send soft review copies to qualified teachers and students, who read and review them.
 // Reviews show publicly on the book and feed the publisher ranking. Government audits reviewers for honesty.
 // Text that differs by language is { en, bn }.
@@ -42,13 +44,14 @@ export const reviewerPool = [
   { id: 'st-nusrat', role: 'student', scores: { algorithms: 90, ict: 86 }, topNotes: ['algorithms'], pastReviews: 2 },
   { id: 'st-sadia', role: 'student', scores: { algorithms: 87, math: 84 }, topNotes: [], pastReviews: 1 },
   { id: 'st-tanjim', role: 'student', scores: { ict: 89, algorithms: 81 }, topNotes: [], pastReviews: 0 },
-  { id: 'st-priya', role: 'student', scores: { math: 93, physics: 80 }, topNotes: [], pastReviews: 3 },
+  { id: 'st-priya', role: 'student', scores: { math: 93, algorithms: 84, physics: 80 }, topNotes: [], pastReviews: 3 },
   // A reviewer whose pattern the government's risk checks flag: reviews outside his subject, fast reads, copied text
   {
     id: 'rv-sohel', role: 'student', name: 'Sohel Rana', initials: 'SR', division: 'dhaka',
     org: { en: 'HSC candidate · Dhaka City College', bn: 'এইচএসসি পরীক্ষার্থী · ঢাকা সিটি কলেজ' },
     scores: { math: 81 }, topNotes: [], pastReviews: 1,
   },
+  ...moreReviewers,
 ]
 
 export const QUALIFY_SCORE = 80
@@ -77,16 +80,39 @@ export const reviewCalls = [
   { bookId: 'bk-physics', publisherId: 'brightpage', seats: 10, honorarium: 300, deadline: '2026-11-20' },
   { bookId: 'bk-admission', publisherId: 'alokito', seats: 15, honorarium: 400, deadline: '2026-11-30' },
   { bookId: 'bk-ict-hsc', publisherId: 'shikkhalok', seats: 8, honorarium: 250, deadline: '2026-11-15' },
+  { bookId: 'bk-medical', publisherId: 'alokito', seats: 12, honorarium: 350, deadline: '2026-11-25' },
+  { bookId: 'bk-data-structures', publisherId: 'shikkhalok', seats: 10, honorarium: 300, deadline: '2026-12-05' },
+  { bookId: 'bk-bangla-grammar', publisherId: 'gyankosh', seats: 6, honorarium: 250, deadline: '2026-12-01' },
+  { bookId: 'bk-ssc-revision', publisherId: 'gyankosh', seats: 12, honorarium: 300, deadline: '2026-11-28' },
 ]
 
 // Copies sent to reviewers. via: invite | request. status: invited | requested | reading | reviewed | declined
 // pagesSeen = distinct pages opened in the reader
 export const reviewCopies = [
-  { id: 'rc-rahim-physics', bookId: 'bk-physics', reviewerId: 'st-rahim', via: 'request', status: 'reading', honorarium: 300, at: '2026-10-20', pagesSeen: [1, 2, 3, 4, 5, 6] },
-  { id: 'rc-tasnim-physics', bookId: 'bk-physics', reviewerId: 'st-tasnim', via: 'request', status: 'requested', honorarium: 300, at: '2026-10-26', pagesSeen: [] },
-  { id: 'rc-kamrul-admission', bookId: 'bk-admission', reviewerId: 'teacher-kamrul', via: 'invite', status: 'invited', honorarium: 400, at: '2026-10-25', pagesSeen: [] },
-  { id: 'rc-mahbub-ict', bookId: 'bk-ict-hsc', reviewerId: 'teacher-mahbub', via: 'invite', status: 'invited', honorarium: 250, at: '2026-10-27', pagesSeen: [] },
-  { id: 'rc-priya-algo', bookId: 'bk-algo', reviewerId: 'st-priya', via: 'invite', status: 'reading', honorarium: 300, at: '2026-10-22', pagesSeen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] },
+  { id: 'rc-rahim-physics', bookId: 'bk-physics', reviewerId: 'st-rahim', via: 'request', status: 'reading', honorarium: 300, at: '2026-10-14', pagesSeen: [] },
+  { id: 'rc-tasnim-physics', bookId: 'bk-physics', reviewerId: 'st-tasnim', via: 'request', status: 'requested', honorarium: 300, at: '2026-10-16', pagesSeen: [] },
+  { id: 'rc-kamrul-admission', bookId: 'bk-admission', reviewerId: 'teacher-kamrul', via: 'invite', status: 'invited', honorarium: 400, at: '2026-10-15', pagesSeen: [] },
+  { id: 'rc-mahbub-admission', bookId: 'bk-admission', reviewerId: 'teacher-mahbub', via: 'invite', status: 'invited', honorarium: 400, at: '2026-10-17', pagesSeen: [] },
+  { id: 'rc-priya-algo', bookId: 'bk-algo', reviewerId: 'st-priya', via: 'invite', status: 'reading', honorarium: 300, at: '2026-10-12', pagesSeen: [1, 2] },
+  { id: 'rc-kamrul-physics', bookId: 'bk-physics', reviewerId: 'teacher-kamrul', via: 'invite', status: 'reviewed', honorarium: 300, at: '2026-01-29', pagesSeen: [1, 2] },
+  { id: 'rc-shafiq-physics', bookId: 'bk-physics', reviewerId: 'rv-shafiq', via: 'request', status: 'reviewed', honorarium: 300, at: '2026-03-07', pagesSeen: [1, 2] },
+  { id: 'rc-anwar-physics', bookId: 'bk-physics', reviewerId: 'rv-anwar', via: 'invite', status: 'invited', honorarium: 300, at: '2026-10-16', pagesSeen: [] },
+  { id: 'rc-sultana-physics', bookId: 'bk-physics', reviewerId: 'rv-sultana', via: 'invite', status: 'declined', honorarium: 300, at: '2026-05-04', pagesSeen: [] },
+  { id: 'rc-mahbub-algo', bookId: 'bk-algo', reviewerId: 'teacher-mahbub', via: 'invite', status: 'reviewed', honorarium: 300, at: '2026-03-24', pagesSeen: [1, 2] },
+  { id: 'rc-nusrat-algo', bookId: 'bk-algo', reviewerId: 'st-nusrat', via: 'request', status: 'reviewed', honorarium: 300, at: '2026-05-06', pagesSeen: [1, 2] },
+  { id: 'rc-sadia-algo', bookId: 'bk-algo', reviewerId: 'st-sadia', via: 'request', status: 'reviewed', honorarium: 300, at: '2026-06-03', pagesSeen: [1, 2] },
+  { id: 'rc-tanjim-algo', bookId: 'bk-algo', reviewerId: 'st-tanjim', via: 'request', status: 'requested', honorarium: 300, at: '2026-10-16', pagesSeen: [] },
+  { id: 'rc-nusrat-ict', bookId: 'bk-ict-hsc', reviewerId: 'st-nusrat', via: 'invite', status: 'invited', honorarium: 250, at: '2026-10-15', pagesSeen: [] },
+  { id: 'rc-tasnim-chem', bookId: 'bk-hsc-chem', reviewerId: 'st-tasnim', via: 'request', status: 'reviewed', honorarium: 250, at: '2026-06-12', pagesSeen: [1, 2] },
+  { id: 'rc-tasnim-easy', bookId: 'bk-chem-easy', reviewerId: 'st-tasnim', via: 'request', status: 'reviewed', honorarium: 250, at: '2026-07-28', pagesSeen: [1, 2] },
+  { id: 'rc-tasnim-medical', bookId: 'bk-medical', reviewerId: 'st-tasnim', via: 'invite', status: 'reading', honorarium: 350, at: '2026-10-11', pagesSeen: [1] },
+  { id: 'rc-rahim-medical', bookId: 'bk-medical', reviewerId: 'st-rahim', via: 'invite', status: 'invited', honorarium: 350, at: '2026-10-16', pagesSeen: [] },
+  { id: 'rc-rahim-admission', bookId: 'bk-admission', reviewerId: 'st-rahim', via: 'request', status: 'reviewed', honorarium: 400, at: '2026-09-24', pagesSeen: [1, 2] },
+  { id: 'rc-tasnim-admission', bookId: 'bk-admission', reviewerId: 'st-tasnim', via: 'invite', status: 'invited', honorarium: 400, at: '2026-10-17', pagesSeen: [] },
+  { id: 'rc-mehedi-physics', bookId: 'bk-physics', reviewerId: 'st-mehedi-parvez', via: 'request', status: 'requested', honorarium: 300, at: '2026-10-17', pagesSeen: [] },
+  { id: 'rc-nusrat-ds', bookId: 'bk-data-structures', reviewerId: 'st-nusrat', via: 'invite', status: 'reading', honorarium: 300, at: '2026-10-12', pagesSeen: [1] },
+  { id: 'rc-kamrul-medical', bookId: 'bk-medical', reviewerId: 'teacher-kamrul', via: 'invite', status: 'reading', honorarium: 350, at: '2026-10-13', pagesSeen: [1] },
+  { id: 'rc-mahbub-ds', bookId: 'bk-data-structures', reviewerId: 'teacher-mahbub', via: 'request', status: 'reading', honorarium: 300, at: '2026-10-09', pagesSeen: [1] },
 ]
 
 const s = (en, bn) => ({ en, bn })
@@ -199,9 +225,10 @@ export const bookReviews = [
     text: s('HTML and C sections are clear. Good practice MCQs.', 'এইচটিএমএল ও সি অংশ পরিষ্কার। ভালো অনুশীলনী এমসিকিউ।'),
     at: '2026-09-18', readPct: 68, readHours: 75, status: 'public',
   },
+  ...moreBookReviews,
 ]
 
 // Government cases on reviewers, keyed by reviewer id. status: suspended | clarified | cleared | upheld
-export const reviewerCases = {}
+export const reviewerCases = sampleReviewerCases
 
 export const REPORT_REASONS = ['fake', 'offTopic', 'abusive', 'conflict']

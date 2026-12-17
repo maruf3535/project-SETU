@@ -564,6 +564,3214 @@
     }
    ],
    "points": 0
+  },
+  {
+   "id": "st-tahmid-reza",
+   "level": "school",
+   "field": "Science",
+   "year": 9,
+   "district": "Dhaka",
+   "available": true,
+   "name": "Tahmid Reza",
+   "initials": "TR",
+   "university": "Motijheel Govt. Boys’ High School",
+   "dept": {
+    "en": "Science, Class 9",
+    "bn": "বিজ্ঞান, ৯ম শ্রেণি"
+   },
+   "division": "dhaka",
+   "rating": 4.9,
+   "completed": 1,
+   "earned": 2500,
+   "skills": [
+    {
+     "name": "Python",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "OpenCV",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Basic AI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Machine learning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Statistics",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Vegetable sorting by photo",
+      "bn": "ছবি দেখে সবজি বাছাই"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Divisional ICT olympiad, top 10",
+      "bn": "বিভাগীয় আইসিটি অলিম্পিয়াড, শীর্ষ ১০"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-lamia-haque",
+   "level": "school",
+   "field": "Business studies",
+   "year": 10,
+   "district": "Gazipur",
+   "available": true,
+   "name": "Lamia Haque",
+   "initials": "LH",
+   "university": "Joydebpur Govt. Girls’ High School",
+   "dept": {
+    "en": "Business studies, Class 10",
+    "bn": "ব্যবসায় শিক্ষা, ১০ম শ্রেণি"
+   },
+   "division": "dhaka",
+   "rating": 4.6,
+   "completed": 3,
+   "earned": 7500,
+   "skills": [
+    {
+     "name": "Excel",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Power BI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data visualisation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data cleaning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "School attendance dashboard",
+      "bn": "স্কুলের উপস্থিতির ড্যাশবোর্ড"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Sales records cleaned for a local shop",
+      "bn": "স্থানীয় দোকানের বিক্রির হিসাব পরিষ্কার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-ishrat-zaman",
+   "level": "college",
+   "field": "Science",
+   "year": 11,
+   "district": "Narayanganj",
+   "available": true,
+   "name": "Ishrat Zaman",
+   "initials": "IZ",
+   "university": "Govt. Tolaram College",
+   "dept": {
+    "en": "Science, Class 11",
+    "bn": "বিজ্ঞান, একাদশ শ্রেণি"
+   },
+   "division": "dhaka",
+   "rating": 4.8,
+   "completed": 2,
+   "earned": 5000,
+   "skills": [
+    {
+     "name": "Statistics",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "R",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Field survey",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Excel",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Household water-use survey, 120 homes",
+      "bn": "পরিবারের পানি ব্যবহারের জরিপ, ১২০টি বাড়ি"
+     },
+     "kind": "research",
+     "by": {
+      "en": "Supervised research",
+      "bn": "তত্ত্বাবধানে গবেষণা"
+     }
+    },
+    {
+     "title": {
+      "en": "Upazila statistics quiz, first place",
+      "bn": "উপজেলা পরিসংখ্যান কুইজ, প্রথম স্থান"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-nafis-iqbal",
+   "level": "college",
+   "field": "Humanities",
+   "year": 12,
+   "district": "Tangail",
+   "available": true,
+   "name": "Nafis Iqbal",
+   "initials": "NI",
+   "university": "Govt. Saadat College",
+   "dept": {
+    "en": "Humanities, Class 12",
+    "bn": "মানবিক, দ্বাদশ শ্রেণি"
+   },
+   "division": "dhaka",
+   "rating": 4.5,
+   "completed": 5,
+   "earned": 12500,
+   "skills": [
+    {
+     "name": "Technical writing",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Bangla translation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "First-aid guide in plain Bangla",
+      "bn": "সহজ বাংলায় প্রাথমিক চিকিৎসার নির্দেশিকা"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Class notes rated 4.5 and above",
+      "bn": "৪.৫ বা তার বেশি রেটিংয়ের ক্লাস নোট"
+     },
+     "kind": "review",
+     "by": {
+      "en": "Setu notes",
+      "bn": "সেতু নোট"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-samiul-alam",
+   "level": "university",
+   "field": "CSE",
+   "year": 1,
+   "district": "Dhaka",
+   "available": false,
+   "name": "Samiul Alam",
+   "initials": "SA",
+   "university": "Jahangirnagar University",
+   "dept": {
+    "en": "CSE, 1st year",
+    "bn": "সিএসই, ১ম বর্ষ"
+   },
+   "division": "dhaka",
+   "rating": 4.7,
+   "completed": 4,
+   "earned": 22000,
+   "skills": [
+    {
+     "name": "Graphic design",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "UI design",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Web development",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Technical writing",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Website for the school science club",
+      "bn": "স্কুলের বিজ্ঞান ক্লাবের ওয়েবসাইট"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Poster set for a tree-planting week",
+      "bn": "বৃক্ষরোপণ সপ্তাহের পোস্টার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-rumana-yeasmin",
+   "level": "university",
+   "field": "EEE",
+   "year": 2,
+   "district": "Dhaka",
+   "available": true,
+   "name": "Rumana Yeasmin",
+   "initials": "RY",
+   "university": "Jagannath University",
+   "dept": {
+    "en": "EEE, 2nd year",
+    "bn": "ইইই, ২য় বর্ষ"
+   },
+   "division": "dhaka",
+   "rating": 4.8,
+   "completed": 6,
+   "earned": 33000,
+   "skills": [
+    {
+     "name": "Arduino",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "CAD",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Flood-level alarm with a buzzer",
+      "bn": "বাজারসহ বন্যার পানির অ্যালার্ম"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "District science fair, runner-up",
+      "bn": "জেলা বিজ্ঞান মেলা, রানার-আপ"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-arman-siddique",
+   "level": "school",
+   "field": "Science",
+   "year": 9,
+   "district": "Chattogram",
+   "available": true,
+   "name": "Arman Siddique",
+   "initials": "AS",
+   "university": "Chattogram Collegiate School",
+   "dept": {
+    "en": "Science, Class 9",
+    "bn": "বিজ্ঞান, ৯ম শ্রেণি"
+   },
+   "division": "chattogram",
+   "rating": 4.8,
+   "completed": 5,
+   "earned": 12500,
+   "skills": [
+    {
+     "name": "Excel",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Power BI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data visualisation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data cleaning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "School attendance dashboard",
+      "bn": "স্কুলের উপস্থিতির ড্যাশবোর্ড"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Sales records cleaned for a local shop",
+      "bn": "স্থানীয় দোকানের বিক্রির হিসাব পরিষ্কার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-jannatul-mawa",
+   "level": "school",
+   "field": "Business studies",
+   "year": 10,
+   "district": "Cox’s Bazar",
+   "available": true,
+   "name": "Jannatul Mawa",
+   "initials": "JM",
+   "university": "Cox’s Bazar Govt. High School",
+   "dept": {
+    "en": "Business studies, Class 10",
+    "bn": "ব্যবসায় শিক্ষা, ১০ম শ্রেণি"
+   },
+   "division": "chattogram",
+   "rating": 4.5,
+   "completed": 4,
+   "earned": 10000,
+   "skills": [
+    {
+     "name": "Statistics",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "R",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Field survey",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Excel",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Household water-use survey, 120 homes",
+      "bn": "পরিবারের পানি ব্যবহারের জরিপ, ১২০টি বাড়ি"
+     },
+     "kind": "research",
+     "by": {
+      "en": "Supervised research",
+      "bn": "তত্ত্বাবধানে গবেষণা"
+     }
+    },
+    {
+     "title": {
+      "en": "Upazila statistics quiz, first place",
+      "bn": "উপজেলা পরিসংখ্যান কুইজ, প্রথম স্থান"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-wasif-karim",
+   "level": "college",
+   "field": "Science",
+   "year": 11,
+   "district": "Cumilla",
+   "available": true,
+   "name": "Wasif Karim",
+   "initials": "WK",
+   "university": "Cumilla Victoria Govt. College",
+   "dept": {
+    "en": "Science, Class 11",
+    "bn": "বিজ্ঞান, একাদশ শ্রেণি"
+   },
+   "division": "chattogram",
+   "rating": 4.7,
+   "completed": 6,
+   "earned": 15000,
+   "skills": [
+    {
+     "name": "Technical writing",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Bangla translation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "First-aid guide in plain Bangla",
+      "bn": "সহজ বাংলায় প্রাথমিক চিকিৎসার নির্দেশিকা"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Class notes rated 4.5 and above",
+      "bn": "৪.৫ বা তার বেশি রেটিংয়ের ক্লাস নোট"
+     },
+     "kind": "review",
+     "by": {
+      "en": "Setu notes",
+      "bn": "সেতু নোট"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-sumaiya-binte-noor",
+   "level": "college",
+   "field": "Humanities",
+   "year": 12,
+   "district": "Feni",
+   "available": false,
+   "name": "Sumaiya Binte Noor",
+   "initials": "SN",
+   "university": "Feni Govt. College",
+   "dept": {
+    "en": "Humanities, Class 12",
+    "bn": "মানবিক, দ্বাদশ শ্রেণি"
+   },
+   "division": "chattogram",
+   "rating": 4.8,
+   "completed": 1,
+   "earned": 2500,
+   "skills": [
+    {
+     "name": "Graphic design",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "UI design",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Web development",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Technical writing",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Website for the school science club",
+      "bn": "স্কুলের বিজ্ঞান ক্লাবের ওয়েবসাইট"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Poster set for a tree-planting week",
+      "bn": "বৃক্ষরোপণ সপ্তাহের পোস্টার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-tousif-mahbub",
+   "level": "university",
+   "field": "Statistics",
+   "year": 2,
+   "district": "Chattogram",
+   "available": true,
+   "name": "Tousif Mahbub",
+   "initials": "TM",
+   "university": "CUET",
+   "dept": {
+    "en": "Statistics, 2nd year",
+    "bn": "পরিসংখ্যান, ২য় বর্ষ"
+   },
+   "division": "chattogram",
+   "rating": 4.9,
+   "completed": 3,
+   "earned": 16500,
+   "skills": [
+    {
+     "name": "Arduino",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "CAD",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Flood-level alarm with a buzzer",
+      "bn": "বাজারসহ বন্যার পানির অ্যালার্ম"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "District science fair, runner-up",
+      "bn": "জেলা বিজ্ঞান মেলা, রানার-আপ"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-ching-mya-marma",
+   "level": "university",
+   "field": "English",
+   "year": 3,
+   "district": "Rangamati",
+   "available": true,
+   "name": "Ching Mya Marma",
+   "initials": "CM",
+   "university": "Rangamati Science and Technology University",
+   "dept": {
+    "en": "English, 3rd year",
+    "bn": "ইংরেজি, ৩য় বর্ষ"
+   },
+   "division": "chattogram",
+   "rating": 4.6,
+   "completed": 2,
+   "earned": 11000,
+   "skills": [
+    {
+     "name": "Python",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "OpenCV",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Basic AI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Machine learning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Statistics",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Vegetable sorting by photo",
+      "bn": "ছবি দেখে সবজি বাছাই"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Divisional ICT olympiad, top 10",
+      "bn": "বিভাগীয় আইসিটি অলিম্পিয়াড, শীর্ষ ১০"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-mehedi-parvez",
+   "level": "school",
+   "field": "Science",
+   "year": 9,
+   "district": "Rajshahi",
+   "available": true,
+   "name": "Mehedi Parvez",
+   "initials": "MP",
+   "university": "Rajshahi Collegiate School",
+   "dept": {
+    "en": "Science, Class 9",
+    "bn": "বিজ্ঞান, ৯ম শ্রেণি"
+   },
+   "division": "rajshahi",
+   "rating": 4.7,
+   "completed": 3,
+   "earned": 7500,
+   "skills": [
+    {
+     "name": "Statistics",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "R",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Field survey",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Excel",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Household water-use survey, 120 homes",
+      "bn": "পরিবারের পানি ব্যবহারের জরিপ, ১২০টি বাড়ি"
+     },
+     "kind": "research",
+     "by": {
+      "en": "Supervised research",
+      "bn": "তত্ত্বাবধানে গবেষণা"
+     }
+    },
+    {
+     "title": {
+      "en": "Upazila statistics quiz, first place",
+      "bn": "উপজেলা পরিসংখ্যান কুইজ, প্রথম স্থান"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-sharmin-sultana",
+   "level": "school",
+   "field": "Business studies",
+   "year": 10,
+   "district": "Bogura",
+   "available": true,
+   "name": "Sharmin Sultana",
+   "initials": "SS",
+   "university": "Bogura Zilla School",
+   "dept": {
+    "en": "Business studies, Class 10",
+    "bn": "ব্যবসায় শিক্ষা, ১০ম শ্রেণি"
+   },
+   "division": "rajshahi",
+   "rating": 4.8,
+   "completed": 2,
+   "earned": 5000,
+   "skills": [
+    {
+     "name": "Technical writing",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Bangla translation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "First-aid guide in plain Bangla",
+      "bn": "সহজ বাংলায় প্রাথমিক চিকিৎসার নির্দেশিকা"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Class notes rated 4.5 and above",
+      "bn": "৪.৫ বা তার বেশি রেটিংয়ের ক্লাস নোট"
+     },
+     "kind": "review",
+     "by": {
+      "en": "Setu notes",
+      "bn": "সেতু নোট"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-abir-hossain",
+   "level": "college",
+   "field": "Science",
+   "year": 11,
+   "district": "Rajshahi",
+   "available": false,
+   "name": "Abir Hossain",
+   "initials": "AH",
+   "university": "Rajshahi College",
+   "dept": {
+    "en": "Science, Class 11",
+    "bn": "বিজ্ঞান, একাদশ শ্রেণি"
+   },
+   "division": "rajshahi",
+   "rating": 4.9,
+   "completed": 5,
+   "earned": 12500,
+   "skills": [
+    {
+     "name": "Graphic design",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "UI design",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Web development",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Technical writing",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Website for the school science club",
+      "bn": "স্কুলের বিজ্ঞান ক্লাবের ওয়েবসাইট"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Poster set for a tree-planting week",
+      "bn": "বৃক্ষরোপণ সপ্তাহের পোস্টার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-nadia-islam",
+   "level": "college",
+   "field": "Humanities",
+   "year": 12,
+   "district": "Pabna",
+   "available": true,
+   "name": "Nadia Islam",
+   "initials": "NI",
+   "university": "Govt. Edward College",
+   "dept": {
+    "en": "Humanities, Class 12",
+    "bn": "মানবিক, দ্বাদশ শ্রেণি"
+   },
+   "division": "rajshahi",
+   "rating": 4.6,
+   "completed": 4,
+   "earned": 10000,
+   "skills": [
+    {
+     "name": "Arduino",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "CAD",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Flood-level alarm with a buzzer",
+      "bn": "বাজারসহ বন্যার পানির অ্যালার্ম"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "District science fair, runner-up",
+      "bn": "জেলা বিজ্ঞান মেলা, রানার-আপ"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-faisal-ahmed",
+   "level": "university",
+   "field": "EEE",
+   "year": 3,
+   "district": "Rajshahi",
+   "available": true,
+   "name": "Faisal Ahmed",
+   "initials": "FA",
+   "university": "University of Rajshahi",
+   "dept": {
+    "en": "EEE, 3rd year",
+    "bn": "ইইই, ৩য় বর্ষ"
+   },
+   "division": "rajshahi",
+   "rating": 4.8,
+   "completed": 6,
+   "earned": 33000,
+   "skills": [
+    {
+     "name": "Python",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "OpenCV",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Basic AI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Machine learning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Statistics",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Vegetable sorting by photo",
+      "bn": "ছবি দেখে সবজি বাছাই"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Divisional ICT olympiad, top 10",
+      "bn": "বিভাগীয় আইসিটি অলিম্পিয়াড, শীর্ষ ১০"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-tania-khatun",
+   "level": "university",
+   "field": "CSE",
+   "year": 4,
+   "district": "Pabna",
+   "available": true,
+   "name": "Tania Khatun",
+   "initials": "TK",
+   "university": "Pabna University of Science and Technology",
+   "dept": {
+    "en": "CSE, 4th year",
+    "bn": "সিএসই, ৪র্থ বর্ষ"
+   },
+   "division": "rajshahi",
+   "rating": 4.5,
+   "completed": 1,
+   "earned": 5500,
+   "skills": [
+    {
+     "name": "Excel",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "Power BI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data visualisation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data cleaning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "School attendance dashboard",
+      "bn": "স্কুলের উপস্থিতির ড্যাশবোর্ড"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Sales records cleaned for a local shop",
+      "bn": "স্থানীয় দোকানের বিক্রির হিসাব পরিষ্কার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-shuvo-mondal",
+   "level": "school",
+   "field": "Science",
+   "year": 9,
+   "district": "Khulna",
+   "available": true,
+   "name": "Shuvo Mondal",
+   "initials": "SM",
+   "university": "Khulna Zilla School",
+   "dept": {
+    "en": "Science, Class 9",
+    "bn": "বিজ্ঞান, ৯ম শ্রেণি"
+   },
+   "division": "khulna",
+   "rating": 4.9,
+   "completed": 4,
+   "earned": 10000,
+   "skills": [
+    {
+     "name": "Technical writing",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Bangla translation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "First-aid guide in plain Bangla",
+      "bn": "সহজ বাংলায় প্রাথমিক চিকিৎসার নির্দেশিকা"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Class notes rated 4.5 and above",
+      "bn": "৪.৫ বা তার বেশি রেটিংয়ের ক্লাস নোট"
+     },
+     "kind": "review",
+     "by": {
+      "en": "Setu notes",
+      "bn": "সেতু নোট"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-afia-anjum",
+   "level": "school",
+   "field": "Business studies",
+   "year": 10,
+   "district": "Jashore",
+   "available": false,
+   "name": "Afia Anjum",
+   "initials": "AA",
+   "university": "Jashore Govt. Girls’ High School",
+   "dept": {
+    "en": "Business studies, Class 10",
+    "bn": "ব্যবসায় শিক্ষা, ১০ম শ্রেণি"
+   },
+   "division": "khulna",
+   "rating": 4.6,
+   "completed": 6,
+   "earned": 15000,
+   "skills": [
+    {
+     "name": "Graphic design",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "UI design",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Web development",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Technical writing",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Website for the school science club",
+      "bn": "স্কুলের বিজ্ঞান ক্লাবের ওয়েবসাইট"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Poster set for a tree-planting week",
+      "bn": "বৃক্ষরোপণ সপ্তাহের পোস্টার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-sajid-mollah",
+   "level": "college",
+   "field": "Science",
+   "year": 11,
+   "district": "Khulna",
+   "available": true,
+   "name": "Sajid Mollah",
+   "initials": "SM",
+   "university": "Govt. B. L. College",
+   "dept": {
+    "en": "Science, Class 11",
+    "bn": "বিজ্ঞান, একাদশ শ্রেণি"
+   },
+   "division": "khulna",
+   "rating": 4.8,
+   "completed": 1,
+   "earned": 2500,
+   "skills": [
+    {
+     "name": "Arduino",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "CAD",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Flood-level alarm with a buzzer",
+      "bn": "বাজারসহ বন্যার পানির অ্যালার্ম"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "District science fair, runner-up",
+      "bn": "জেলা বিজ্ঞান মেলা, রানার-আপ"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-moushumi-biswas",
+   "level": "college",
+   "field": "Humanities",
+   "year": 12,
+   "district": "Kushtia",
+   "available": true,
+   "name": "Moushumi Biswas",
+   "initials": "MB",
+   "university": "Kushtia Govt. College",
+   "dept": {
+    "en": "Humanities, Class 12",
+    "bn": "মানবিক, দ্বাদশ শ্রেণি"
+   },
+   "division": "khulna",
+   "rating": 4.5,
+   "completed": 3,
+   "earned": 7500,
+   "skills": [
+    {
+     "name": "Python",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "OpenCV",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Basic AI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Machine learning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Statistics",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Vegetable sorting by photo",
+      "bn": "ছবি দেখে সবজি বাছাই"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Divisional ICT olympiad, top 10",
+      "bn": "বিভাগীয় আইসিটি অলিম্পিয়াড, শীর্ষ ১০"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-rezwan-kabir",
+   "level": "university",
+   "field": "English",
+   "year": 4,
+   "district": "Khulna",
+   "available": true,
+   "name": "Rezwan Kabir",
+   "initials": "RK",
+   "university": "KUET",
+   "dept": {
+    "en": "English, 4th year",
+    "bn": "ইংরেজি, ৪র্থ বর্ষ"
+   },
+   "division": "khulna",
+   "rating": 4.7,
+   "completed": 2,
+   "earned": 11000,
+   "skills": [
+    {
+     "name": "Excel",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "Power BI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data visualisation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data cleaning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "School attendance dashboard",
+      "bn": "স্কুলের উপস্থিতির ড্যাশবোর্ড"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Sales records cleaned for a local shop",
+      "bn": "স্থানীয় দোকানের বিক্রির হিসাব পরিষ্কার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-sanjida-afrin",
+   "level": "university",
+   "field": "Statistics",
+   "year": 1,
+   "district": "Kushtia",
+   "available": true,
+   "name": "Sanjida Afrin",
+   "initials": "SA",
+   "university": "Islamic University, Kushtia",
+   "dept": {
+    "en": "Statistics, 1st year",
+    "bn": "পরিসংখ্যান, ১ম বর্ষ"
+   },
+   "division": "khulna",
+   "rating": 4.8,
+   "completed": 5,
+   "earned": 27500,
+   "skills": [
+    {
+     "name": "Statistics",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "R",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Field survey",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Excel",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Household water-use survey, 120 homes",
+      "bn": "পরিবারের পানি ব্যবহারের জরিপ, ১২০টি বাড়ি"
+     },
+     "kind": "research",
+     "by": {
+      "en": "Supervised research",
+      "bn": "তত্ত্বাবধানে গবেষণা"
+     }
+    },
+    {
+     "title": {
+      "en": "Upazila statistics quiz, first place",
+      "bn": "উপজেলা পরিসংখ্যান কুইজ, প্রথম স্থান"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-tanvir-sikder",
+   "level": "school",
+   "field": "Science",
+   "year": 9,
+   "district": "Barishal",
+   "available": false,
+   "name": "Tanvir Sikder",
+   "initials": "TS",
+   "university": "Barishal Zilla School",
+   "dept": {
+    "en": "Science, Class 9",
+    "bn": "বিজ্ঞান, ৯ম শ্রেণি"
+   },
+   "division": "barishal",
+   "rating": 4.8,
+   "completed": 2,
+   "earned": 5000,
+   "skills": [
+    {
+     "name": "Graphic design",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "UI design",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Web development",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Technical writing",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Website for the school science club",
+      "bn": "স্কুলের বিজ্ঞান ক্লাবের ওয়েবসাইট"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Poster set for a tree-planting week",
+      "bn": "বৃক্ষরোপণ সপ্তাহের পোস্টার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-maliha-akter",
+   "level": "school",
+   "field": "Business studies",
+   "year": 10,
+   "district": "Bhola",
+   "available": true,
+   "name": "Maliha Akter",
+   "initials": "MA",
+   "university": "Bhola Govt. Girls’ High School",
+   "dept": {
+    "en": "Business studies, Class 10",
+    "bn": "ব্যবসায় শিক্ষা, ১০ম শ্রেণি"
+   },
+   "division": "barishal",
+   "rating": 4.5,
+   "completed": 5,
+   "earned": 12500,
+   "skills": [
+    {
+     "name": "Arduino",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "CAD",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Flood-level alarm with a buzzer",
+      "bn": "বাজারসহ বন্যার পানির অ্যালার্ম"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "District science fair, runner-up",
+      "bn": "জেলা বিজ্ঞান মেলা, রানার-আপ"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-riad-howlader",
+   "level": "college",
+   "field": "Science",
+   "year": 11,
+   "district": "Barishal",
+   "available": true,
+   "name": "Riad Howlader",
+   "initials": "RH",
+   "university": "Govt. Brojomohun College",
+   "dept": {
+    "en": "Science, Class 11",
+    "bn": "বিজ্ঞান, একাদশ শ্রেণি"
+   },
+   "division": "barishal",
+   "rating": 4.7,
+   "completed": 4,
+   "earned": 10000,
+   "skills": [
+    {
+     "name": "Python",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "OpenCV",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Basic AI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Machine learning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Statistics",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Vegetable sorting by photo",
+      "bn": "ছবি দেখে সবজি বাছাই"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Divisional ICT olympiad, top 10",
+      "bn": "বিভাগীয় আইসিটি অলিম্পিয়াড, শীর্ষ ১০"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-sinthia-roy",
+   "level": "college",
+   "field": "Humanities",
+   "year": 12,
+   "district": "Patuakhali",
+   "available": true,
+   "name": "Sinthia Roy",
+   "initials": "SR",
+   "university": "Patuakhali Govt. College",
+   "dept": {
+    "en": "Humanities, Class 12",
+    "bn": "মানবিক, দ্বাদশ শ্রেণি"
+   },
+   "division": "barishal",
+   "rating": 4.8,
+   "completed": 6,
+   "earned": 15000,
+   "skills": [
+    {
+     "name": "Excel",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Power BI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data visualisation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data cleaning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "School attendance dashboard",
+      "bn": "স্কুলের উপস্থিতির ড্যাশবোর্ড"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Sales records cleaned for a local shop",
+      "bn": "স্থানীয় দোকানের বিক্রির হিসাব পরিষ্কার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-imran-gazi",
+   "level": "university",
+   "field": "CSE",
+   "year": 1,
+   "district": "Barishal",
+   "available": true,
+   "name": "Imran Gazi",
+   "initials": "IG",
+   "university": "University of Barishal",
+   "dept": {
+    "en": "CSE, 1st year",
+    "bn": "সিএসই, ১ম বর্ষ"
+   },
+   "division": "barishal",
+   "rating": 4.9,
+   "completed": 1,
+   "earned": 5500,
+   "skills": [
+    {
+     "name": "Statistics",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "R",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Field survey",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Excel",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Household water-use survey, 120 homes",
+      "bn": "পরিবারের পানি ব্যবহারের জরিপ, ১২০টি বাড়ি"
+     },
+     "kind": "research",
+     "by": {
+      "en": "Supervised research",
+      "bn": "তত্ত্বাবধানে গবেষণা"
+     }
+    },
+    {
+     "title": {
+      "en": "Upazila statistics quiz, first place",
+      "bn": "উপজেলা পরিসংখ্যান কুইজ, প্রথম স্থান"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-farzana-mim",
+   "level": "university",
+   "field": "EEE",
+   "year": 2,
+   "district": "Patuakhali",
+   "available": false,
+   "name": "Farzana Mim",
+   "initials": "FM",
+   "university": "Patuakhali Science and Technology University",
+   "dept": {
+    "en": "EEE, 2nd year",
+    "bn": "ইইই, ২য় বর্ষ"
+   },
+   "division": "barishal",
+   "rating": 4.6,
+   "completed": 3,
+   "earned": 16500,
+   "skills": [
+    {
+     "name": "Technical writing",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "Bangla translation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "First-aid guide in plain Bangla",
+      "bn": "সহজ বাংলায় প্রাথমিক চিকিৎসার নির্দেশিকা"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Class notes rated 4.5 and above",
+      "bn": "৪.৫ বা তার বেশি রেটিংয়ের ক্লাস নোট"
+     },
+     "kind": "review",
+     "by": {
+      "en": "Setu notes",
+      "bn": "সেতু নোট"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-sabbir-chowdhury",
+   "level": "school",
+   "field": "Science",
+   "year": 9,
+   "district": "Sylhet",
+   "available": true,
+   "name": "Sabbir Chowdhury",
+   "initials": "SC",
+   "university": "Sylhet Govt. Pilot High School",
+   "dept": {
+    "en": "Science, Class 9",
+    "bn": "বিজ্ঞান, ৯ম শ্রেণি"
+   },
+   "division": "sylhet",
+   "rating": 4.7,
+   "completed": 6,
+   "earned": 15000,
+   "skills": [
+    {
+     "name": "Arduino",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "CAD",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Flood-level alarm with a buzzer",
+      "bn": "বাজারসহ বন্যার পানির অ্যালার্ম"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "District science fair, runner-up",
+      "bn": "জেলা বিজ্ঞান মেলা, রানার-আপ"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-nowshin-tabassum",
+   "level": "school",
+   "field": "Business studies",
+   "year": 10,
+   "district": "Moulvibazar",
+   "available": true,
+   "name": "Nowshin Tabassum",
+   "initials": "NT",
+   "university": "Ali Amjad Govt. Girls’ High School",
+   "dept": {
+    "en": "Business studies, Class 10",
+    "bn": "ব্যবসায় শিক্ষা, ১০ম শ্রেণি"
+   },
+   "division": "sylhet",
+   "rating": 4.8,
+   "completed": 1,
+   "earned": 2500,
+   "skills": [
+    {
+     "name": "Python",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "OpenCV",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Basic AI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Machine learning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Statistics",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Vegetable sorting by photo",
+      "bn": "ছবি দেখে সবজি বাছাই"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Divisional ICT olympiad, top 10",
+      "bn": "বিভাগীয় আইসিটি অলিম্পিয়াড, শীর্ষ ১০"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-zahin-ahmed",
+   "level": "college",
+   "field": "Science",
+   "year": 11,
+   "district": "Sylhet",
+   "available": true,
+   "name": "Zahin Ahmed",
+   "initials": "ZA",
+   "university": "Murari Chand College",
+   "dept": {
+    "en": "Science, Class 11",
+    "bn": "বিজ্ঞান, একাদশ শ্রেণি"
+   },
+   "division": "sylhet",
+   "rating": 4.9,
+   "completed": 3,
+   "earned": 7500,
+   "skills": [
+    {
+     "name": "Excel",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Power BI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data visualisation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data cleaning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "School attendance dashboard",
+      "bn": "স্কুলের উপস্থিতির ড্যাশবোর্ড"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Sales records cleaned for a local shop",
+      "bn": "স্থানীয় দোকানের বিক্রির হিসাব পরিষ্কার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-puja-deb",
+   "level": "college",
+   "field": "Humanities",
+   "year": 12,
+   "district": "Habiganj",
+   "available": true,
+   "name": "Puja Deb",
+   "initials": "PD",
+   "university": "Brindaban Govt. College",
+   "dept": {
+    "en": "Humanities, Class 12",
+    "bn": "মানবিক, দ্বাদশ শ্রেণি"
+   },
+   "division": "sylhet",
+   "rating": 4.6,
+   "completed": 2,
+   "earned": 5000,
+   "skills": [
+    {
+     "name": "Statistics",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "R",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Field survey",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Excel",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Household water-use survey, 120 homes",
+      "bn": "পরিবারের পানি ব্যবহারের জরিপ, ১২০টি বাড়ি"
+     },
+     "kind": "research",
+     "by": {
+      "en": "Supervised research",
+      "bn": "তত্ত্বাবধানে গবেষণা"
+     }
+    },
+    {
+     "title": {
+      "en": "Upazila statistics quiz, first place",
+      "bn": "উপজেলা পরিসংখ্যান কুইজ, প্রথম স্থান"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-adnan-rahim",
+   "level": "university",
+   "field": "Statistics",
+   "year": 2,
+   "district": "Sylhet",
+   "available": false,
+   "name": "Adnan Rahim",
+   "initials": "AR",
+   "university": "SUST",
+   "dept": {
+    "en": "Statistics, 2nd year",
+    "bn": "পরিসংখ্যান, ২য় বর্ষ"
+   },
+   "division": "sylhet",
+   "rating": 4.8,
+   "completed": 5,
+   "earned": 27500,
+   "skills": [
+    {
+     "name": "Technical writing",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "Bangla translation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "First-aid guide in plain Bangla",
+      "bn": "সহজ বাংলায় প্রাথমিক চিকিৎসার নির্দেশিকা"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Class notes rated 4.5 and above",
+      "bn": "৪.৫ বা তার বেশি রেটিংয়ের ক্লাস নোট"
+     },
+     "kind": "review",
+     "by": {
+      "en": "Setu notes",
+      "bn": "সেতু নোট"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-tahsin-jannat",
+   "level": "university",
+   "field": "English",
+   "year": 3,
+   "district": "Sylhet",
+   "available": true,
+   "name": "Tahsin Jannat",
+   "initials": "TJ",
+   "university": "Sylhet Agricultural University",
+   "dept": {
+    "en": "English, 3rd year",
+    "bn": "ইংরেজি, ৩য় বর্ষ"
+   },
+   "division": "sylhet",
+   "rating": 4.5,
+   "completed": 4,
+   "earned": 22000,
+   "skills": [
+    {
+     "name": "Graphic design",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "UI design",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Web development",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Technical writing",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Website for the school science club",
+      "bn": "স্কুলের বিজ্ঞান ক্লাবের ওয়েবসাইট"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Poster set for a tree-planting week",
+      "bn": "বৃক্ষরোপণ সপ্তাহের পোস্টার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-nayeem-islam",
+   "level": "school",
+   "field": "Science",
+   "year": 9,
+   "district": "Rangpur",
+   "available": true,
+   "name": "Nayeem Islam",
+   "initials": "NI",
+   "university": "Rangpur Zilla School",
+   "dept": {
+    "en": "Science, Class 9",
+    "bn": "বিজ্ঞান, ৯ম শ্রেণি"
+   },
+   "division": "rangpur",
+   "rating": 4.9,
+   "completed": 5,
+   "earned": 12500,
+   "skills": [
+    {
+     "name": "Python",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "OpenCV",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Basic AI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Machine learning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Statistics",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Vegetable sorting by photo",
+      "bn": "ছবি দেখে সবজি বাছাই"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Divisional ICT olympiad, top 10",
+      "bn": "বিভাগীয় আইসিটি অলিম্পিয়াড, শীর্ষ ১০"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-shirina-begum",
+   "level": "school",
+   "field": "Business studies",
+   "year": 10,
+   "district": "Dinajpur",
+   "available": true,
+   "name": "Shirina Begum",
+   "initials": "SB",
+   "university": "Dinajpur Govt. Girls’ High School",
+   "dept": {
+    "en": "Business studies, Class 10",
+    "bn": "ব্যবসায় শিক্ষা, ১০ম শ্রেণি"
+   },
+   "division": "rangpur",
+   "rating": 4.6,
+   "completed": 4,
+   "earned": 10000,
+   "skills": [
+    {
+     "name": "Excel",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Power BI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data visualisation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data cleaning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "School attendance dashboard",
+      "bn": "স্কুলের উপস্থিতির ড্যাশবোর্ড"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Sales records cleaned for a local shop",
+      "bn": "স্থানীয় দোকানের বিক্রির হিসাব পরিষ্কার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-asif-mahmud",
+   "level": "college",
+   "field": "Science",
+   "year": 11,
+   "district": "Rangpur",
+   "available": true,
+   "name": "Asif Mahmud",
+   "initials": "AM",
+   "university": "Carmichael College",
+   "dept": {
+    "en": "Science, Class 11",
+    "bn": "বিজ্ঞান, একাদশ শ্রেণি"
+   },
+   "division": "rangpur",
+   "rating": 4.8,
+   "completed": 6,
+   "earned": 15000,
+   "skills": [
+    {
+     "name": "Statistics",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "R",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Field survey",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Excel",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Household water-use survey, 120 homes",
+      "bn": "পরিবারের পানি ব্যবহারের জরিপ, ১২০টি বাড়ি"
+     },
+     "kind": "research",
+     "by": {
+      "en": "Supervised research",
+      "bn": "তত্ত্বাবধানে গবেষণা"
+     }
+    },
+    {
+     "title": {
+      "en": "Upazila statistics quiz, first place",
+      "bn": "উপজেলা পরিসংখ্যান কুইজ, প্রথম স্থান"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-ritu-rani",
+   "level": "college",
+   "field": "Humanities",
+   "year": 12,
+   "district": "Dinajpur",
+   "available": false,
+   "name": "Ritu Rani",
+   "initials": "RR",
+   "university": "Dinajpur Govt. College",
+   "dept": {
+    "en": "Humanities, Class 12",
+    "bn": "মানবিক, দ্বাদশ শ্রেণি"
+   },
+   "division": "rangpur",
+   "rating": 4.5,
+   "completed": 1,
+   "earned": 2500,
+   "skills": [
+    {
+     "name": "Technical writing",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Bangla translation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "First-aid guide in plain Bangla",
+      "bn": "সহজ বাংলায় প্রাথমিক চিকিৎসার নির্দেশিকা"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Class notes rated 4.5 and above",
+      "bn": "৪.৫ বা তার বেশি রেটিংয়ের ক্লাস নোট"
+     },
+     "kind": "review",
+     "by": {
+      "en": "Setu notes",
+      "bn": "সেতু নোট"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-habibur-sarker",
+   "level": "university",
+   "field": "EEE",
+   "year": 3,
+   "district": "Dinajpur",
+   "available": true,
+   "name": "Habibur Sarker",
+   "initials": "HS",
+   "university": "Hajee Mohammad Danesh Science and Technology University",
+   "dept": {
+    "en": "EEE, 3rd year",
+    "bn": "ইইই, ৩য় বর্ষ"
+   },
+   "division": "rangpur",
+   "rating": 4.7,
+   "completed": 3,
+   "earned": 16500,
+   "skills": [
+    {
+     "name": "Graphic design",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "UI design",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Web development",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Technical writing",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Website for the school science club",
+      "bn": "স্কুলের বিজ্ঞান ক্লাবের ওয়েবসাইট"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Poster set for a tree-planting week",
+      "bn": "বৃক্ষরোপণ সপ্তাহের পোস্টার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-mousumi-akhter",
+   "level": "university",
+   "field": "CSE",
+   "year": 4,
+   "district": "Rangpur",
+   "available": true,
+   "name": "Mousumi Akhter",
+   "initials": "MA",
+   "university": "Begum Rokeya University",
+   "dept": {
+    "en": "CSE, 4th year",
+    "bn": "সিএসই, ৪র্থ বর্ষ"
+   },
+   "division": "rangpur",
+   "rating": 4.8,
+   "completed": 2,
+   "earned": 11000,
+   "skills": [
+    {
+     "name": "Arduino",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "CAD",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Flood-level alarm with a buzzer",
+      "bn": "বাজারসহ বন্যার পানির অ্যালার্ম"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "District science fair, runner-up",
+      "bn": "জেলা বিজ্ঞান মেলা, রানার-আপ"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-rafiul-karim",
+   "level": "school",
+   "field": "Science",
+   "year": 9,
+   "district": "Mymensingh",
+   "available": true,
+   "name": "Rafiul Karim",
+   "initials": "RK",
+   "university": "Mymensingh Zilla School",
+   "dept": {
+    "en": "Science, Class 9",
+    "bn": "বিজ্ঞান, ৯ম শ্রেণি"
+   },
+   "division": "mymensingh",
+   "rating": 4.8,
+   "completed": 1,
+   "earned": 2500,
+   "skills": [
+    {
+     "name": "Excel",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Power BI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data visualisation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Data cleaning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "School attendance dashboard",
+      "bn": "স্কুলের উপস্থিতির ড্যাশবোর্ড"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Sales records cleaned for a local shop",
+      "bn": "স্থানীয় দোকানের বিক্রির হিসাব পরিষ্কার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-sabina-yasmin",
+   "level": "school",
+   "field": "Business studies",
+   "year": 10,
+   "district": "Jamalpur",
+   "available": true,
+   "name": "Sabina Yasmin",
+   "initials": "SY",
+   "university": "Jamalpur Govt. Girls’ High School",
+   "dept": {
+    "en": "Business studies, Class 10",
+    "bn": "ব্যবসায় শিক্ষা, ১০ম শ্রেণি"
+   },
+   "division": "mymensingh",
+   "rating": 4.5,
+   "completed": 3,
+   "earned": 7500,
+   "skills": [
+    {
+     "name": "Statistics",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "R",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Field survey",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Excel",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Household water-use survey, 120 homes",
+      "bn": "পরিবারের পানি ব্যবহারের জরিপ, ১২০টি বাড়ি"
+     },
+     "kind": "research",
+     "by": {
+      "en": "Supervised research",
+      "bn": "তত্ত্বাবধানে গবেষণা"
+     }
+    },
+    {
+     "title": {
+      "en": "Upazila statistics quiz, first place",
+      "bn": "উপজেলা পরিসংখ্যান কুইজ, প্রথম স্থান"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-tamim-hasan",
+   "level": "college",
+   "field": "Science",
+   "year": 11,
+   "district": "Mymensingh",
+   "available": false,
+   "name": "Tamim Hasan",
+   "initials": "TH",
+   "university": "Ananda Mohan College",
+   "dept": {
+    "en": "Science, Class 11",
+    "bn": "বিজ্ঞান, একাদশ শ্রেণি"
+   },
+   "division": "mymensingh",
+   "rating": 4.7,
+   "completed": 2,
+   "earned": 5000,
+   "skills": [
+    {
+     "name": "Technical writing",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Bangla translation",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "First-aid guide in plain Bangla",
+      "bn": "সহজ বাংলায় প্রাথমিক চিকিৎসার নির্দেশিকা"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Class notes rated 4.5 and above",
+      "bn": "৪.৫ বা তার বেশি রেটিংয়ের ক্লাস নোট"
+     },
+     "kind": "review",
+     "by": {
+      "en": "Setu notes",
+      "bn": "সেতু নোট"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-lubna-jahan",
+   "level": "college",
+   "field": "Humanities",
+   "year": 12,
+   "district": "Netrokona",
+   "available": true,
+   "name": "Lubna Jahan",
+   "initials": "LJ",
+   "university": "Netrokona Govt. College",
+   "dept": {
+    "en": "Humanities, Class 12",
+    "bn": "মানবিক, দ্বাদশ শ্রেণি"
+   },
+   "division": "mymensingh",
+   "rating": 4.8,
+   "completed": 5,
+   "earned": 12500,
+   "skills": [
+    {
+     "name": "Graphic design",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Canva",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "UI design",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Web development",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Technical writing",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Website for the school science club",
+      "bn": "স্কুলের বিজ্ঞান ক্লাবের ওয়েবসাইট"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Poster set for a tree-planting week",
+      "bn": "বৃক্ষরোপণ সপ্তাহের পোস্টার"
+     },
+     "kind": "challenge",
+     "by": {
+      "en": "Paid challenge",
+      "bn": "পেইড চ্যালেঞ্জ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-jubayer-hossain",
+   "level": "university",
+   "field": "English",
+   "year": 4,
+   "district": "Mymensingh",
+   "available": true,
+   "name": "Jubayer Hossain",
+   "initials": "JH",
+   "university": "Bangladesh Agricultural University",
+   "dept": {
+    "en": "English, 4th year",
+    "bn": "ইংরেজি, ৪র্থ বর্ষ"
+   },
+   "division": "mymensingh",
+   "rating": 4.9,
+   "completed": 4,
+   "earned": 22000,
+   "skills": [
+    {
+     "name": "Arduino",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "CAD",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Python",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Flood-level alarm with a buzzer",
+      "bn": "বাজারসহ বন্যার পানির অ্যালার্ম"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "District science fair, runner-up",
+      "bn": "জেলা বিজ্ঞান মেলা, রানার-আপ"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
+  },
+  {
+   "id": "st-ayesha-siddika",
+   "level": "university",
+   "field": "Statistics",
+   "year": 1,
+   "district": "Mymensingh",
+   "available": true,
+   "name": "Ayesha Siddika",
+   "initials": "AS",
+   "university": "Jatiya Kabi Kazi Nazrul Islam University",
+   "dept": {
+    "en": "Statistics, 1st year",
+    "bn": "পরিসংখ্যান, ১ম বর্ষ"
+   },
+   "division": "mymensingh",
+   "rating": 4.6,
+   "completed": 6,
+   "earned": 33000,
+   "skills": [
+    {
+     "name": "Python",
+     "level": "advanced",
+     "verified": true
+    },
+    {
+     "name": "OpenCV",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Basic AI",
+     "level": "intermediate",
+     "verified": true
+    },
+    {
+     "name": "Machine learning",
+     "level": "beginner",
+     "verified": true
+    },
+    {
+     "name": "Statistics",
+     "level": "beginner",
+     "verified": false
+    }
+   ],
+   "evidence": [
+    {
+     "title": {
+      "en": "Vegetable sorting by photo",
+      "bn": "ছবি দেখে সবজি বাছাই"
+     },
+     "kind": "project",
+     "by": {
+      "en": "Reviewed by mentor",
+      "bn": "মেন্টর পর্যালোচিত"
+     }
+    },
+    {
+     "title": {
+      "en": "Divisional ICT olympiad, top 10",
+      "bn": "বিভাগীয় আইসিটি অলিম্পিয়াড, শীর্ষ ১০"
+     },
+     "kind": "award",
+     "by": {
+      "en": "Verified certificate",
+      "bn": "যাচাইকৃত সনদ"
+     }
+    }
+   ],
+   "points": 0
   }
  ],
  "challenges": [
@@ -942,6 +4150,333 @@
    "applicants": [],
    "invited": [],
    "solver": null
+  },
+  {
+   "id": "ch-soil-sensor",
+   "orgId": "agrosense",
+   "org": "AgroSense Ltd.",
+   "title": {
+    "en": "Low-cost soil moisture logger",
+    "bn": "স্বল্পমূল্যের মাটির আর্দ্রতা লগার"
+   },
+   "summary": {
+    "en": "Build a battery-powered logger that records soil moisture every hour and costs less than ৳1,200.",
+    "bn": "ব্যাটারিচালিত একটি লগার তৈরি করুন যা প্রতি ঘণ্টায় মাটির আর্দ্রতা রেকর্ড করে এবং খরচ ৳১,২০০-এর কম।"
+   },
+   "deliverables": {
+    "en": [
+     "Working prototype",
+     "Circuit diagram and parts list"
+    ],
+    "bn": [
+     "কার্যকর প্রোটোটাইপ",
+     "সার্কিট চিত্র ও যন্ত্রাংশের তালিকা"
+    ]
+   },
+   "skills": [
+    "Arduino",
+    "CAD"
+   ],
+   "reward": 14000,
+   "deadline": "2026-12-05",
+   "postedAt": "2026-10-11",
+   "formats": [
+    "solo",
+    "team"
+   ],
+   "status": "returned",
+   "applicants": [],
+   "invited": [],
+   "solver": null,
+   "reviewNote": "Say who pays for the parts and add a safety note for the battery, then send it again."
+  },
+  {
+   "id": "ch-price-board",
+   "orgId": "agrosense",
+   "org": "AgroSense Ltd.",
+   "title": {
+    "en": "Daily vegetable price board design",
+    "bn": "প্রতিদিনের সবজির দামের বোর্ড ডিজাইন"
+   },
+   "summary": {
+    "en": "Design a price board that farmers can read from three metres away, with a Canva file we can update every morning.",
+    "bn": "তিন মিটার দূর থেকে পড়া যায় এমন দামের বোর্ড ডিজাইন করুন, সাথে প্রতিদিন সকালে বদলানো যায় এমন ক্যানভা ফাইল দিন।"
+   },
+   "deliverables": {
+    "en": [
+     "Print-ready board",
+     "Editable Canva file"
+    ],
+    "bn": [
+     "ছাপার উপযোগী বোর্ড",
+     "সম্পাদনাযোগ্য ক্যানভা ফাইল"
+    ]
+   },
+   "skills": [
+    "Graphic design",
+    "Canva"
+   ],
+   "reward": 6000,
+   "deadline": "2026-11-14",
+   "postedAt": "2026-10-12",
+   "formats": [
+    "solo"
+   ],
+   "status": "open",
+   "applicants": [
+    "st-lamia-haque",
+    "st-tahmid-reza"
+   ],
+   "invited": [
+    "st-rahim"
+   ],
+   "solver": null
+  },
+  {
+   "id": "ch-yield-sheet",
+   "orgId": "agrosense",
+   "org": "AgroSense Ltd.",
+   "title": {
+    "en": "Rice yield calculator in Excel",
+    "bn": "এক্সেলে ধানের ফলন ক্যালকুলেটর"
+   },
+   "summary": {
+    "en": "Turn our paper yield table into a spreadsheet that field officers can use offline.",
+    "bn": "কাগজের ফলন সারণিকে মাঠকর্মীদের অফলাইনে ব্যবহারযোগ্য স্প্রেডশিটে রূপ দিন।"
+   },
+   "deliverables": {
+    "en": [
+     "Excel file with formulas",
+     "One-page user guide"
+    ],
+    "bn": [
+     "সূত্রসহ এক্সেল ফাইল",
+     "এক পৃষ্ঠার ব্যবহার নির্দেশিকা"
+    ]
+   },
+   "skills": [
+    "Excel",
+    "Python"
+   ],
+   "reward": 7500,
+   "deadline": "2026-11-18",
+   "postedAt": "2026-10-13",
+   "formats": [
+    "solo"
+   ],
+   "status": "open",
+   "applicants": [
+    "st-arman-siddique"
+   ],
+   "invited": [
+    "st-tasnim"
+   ],
+   "solver": null
+  },
+  {
+   "id": "ch-weed-drone",
+   "orgId": "agrosense",
+   "org": "AgroSense Ltd.",
+   "title": {
+    "en": "Spot weeds in drone photos",
+    "bn": "ড্রোনের ছবিতে আগাছা শনাক্ত করা"
+   },
+   "summary": {
+    "en": "Mark weed patches in 400 drone photos and write a script that finds them in new ones.",
+    "bn": "৪০০টি ড্রোনের ছবিতে আগাছা চিহ্নিত করুন এবং নতুন ছবিতে তা খোঁজার স্ক্রিপ্ট লিখুন।"
+   },
+   "deliverables": {
+    "en": [
+     "Marked photo set",
+     "Python script",
+     "Short accuracy note"
+    ],
+    "bn": [
+     "চিহ্নিত ছবির সেট",
+     "পাইথন স্ক্রিপ্ট",
+     "নির্ভুলতার সংক্ষিপ্ত নোট"
+    ]
+   },
+   "skills": [
+    "Python",
+    "OpenCV"
+   ],
+   "reward": 20000,
+   "deadline": "2026-11-28",
+   "postedAt": "2026-10-14",
+   "formats": [
+    "solo",
+    "team"
+   ],
+   "status": "open",
+   "applicants": [
+    "st-sadia",
+    "st-imran-gazi"
+   ],
+   "invited": [
+    "st-nusrat"
+   ],
+   "solver": null
+  },
+  {
+   "id": "ch-reading-fair",
+   "orgId": "aloshiksha",
+   "org": "Alo Shiksha Foundation",
+   "title": {
+    "en": "Banners for a village reading fair",
+    "bn": "গ্রামের বই মেলার ব্যানার"
+   },
+   "summary": {
+    "en": "Design four banners and a stage backdrop for our reading fair in Kurigram.",
+    "bn": "কুড়িগ্রামে আমাদের বই মেলার জন্য চারটি ব্যানার ও একটি মঞ্চের পর্দা ডিজাইন করুন।"
+   },
+   "deliverables": {
+    "en": [
+     "Four banners",
+     "Stage backdrop",
+     "Editable files"
+    ],
+    "bn": [
+     "চারটি ব্যানার",
+     "মঞ্চের পর্দা",
+     "সম্পাদনাযোগ্য ফাইল"
+    ]
+   },
+   "skills": [
+    "Graphic design",
+    "Canva"
+   ],
+   "reward": 5000,
+   "deadline": "2026-11-08",
+   "postedAt": "2026-10-04",
+   "formats": [
+    "solo"
+   ],
+   "status": "in_progress",
+   "applicants": [
+    "st-rahim"
+   ],
+   "invited": [],
+   "solver": "st-rahim"
+  },
+  {
+   "id": "ch-fee-tracker",
+   "orgId": "aloshiksha",
+   "org": "Alo Shiksha Foundation",
+   "title": {
+    "en": "Learning-centre fee tracker",
+    "bn": "শিক্ষাকেন্দ্রের ফি ট্র্যাকার"
+   },
+   "summary": {
+    "en": "Build a spreadsheet that shows which of our 12 centres are behind on rent and supplies.",
+    "bn": "১২টি কেন্দ্রের কোনটিতে ভাড়া ও উপকরণের টাকা বাকি, তা দেখানোর স্প্রেডশিট তৈরি করুন।"
+   },
+   "deliverables": {
+    "en": [
+     "Excel tracker",
+     "Short video or guide"
+    ],
+    "bn": [
+     "এক্সেল ট্র্যাকার",
+     "ছোট ভিডিও বা নির্দেশিকা"
+    ]
+   },
+   "skills": [
+    "Excel",
+    "Python"
+   ],
+   "reward": 6500,
+   "deadline": "2026-11-10",
+   "postedAt": "2026-10-05",
+   "formats": [
+    "solo"
+   ],
+   "status": "in_progress",
+   "applicants": [
+    "st-tasnim",
+    "st-nafis-iqbal"
+   ],
+   "invited": [],
+   "solver": "st-tasnim"
+  },
+  {
+   "id": "ch-bank-app-text",
+   "orgId": "nodibank",
+   "org": "Nodi Bank Ltd.",
+   "title": {
+    "en": "Rewrite our savings app in plain Bangla",
+    "bn": "সঞ্চয় অ্যাপের লেখা সহজ বাংলায়"
+   },
+   "summary": {
+    "en": "Rewrite 60 screens of app text so that a first-time user understands every button.",
+    "bn": "৬০টি স্ক্রিনের লেখা এমনভাবে লিখুন যেন নতুন ব্যবহারকারী প্রতিটি বোতাম বোঝেন।"
+   },
+   "deliverables": {
+    "en": [
+     "Sheet of old and new text",
+     "Note on words to avoid"
+    ],
+    "bn": [
+     "পুরোনো ও নতুন লেখার শিট",
+     "এড়িয়ে চলার শব্দের নোট"
+    ]
+   },
+   "skills": [
+    "Bangla translation",
+    "UI design",
+    "Technical writing"
+   ],
+   "reward": 11000,
+   "deadline": "2026-12-01",
+   "postedAt": "2026-10-15",
+   "formats": [
+    "solo"
+   ],
+   "status": "open",
+   "applicants": [
+    "st-anika"
+   ],
+   "invited": [],
+   "solver": null
+  },
+  {
+   "id": "ch-line-balance",
+   "orgId": "sonarthread",
+   "org": "Sonar Thread Apparels",
+   "title": {
+    "en": "Sewing-line output dashboard",
+    "bn": "সেলাই লাইনের উৎপাদন ড্যাশবোর্ড"
+   },
+   "summary": {
+    "en": "Show hourly output of eight sewing lines on one screen so that supervisors can see delays.",
+    "bn": "আটটি সেলাই লাইনের ঘণ্টাভিত্তিক উৎপাদন এক পর্দায় দেখান, যেন সুপারভাইজার দেরি ধরতে পারেন।"
+   },
+   "deliverables": {
+    "en": [
+     "Power BI dashboard",
+     "Data template"
+    ],
+    "bn": [
+     "পাওয়ার বিআই ড্যাশবোর্ড",
+     "ডেটা টেমপ্লেট"
+    ]
+   },
+   "skills": [
+    "Power BI",
+    "Excel",
+    "Data visualisation"
+   ],
+   "reward": 16000,
+   "deadline": "2026-12-10",
+   "postedAt": "2026-10-17",
+   "formats": [
+    "solo",
+    "team"
+   ],
+   "status": "review",
+   "applicants": [],
+   "invited": [],
+   "solver": null
   }
  ],
  "notes": [
@@ -1104,6 +4639,338 @@
    "ratings": 30,
    "status": "reviewed",
    "createdAt": "2026-10-13"
+  },
+  {
+   "id": "nt-rahim-poster",
+   "level": "school",
+   "authorId": "st-rahim",
+   "author": "Rahim Uddin",
+   "initials": "RU",
+   "title": {
+    "en": "Light: ray diagrams drawn step by step",
+    "bn": "আলো: ধাপে ধাপে আঁকা রশ্মিচিত্র"
+   },
+   "subject": {
+    "en": "Physics · Class 9–10",
+    "bn": "পদার্থবিজ্ঞান · ৯ম–১০ম শ্রেণি"
+   },
+   "pages": 4,
+   "rating": 4.6,
+   "ratings": 52,
+   "status": "reviewed",
+   "createdAt": "2026-09-19"
+  },
+  {
+   "id": "nt-rahim-chem",
+   "level": "school",
+   "authorId": "st-rahim",
+   "author": "Rahim Uddin",
+   "initials": "RU",
+   "title": {
+    "en": "Periodic table memory tricks",
+    "bn": "পর্যায় সারণি মনে রাখার কৌশল"
+   },
+   "subject": {
+    "en": "Chemistry · Class 9–10",
+    "bn": "রসায়ন · ৯ম–১০ম শ্রেণি"
+   },
+   "pages": 2,
+   "rating": 0,
+   "ratings": 0,
+   "status": "rejected",
+   "createdAt": "2026-10-08",
+   "reviewNote": {
+    "en": "Groups 3 and 13 are mixed up on page 2. Fix the table and send it again.",
+    "bn": "২য় পৃষ্ঠায় গ্রুপ ৩ ও ১৩ গুলিয়ে গেছে। সারণি ঠিক করে আবার পাঠান।"
+   }
+  },
+  {
+   "id": "nt-cell",
+   "level": "school",
+   "authorId": null,
+   "author": "Lamia H.",
+   "initials": "LH",
+   "title": {
+    "en": "Cell structure, labelled and coloured",
+    "bn": "কোষের গঠন, চিহ্নিত ও রঙিন"
+   },
+   "subject": {
+    "en": "Biology · Class 9–10",
+    "bn": "জীববিজ্ঞান · ৯ম–১০ম শ্রেণি"
+   },
+   "pages": 3,
+   "rating": 4.5,
+   "ratings": 61,
+   "status": "reviewed",
+   "createdAt": "2026-10-14"
+  },
+  {
+   "id": "nt-somas",
+   "level": "school",
+   "authorId": null,
+   "author": "Mehedi P.",
+   "initials": "MP",
+   "title": {
+    "en": "Samas and sandhi on two pages",
+    "bn": "দুই পৃষ্ঠায় সমাস ও সন্ধি"
+   },
+   "subject": {
+    "en": "Bangla 2nd paper · Class 9–10",
+    "bn": "বাংলা ২য় পত্র · ৯ম–১০ম শ্রেণি"
+   },
+   "pages": 2,
+   "rating": 4.2,
+   "ratings": 38,
+   "status": "reviewed",
+   "createdAt": "2026-09-30"
+  },
+  {
+   "id": "nt-bonds",
+   "level": "school",
+   "authorId": null,
+   "author": "Nayeem I.",
+   "initials": "NI",
+   "title": {
+    "en": "Ionic and covalent bonds, side by side",
+    "bn": "আয়নিক ও সমযোজী বন্ধন, পাশাপাশি"
+   },
+   "subject": {
+    "en": "Chemistry · Class 9–10",
+    "bn": "রসায়ন · ৯ম–১০ম শ্রেণি"
+   },
+   "pages": 3,
+   "rating": 4.8,
+   "ratings": 87,
+   "status": "reviewed",
+   "createdAt": "2026-10-06"
+  },
+  {
+   "id": "nt-ict-school",
+   "level": "school",
+   "authorId": null,
+   "author": "Shuvo M.",
+   "initials": "SM",
+   "title": {
+    "en": "Spreadsheet shortcuts with pictures",
+    "bn": "ছবিসহ স্প্রেডশিটের শর্টকাট"
+   },
+   "subject": {
+    "en": "ICT · Class 9–10",
+    "bn": "আইসিটি · ৯ম–১০ম শ্রেণি"
+   },
+   "pages": 4,
+   "rating": 0,
+   "ratings": 0,
+   "status": "in_review",
+   "createdAt": "2026-10-16"
+  },
+  {
+   "id": "nt-tasnim-cprog",
+   "level": "college",
+   "authorId": "st-tasnim",
+   "author": "Tasnim Ferdous",
+   "initials": "TF",
+   "title": {
+    "en": "C programming: 20 outputs explained",
+    "bn": "সি প্রোগ্রামিং: ২০টি আউটপুটের ব্যাখ্যা"
+   },
+   "subject": {
+    "en": "ICT · HSC",
+    "bn": "আইসিটি · এইচএসসি"
+   },
+   "pages": 6,
+   "rating": 0,
+   "ratings": 0,
+   "status": "in_review",
+   "createdAt": "2026-10-17"
+  },
+  {
+   "id": "nt-tasnim-orbit",
+   "level": "college",
+   "authorId": "st-tasnim",
+   "author": "Tasnim Ferdous",
+   "initials": "TF",
+   "title": {
+    "en": "Satellite motion formulas",
+    "bn": "কৃত্রিম উপগ্রহের গতির সূত্র"
+   },
+   "subject": {
+    "en": "Physics 1st paper · HSC",
+    "bn": "পদার্থবিজ্ঞান ১ম পত্র · এইচএসসি"
+   },
+   "pages": 3,
+   "rating": 0,
+   "ratings": 0,
+   "status": "rejected",
+   "createdAt": "2026-09-22",
+   "reviewNote": {
+    "en": "Two pages are copied from a guide book. Write them in your own words.",
+    "bn": "দুটি পৃষ্ঠা গাইড বই থেকে কপি করা। নিজের ভাষায় লিখুন।"
+   }
+  },
+  {
+   "id": "nt-plant",
+   "level": "college",
+   "authorId": null,
+   "author": "Riad H.",
+   "initials": "RH",
+   "title": {
+    "en": "Plant tissue, drawn and compared",
+    "bn": "উদ্ভিদ টিস্যু, চিত্র ও তুলনা"
+   },
+   "subject": {
+    "en": "Biology 1st paper · HSC",
+    "bn": "জীববিজ্ঞান ১ম পত্র · এইচএসসি"
+   },
+   "pages": 5,
+   "rating": 4.7,
+   "ratings": 96,
+   "status": "reviewed",
+   "createdAt": "2026-10-12"
+  },
+  {
+   "id": "nt-gas",
+   "level": "college",
+   "authorId": null,
+   "author": "Wasif K.",
+   "initials": "WK",
+   "title": {
+    "en": "Gas laws with 25 solved sums",
+    "bn": "২৫টি সমাধানসহ গ্যাসের সূত্র"
+   },
+   "subject": {
+    "en": "Chemistry 1st paper · HSC",
+    "bn": "রসায়ন ১ম পত্র · এইচএসসি"
+   },
+   "pages": 7,
+   "rating": 4.3,
+   "ratings": 44,
+   "status": "reviewed",
+   "createdAt": "2026-09-24"
+  },
+  {
+   "id": "nt-number",
+   "level": "college",
+   "authorId": null,
+   "author": "Ishrat Z.",
+   "initials": "IZ",
+   "title": {
+    "en": "Number systems, every conversion",
+    "bn": "সংখ্যা পদ্ধতি, সব রূপান্তর"
+   },
+   "subject": {
+    "en": "ICT · HSC",
+    "bn": "আইসিটি · এইচএসসি"
+   },
+   "pages": 4,
+   "rating": 4.8,
+   "ratings": 133,
+   "status": "reviewed",
+   "createdAt": "2026-10-15"
+  },
+  {
+   "id": "nt-nusrat-dp",
+   "level": "university",
+   "authorId": "st-nusrat",
+   "author": "Nusrat Akter",
+   "initials": "NA",
+   "title": {
+    "en": "Dynamic programming in six patterns",
+    "bn": "ছয়টি ধাঁচে ডায়নামিক প্রোগ্রামিং"
+   },
+   "subject": {
+    "en": "CSE-2201 · Algorithms",
+    "bn": "সিএসই-২২০১ · অ্যালগরিদম"
+   },
+   "pages": 9,
+   "rating": 0,
+   "ratings": 0,
+   "status": "in_review",
+   "createdAt": "2026-10-16"
+  },
+  {
+   "id": "nt-nusrat-os",
+   "level": "university",
+   "authorId": "st-nusrat",
+   "author": "Nusrat Akter",
+   "initials": "NA",
+   "title": {
+    "en": "Process scheduling, worked timelines",
+    "bn": "প্রসেস শিডিউলিং, টাইমলাইনসহ"
+   },
+   "subject": {
+    "en": "CSE-3101 · Operating systems",
+    "bn": "সিএসই-৩১০১ · অপারেটিং সিস্টেম"
+   },
+   "pages": 5,
+   "rating": 0,
+   "ratings": 0,
+   "status": "rejected",
+   "createdAt": "2026-09-27",
+   "reviewNote": {
+    "en": "The round-robin example on page 3 gives the wrong waiting time. Please correct it.",
+    "bn": "৩য় পৃষ্ঠায় রাউন্ড-রবিন উদাহরণে অপেক্ষার সময় ভুল। ঠিক করে দিন।"
+   }
+  },
+  {
+   "id": "nt-hash",
+   "level": "university",
+   "authorId": null,
+   "author": "Adnan R.",
+   "initials": "AR",
+   "title": {
+    "en": "Hashing: collisions on one page",
+    "bn": "হ্যাশিং: এক পৃষ্ঠায় কলিশন"
+   },
+   "subject": {
+    "en": "CSE-2101 · Data structures",
+    "bn": "সিএসই-২১০১ · ডেটা স্ট্রাকচার"
+   },
+   "pages": 1,
+   "rating": 4.6,
+   "ratings": 48,
+   "status": "reviewed",
+   "createdAt": "2026-10-15"
+  },
+  {
+   "id": "nt-regression",
+   "level": "university",
+   "authorId": null,
+   "author": "Priya D.",
+   "initials": "PD",
+   "title": {
+    "en": "Linear regression by hand, then in R",
+    "bn": "হাতে-কলমে ও R-এ লিনিয়ার রিগ্রেশন"
+   },
+   "subject": {
+    "en": "STAT-2105 · Regression",
+    "bn": "স্ট্যাট-২১০৫ · রিগ্রেশন"
+   },
+   "pages": 8,
+   "rating": 4.7,
+   "ratings": 65,
+   "status": "reviewed",
+   "createdAt": "2026-09-29"
+  },
+  {
+   "id": "nt-circuits",
+   "level": "university",
+   "authorId": null,
+   "author": "Tousif M.",
+   "initials": "TM",
+   "title": {
+    "en": "Circuit theorems with solved boards",
+    "bn": "সমাধানসহ সার্কিট থিওরেম"
+   },
+   "subject": {
+    "en": "EEE-1101 · Circuits",
+    "bn": "ইইই-১১০১ · সার্কিট"
+   },
+   "pages": 10,
+   "rating": 4.2,
+   "ratings": 27,
+   "status": "reviewed",
+   "createdAt": "2026-10-07"
   }
  ]
 }

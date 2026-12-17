@@ -20,6 +20,12 @@ export const reviewHistory = {
     { kind: 'approved', at: '2026-01-19' },
   ],
   'bk-highermath': [{ kind: 'submitted', at: '2026-10-14' }],
+  'bk-os': [
+    { kind: 'submitted', at: '2026-08-30' },
+    { kind: 'returned', at: '2026-09-05', note: { en: 'Page numbers are missing from the contents list.', bn: 'সূচিতে পৃষ্ঠা নম্বর নেই।' } },
+    { kind: 'resubmitted', at: '2026-09-09' },
+    { kind: 'returned', at: '2026-09-16' },
+  ],
   'bk-chemlab': [
     { kind: 'submitted', at: '2026-09-28' },
     { kind: 'returned', at: '2026-10-06' },

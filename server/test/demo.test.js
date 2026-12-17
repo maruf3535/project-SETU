@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { migrate } from '../src/migrate.js'
 import { as, call, ctx, owner, post, setUpTestApp, state, upload, verified } from './helpers.js'
 
 setUpTestApp()
@@ -31,4 +32,14 @@ test('only an owner can reset or see the cards, not even the team government des
   }
   const { cards } = (await call('GET', 'demo/cards', { cookies: gov })).json()
   assert.deepEqual([cards.length, cards.filter((c) => c.fake).length], [12, 2])
+})
+
+test('a deploy adds missing sample records and leaves the rest alone', async () => {
+  const count = async (table) => (await ctx.pool.query(`SELECT COUNT(*) AS n FROM ${table}`))[0][0].n
+  const before = [await count('students'), await count('challenges'), await count('notes'), await count('challenge_students')]
+  await ctx.pool.query("DELETE FROM challenges WHERE id = 'ch-leaf'")
+  await ctx.pool.query("UPDATE students SET points = 999 WHERE id = 'st-rahim'")
+  await migrate(() => {})
+  assert.deepEqual([await count('students'), await count('challenges'), await count('notes'), await count('challenge_students')], before)
+  assert.equal((await ctx.pool.query("SELECT points FROM students WHERE id = 'st-rahim'"))[0][0].points, 999)
 })
