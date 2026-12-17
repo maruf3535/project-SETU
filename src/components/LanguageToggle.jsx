@@ -17,7 +17,7 @@ export default function LanguageToggle() {
           lang={option.lang}
           aria-pressed={lang === option.lang}
           onClick={() => setLang(option.lang)}
-          className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors ${
+          className={`min-h-8 min-w-9 rounded-full px-2.5 py-1 text-xs font-semibold max-sm:min-h-9 transition-colors ${
             lang === option.lang ? 'bg-brand text-brand-ink' : 'text-ink-2 hover:text-ink'
           }`}
         >

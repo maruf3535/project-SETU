@@ -104,6 +104,15 @@ function Sidebar({ role, onNavigate, collapsed = false }) {
   )
 }
 
+function SampleTag({ className }) {
+  const { t } = useI18n()
+  return (
+    <span title={t('account.sampleHint')} className={`shrink-0 rounded-full bg-surface-2 px-2 py-0.5 font-sans text-[10px] font-semibold tracking-normal text-ink-2 normal-case ${className}`}>
+      {t('account.sampleTag')}
+    </span>
+  )
+}
+
 const SIDEBAR_KEY = 'setu.sidebarCollapsed'
 
 function readCollapsed() {
@@ -123,6 +132,7 @@ export default function PortalLayout({ role }) {
   const current = currentNavItem(role, pathname)
   const onProfile = pathname === `/${role}/profile`
   const tabs = portal.nav.filter((item) => item.tab)
+  const sample = !onProfile && !LIVE_PAGES[role].includes(current.key)
 
   function toggleSidebar() {
     setCollapsed((value) => {
@@ -188,19 +198,20 @@ export default function PortalLayout({ role }) {
               {collapsed ? <PanelLeftOpen className="size-5" /> : <PanelLeftClose className="size-5" />}
             </button>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[11px] font-semibold tracking-[0.14em] text-role uppercase">
-                {t(`portalTitles.${role}`)}
+              {/* On phones the tag sits on the small line above, so the page title keeps the width */}
+              <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-role uppercase">
+                <span className="truncate">{t(`portalTitles.${role}`)}</span>
+                {sample && <SampleTag className="sm:hidden" />}
               </p>
               <h1 className="flex items-center gap-2 font-display text-xl leading-tight font-semibold">
                 <span className="truncate">{onProfile ? t('profile.title') : t(`nav.${current.key}`)}</span>
-                {!onProfile && !LIVE_PAGES[role].includes(current.key) && (
-                  <span title={t('account.sampleHint')} className="shrink-0 rounded-full bg-surface-2 px-2 py-0.5 font-sans text-[10px] font-semibold text-ink-2">
-                    {t('account.sampleTag')}
-                  </span>
-                )}
+                {sample && <SampleTag className="max-sm:hidden" />}
               </h1>
             </div>
-            <LanguageToggle />
+            {/* Phones get these two in the avatar menu instead */}
+            <span className="hidden sm:block">
+              <LanguageToggle />
+            </span>
             <span className="hidden sm:block">
               <ThemeToggle />
             </span>

@@ -156,6 +156,15 @@
   flex: 1;
 }
 
+/* iPhone zooms into any text box under 16px and stays zoomed, so on phones boxes are never smaller */
+@media (max-width: 639.98px) {
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color']),
+  select,
+  textarea {
+    font-size: max(16px, 1em) !important;
+  }
+}
+
 /* Hero bridge: the arch draws itself once, then the stage nodes settle onto it */
 .setu-arch {
   animation: setu-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;

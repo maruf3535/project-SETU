@@ -1,10 +1,11 @@
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { gutter } from '../../components/gutter'
 import LanguageToggle from '../../components/LanguageToggle'
 import SetuMark from '../../components/SetuMark'
 import ThemeToggle from '../../components/ThemeToggle'
 import { portals } from '../../data/portals'
 import { useI18n } from '../../i18n/I18nProvider'
+import { homeFor, useSession } from '../../store/Session'
 
 // Setu means bridge. Government review is the keystone: it is what lets one side trust the other.
 const crossing = ['student', 'teacher', 'government', 'publisher', 'industry']
@@ -49,7 +50,13 @@ function Bridge() {
 // Screen 01 · Welcome. Everything fits on one screen; the bridge takes whatever height is left.
 export default function Welcome() {
   const { t } = useI18n()
+  const { user, shared, status } = useSession()
+  // Until the server says who this is, the buttons wait, so a signed-in visitor never sees them flash
+  const checking = !shared && status === 'loading'
   const button = 'rounded-2xl py-3 text-center font-semibold'
+
+  // Signed in already: straight to their own portal (or the ID step, if not verified yet)
+  if (user) return <Navigate to={homeFor(user)} replace />
 
   return (
     <div className="screen-fit flex flex-col bg-brand pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] text-brand-ink md:pb-0">
@@ -69,7 +76,7 @@ export default function Welcome() {
         <div className="flex flex-1 flex-col md:order-last md:col-span-2 md:h-full md:justify-end">
           <Bridge />
         </div>
-        <div className={`grid gap-2.5 md:pt-[clamp(1rem,5dvh,4rem)] md:pl-0! ${gutter}`}>
+        <div aria-busy={checking} className={`grid gap-2.5 transition-opacity ${checking ? 'invisible opacity-0' : 'opacity-100'} md:pt-[clamp(1rem,5dvh,4rem)] md:pl-0! ${gutter}`}>
           <Link to="/onboarding" className={`${button} bg-accent text-accent-ink transition-transform hover:-translate-y-px`}>
             {t('onboarding.welcome.create')}
           </Link>

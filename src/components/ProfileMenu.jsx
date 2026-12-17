@@ -5,6 +5,8 @@ import { useI18n } from '../i18n/I18nProvider'
 import { useSession } from '../store/Session'
 import { useProfile } from '../pages/profile/useProfile'
 import Avatar from './Avatar'
+import LanguageToggle from './LanguageToggle'
+import ThemeToggle from './ThemeToggle'
 import { useDismiss } from './useDismiss'
 
 // Top-right avatar: view or edit the signed-in user's profile, or sign out
@@ -38,6 +40,11 @@ export default function ProfileMenu({ role }) {
                 <p className="truncate text-sm font-semibold">{profile.name}</p>
                 <p className="truncate text-xs text-ink-2">{profile.email}</p>
               </div>
+            </div>
+            {/* On phones the top bar has no room for these, so they live here */}
+            <div className="flex items-center justify-between gap-3 border-t border-line px-3 pt-2.5 pb-1.5 sm:hidden">
+              <LanguageToggle />
+              <ThemeToggle />
             </div>
             <div className="my-1 border-t border-line" />
             <Link to={`/${role}/profile`} role="menuitem" onClick={close} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm hover:bg-surface-2">

@@ -73,7 +73,7 @@ function Header() {
           <SetuMark className="size-9" />
           <span className="font-display text-2xl font-semibold tracking-tight">{t('brand.name')}</span>
         </Link>
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {links.map(([id, key]) => (
             <button
               key={id}
@@ -97,7 +97,7 @@ function Header() {
         </span>
         <Link
           to="/welcome"
-          className="hidden rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink transition-transform hover:-translate-y-px sm:inline-block"
+          className="hidden rounded-full bg-accent px-4 py-2 text-sm font-semibold whitespace-nowrap text-accent-ink transition-transform hover:-translate-y-px sm:inline-block"
         >
           {t('landing.nav.demo')}
         </Link>
