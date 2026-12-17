@@ -56,7 +56,7 @@ export default function CoursePlayer({ role: roleProp }) {
       <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">
           {open ? (
-            <VideoPlayer key={lecture.id} lecture={lecture} courseTitle={course.title} onWatched={markWatched} />
+            <VideoPlayer key={lecture.id} courseId={course.id} lecture={lecture} courseTitle={course.title} onWatched={markWatched} />
           ) : (
             <div className="grid aspect-video place-items-center rounded-2xl border border-dashed border-line bg-surface p-6 text-center">
               <div>

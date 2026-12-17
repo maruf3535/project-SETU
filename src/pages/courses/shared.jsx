@@ -110,7 +110,7 @@ export function RoleTag({ role }) {
   return <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-ink-2">{t(`courses.roles.${role}`)}</span>
 }
 
-// Shown under every player: the demo plays one shared sample file
+// Shown under every player: the demo plays short YouTube clips, not the creator's own lectures
 export function DemoVideoNote({ className = '' }) {
   const { t } = useI18n()
   return (

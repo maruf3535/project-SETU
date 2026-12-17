@@ -270,7 +270,7 @@ function Decision({ course: stored }) {
         <Panel title={t('courses.gov.preview')} className="self-start">
           <div className="grid gap-5 p-5">
             <div>
-              <VideoPlayer key={lecture.id} lecture={lecture} courseTitle={course.title} onWatched={() => {}} />
+              <VideoPlayer key={lecture.id} courseId={course.id} lecture={lecture} courseTitle={course.title} onWatched={() => {}} />
               <DemoVideoNote className="mt-3" />
             </div>
             <p className="leading-relaxed">{L(course.about)}</p>

@@ -23,9 +23,6 @@ export const MIN_LECTURES = 2
 export const MAX_LECTURES = 20
 export const MIN_PRICE = 20
 
-// One shared sample video stands in for every lecture, like the single sample PDF for books
-export const SAMPLE_VIDEO = 'videos/sample.mp4'
-
 // Labels for practice-score subjects (reviewerPool scores in reviews.js)
 export const SUBJECT_LABELS = {
   physics: s('Physics', 'পদার্থবিজ্ঞান'),

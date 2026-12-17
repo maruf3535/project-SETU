@@ -1,16 +1,44 @@
-import { CirclePlay, Pause, Play, RotateCcw } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
-import { SAMPLE_VIDEO } from '../../data/demo/courses'
+import { CirclePlay, ExternalLink, Pause, Play, RotateCcw } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { clipFor } from '../../data/demo/courseVideos'
 import { useI18n } from '../../i18n/I18nProvider'
 
-const SAMPLE_SRC = `${import.meta.env.BASE_URL}${SAMPLE_VIDEO}`
 // The stand-in player runs a whole lecture in this many seconds
 const SIMULATED_SECONDS = 12
 const TICK_MS = 250
-// A real video counts as watched near the end, so skipping the credits still counts
-const WATCHED_AT = 0.9
-// Once the file has failed to load, later lectures go straight to the stand-in
-let sampleMissing = false
+// How long to wait for YouTube before showing the stand-in
+const LOAD_TIMEOUT_MS = 10000
+
+// YouTube's player script is loaded once, the first time a lecture is opened
+let youtubeApi = null
+function loadYouTube() {
+  youtubeApi ??= new Promise((resolve, reject) => {
+    if (window.YT?.Player) {
+      resolve(window.YT)
+      return
+    }
+    const script = document.createElement('script')
+    const fail = () => {
+      // Forget the failure, so the next lecture tries again
+      youtubeApi = null
+      script.remove()
+      reject(new Error('YouTube did not load'))
+    }
+    const timer = setTimeout(fail, LOAD_TIMEOUT_MS)
+    window.onYouTubeIframeAPIReady = () => {
+      clearTimeout(timer)
+      resolve(window.YT)
+    }
+    script.src = 'https://www.youtube.com/iframe_api'
+    script.async = true
+    script.onerror = () => {
+      clearTimeout(timer)
+      fail()
+    }
+    document.head.append(script)
+  })
+  return youtubeApi
+}
 
 function clock(seconds, num) {
   const m = Math.floor(seconds / 60)
@@ -18,7 +46,7 @@ function clock(seconds, num) {
   return `${num(m)}:${num(s).padStart(2, num(0))}`
 }
 
-// Stand-in shown while the sample file is missing: a poster with a simulated play bar, so watch progress still works
+// Stand-in shown when YouTube cannot be reached or a video was taken down: a poster with a simulated play bar, so watch progress still works
 function Placeholder({ lecture, courseTitle, onWatched }) {
   const { t, L, num } = useI18n()
   const [progress, setProgress] = useState(0)
@@ -92,42 +120,76 @@ function Placeholder({ lecture, courseTitle, onWatched }) {
   )
 }
 
-// Plays the shared sample video for every lecture; falls back to the stand-in when the file is not there
-export default function VideoPlayer({ lecture, courseTitle, onWatched }) {
+// Plays a few seconds of a public YouTube video for each lecture, with a credit to its channel.
+// Falls back to the stand-in when the video cannot play.
+export default function VideoPlayer({ courseId, lecture, courseTitle, onWatched }) {
   const { t } = useI18n()
-  const [missing, setMissing] = useState(() => sampleMissing)
-  const reported = useRef(false)
+  const [failed, setFailed] = useState(false)
+  const holder = useRef(null)
+  const watched = useRef(onWatched)
+  const clip = useMemo(() => clipFor(courseId, lecture.id), [courseId, lecture.id])
+  const label = t('courses.player.videoLabel')
 
-  function onTime(event) {
-    const video = event.currentTarget
-    if (!reported.current && video.duration && video.currentTime / video.duration >= WATCHED_AT) {
-      reported.current = true
-      onWatched()
+  useEffect(() => {
+    watched.current = onWatched
+  }, [onWatched])
+
+  useEffect(() => {
+    if (failed) return undefined
+    let player
+    let gone = false
+    // YouTube swaps this element for its iframe, so it is made here and not by React
+    const slot = document.createElement('div')
+    holder.current.append(slot)
+    const box = holder.current
+
+    loadYouTube()
+      .then((YT) => {
+        if (gone) return
+        player = new YT.Player(slot, {
+          host: 'https://www.youtube-nocookie.com',
+          width: '100%',
+          height: '100%',
+          videoId: clip.id,
+          playerVars: { start: clip.start, end: clip.end, playsinline: 1, rel: 0 },
+          events: {
+            onReady: () => {
+              if (!gone) player.getIframe().title = label
+            },
+            onError: () => {
+              if (!gone) setFailed(true)
+            },
+            onStateChange: ({ data }) => {
+              if (gone || data !== YT.PlayerState.ENDED) return
+              watched.current()
+              // Ready the same clip again, so replay does not run the whole video
+              player.cueVideoById({ videoId: clip.id, startSeconds: clip.start, endSeconds: clip.end })
+            },
+          },
+        })
+      })
+      .catch(() => {
+        if (!gone) setFailed(true)
+      })
+
+    return () => {
+      gone = true
+      player?.destroy?.()
+      box.replaceChildren()
     }
-  }
+  }, [clip, failed, label])
 
-  if (missing) return <Placeholder lecture={lecture} courseTitle={courseTitle} onWatched={onWatched} />
+  if (failed) return <Placeholder lecture={lecture} courseTitle={courseTitle} onWatched={onWatched} />
 
   return (
-    // The sample file has no captions; real lectures would ship a caption track
-    <video
-      src={SAMPLE_SRC}
-      controls
-      playsInline
-      preload="metadata"
-      aria-label={t('courses.player.videoLabel')}
-      onError={() => {
-        sampleMissing = true
-        setMissing(true)
-      }}
-      onTimeUpdate={onTime}
-      onEnded={() => {
-        if (!reported.current) {
-          reported.current = true
-          onWatched()
-        }
-      }}
-      className="aspect-video w-full rounded-2xl bg-black"
-    />
+    <div>
+      <div ref={holder} className="aspect-video w-full overflow-hidden rounded-2xl bg-black [&>iframe]:size-full" />
+      <p className="mt-2 text-xs break-words text-ink-2">
+        {t('courses.player.clipFrom')}{' '}
+        <a href={clip.url} target="_blank" rel="noreferrer" className="font-medium underline underline-offset-2 hover:text-ink">
+          {clip.title} · {clip.channel} <ExternalLink className="inline size-3" aria-hidden="true" />
+        </a>
+      </p>
+    </div>
   )
 }
