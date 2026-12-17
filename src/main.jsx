@@ -1,7 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { HashRouter } from 'react-router-dom'
+import { BrowserRouter, HashRouter } from 'react-router-dom'
 import App from './App.jsx'
+import { cleanUrls, openOldLink } from './appUrl'
 import ScrollTopButton from './components/ScrollTopButton'
 import { PasscodeProvider } from './components/Passcode'
 import { ToastProvider } from './components/Toast'
@@ -13,10 +14,12 @@ import { DemoStoreProvider } from './store/DemoStore'
 import { SessionProvider } from './store/Session'
 import { ThemeProvider } from './theme/ThemeProvider'
 
-// Hash routing keeps deep links working on static hosts (GitHub Pages has no SPA fallback)
+const Router = cleanUrls ? BrowserRouter : HashRouter
+openOldLink()
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <HashRouter>
+    <Router>
       <ThemeProvider>
         <I18nProvider>
           <ToastProvider>
@@ -34,6 +37,6 @@ createRoot(document.getElementById('root')).render(
           </ToastProvider>
         </I18nProvider>
       </ThemeProvider>
-    </HashRouter>
+    </Router>
   </StrictMode>,
 )

@@ -113,7 +113,7 @@ Post -> Review and fund (escrow) -> Open to solvers -> Solve and submit
 |------|-------|
 | UI framework | React 19 |
 | Build tool | Vite 8 |
-| Routing | React Router (hash routing) |
+| Routing | React Router (clean URLs; hash routing on GitHub Pages) |
 | Styling | Tailwind CSS v4 |
 | Icons | Lucide |
 | Charts | Recharts |

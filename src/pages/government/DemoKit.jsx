@@ -2,6 +2,7 @@ import { Printer, RotateCcw, TriangleAlert } from 'lucide-react'
 import QRCode from 'qrcode'
 import { useEffect, useState } from 'react'
 import { api } from '../../api/client'
+import { appUrl } from '../../appUrl'
 import SetuMark from '../../components/SetuMark'
 import { useToast } from '../../components/Toast'
 import { buttonStyles, Dialog, inputStyles, PageIntro, Panel } from '../../components/ui'
@@ -9,13 +10,11 @@ import { signupFields } from '../../data/onboarding'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useDemo } from '../../store/DemoStore'
 
-const siteUrl = () => `${window.location.origin}${window.location.pathname}`
-
 // What the QR code on a card opens: the sign-up form with the card's details filled in
 function cardUrl(card) {
   const known = { name: card.name, org: card.name, level: card.level, institution: card.institution, subject: card.subject, pubId: card.number, license: card.number }
   const params = signupFields[card.role].filter((f) => known[f.id]).map((f) => [f.id, known[f.id]])
-  return `${siteUrl()}#/onboarding/${card.role}/details?${new URLSearchParams([...params, ['card', card.number]])}`
+  return appUrl(`/onboarding/${card.role}/details?${new URLSearchParams([...params, ['card', card.number]])}`)
 }
 
 // Dark on white in both themes, so every phone camera can read it
@@ -121,11 +120,11 @@ export default function DemoKit() {
 
       <div className="print-area grid gap-6">
         <section className="flex flex-col items-center gap-5 rounded-2xl border border-line bg-white p-6 text-[#142a2e] sm:flex-row print:border-0 print:p-0">
-          <Qr url={`${siteUrl()}#/onboarding`} label={t('account.kit.joinQr')} className="size-44" />
+          <Qr url={appUrl('/onboarding')} label={t('account.kit.joinQr')} className="size-44" />
           <div className="min-w-0 text-center sm:text-left">
             <p className="font-display text-2xl font-semibold">{t('account.kit.joinTitle')}</p>
             <p className="mt-1">{t('account.kit.joinBody')}</p>
-            <p className="mt-3 font-semibold break-all">{siteUrl().replace(/^https?:\/\//, '').replace(/\/$/, '')}</p>
+            <p className="mt-3 font-semibold break-all">{appUrl().replace(/^https?:\/\//, '').replace(/\/$/, '')}</p>
           </div>
         </section>
 

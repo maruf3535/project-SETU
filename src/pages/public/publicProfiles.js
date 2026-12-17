@@ -1,8 +1,9 @@
+import { appUrl } from '../../appUrl'
 import { initialsOf, profiles } from '../../data/demo/profiles'
 import { students as seedStudents } from '../../data/demo/talent'
 import { researchTopics, teacherLevels } from '../../data/demo/teacher'
 
-// Public, government-verified pages live at /#/u/<slug>. Anyone can open them without signing in.
+// Public, government-verified pages live at /u/<slug>. Anyone can open them without signing in.
 
 export const slugify = (name) =>
   name
@@ -145,9 +146,9 @@ export function publicPathFor(record) {
   return `/u/${record.slug}`
 }
 
-// Absolute link for sharing (hash routing, so it works on GitHub Pages and Vercel alike)
+// Absolute link for sharing
 export function publicUrlFor(record) {
-  return `${window.location.origin}${window.location.pathname}#/u/${record.slug}`
+  return appUrl(publicPathFor(record))
 }
 
 export { reviewTeam }

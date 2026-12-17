@@ -10,7 +10,7 @@ import { FormError, inputClass, PasswordInput } from './fields'
 import OnboardingLayout from './OnboardingLayout'
 
 // Step 2: the account itself. The QR code on a sample card opens this page with the details filled in,
-// e.g. #/onboarding/student/details?name=…&level=…&institution=…&card=…
+// e.g. /onboarding/student/details?name=…&level=…&institution=…&card=…
 export default function Details() {
   const { role } = useParams()
   const [params] = useSearchParams()

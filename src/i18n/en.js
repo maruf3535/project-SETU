@@ -362,7 +362,7 @@ export default {
     private: 'This profile is private',
     privateBody: 'The owner has turned off their public profile.',
     notFound: 'Profile not found',
-    notFoundBody: 'Check the link. Public profiles look like …/#/u/name.',
+    notFoundBody: 'Check the link. Public profiles look like …/u/name.',
     home: 'Go to Setu',
     footer: 'Demo build: every name, number and record here is sample data. ID documents are never shown on public profiles.',
   },
@@ -767,9 +767,9 @@ export default {
     sidePanelBody: 'Exams, notes, books and job matches stay trustworthy because nobody joins anonymously.',
     welcome: {
       title: 'From learning to opportunity.',
-      body: 'One verified platform for students, teachers, publishers, industry and government reviewers.',
+      body: 'Learn, prove your skills and find real work, on one platform where every member’s ID is checked.',
       create: 'Create account',
-      signin: 'I already have an account',
+      signin: 'Sign in',
       website: 'About Setu',
     },
     signin: {

@@ -145,6 +145,17 @@
   --font-display: "Newsreader", "Noto Serif Bengali", Georgia, serif;
 }
 
+/* A .screen-fit page fills what is left under the notice banner, so the two together are one screen */
+#root:has(> .screen-fit) {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.screen-fit {
+  flex: 1;
+}
+
 /* Hero bridge: the arch draws itself once, then the stage nodes settle onto it */
 .setu-arch {
   animation: setu-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;

@@ -1,5 +1,6 @@
 import { Award, BadgeCheck, BookCheck, FlaskConical, FolderGit2, Plus, Share2, ShieldCheck, Star, Target } from 'lucide-react'
 import { useState } from 'react'
+import { appUrl } from '../../appUrl'
 import Avatar from '../../components/Avatar'
 import { useToast } from '../../components/Toast'
 import { buttonStyles, Dialog, inputStyles } from '../../components/ui'
@@ -23,7 +24,7 @@ export default function Portfolio() {
   const skills = [...student.skills].sort((a, b) => Number(b.verified) - Number(a.verified))
 
   async function share() {
-    const link = `${window.location.origin}${window.location.pathname}#/u/${slugFor(student.id, student.name)}`
+    const link = appUrl(`/u/${slugFor(student.id, student.name)}`)
     try {
       await navigator.clipboard.writeText(link)
     } catch {
