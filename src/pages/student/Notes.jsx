@@ -3,8 +3,12 @@ import { notePdf } from '../../components/pdf/pdfSources'
 import { useFileReader } from '../../components/pdf/useFileReader'
 import { useReader } from '../../components/pdf/useReader'
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { sendNoteFile } from '../../api/sendNote'
 import Avatar from '../../components/Avatar'
+import NoteComments, { CommentsButton } from '../../components/notes/NoteComments'
+import NoteTags from '../../components/notes/NoteTags'
+import { NOTE_TAGS } from '../../components/notes/noteTags'
 import { usePasscode } from '../../components/Passcode'
 import { useToast } from '../../components/Toast'
 import { buttonStyles, Dialog, inputStyles, PageIntro } from '../../components/ui'
@@ -35,11 +39,10 @@ function RateDialog({ note, onClose }) {
   const { student } = useCurrentStudent()
   const toast = useToast()
   const [stars, setStars] = useState(4)
-  const [tags, setTags] = useState([0, 1])
-  const tagLabels = t('student.notes.tags')
+  const [tags, setTags] = useState([])
 
   async function submit() {
-    if (!(await dispatch({ type: 'rateNote', noteId: note.id, stars, studentId: student.id }))) return onClose()
+    if (!(await dispatch({ type: 'rateNote', noteId: note.id, stars, tags, studentId: student.id }))) return onClose()
     toast(t('student.notes.ratedToast'))
     onClose()
   }
@@ -59,17 +62,17 @@ function RateDialog({ note, onClose }) {
         ))}
       </div>
       <div className="mt-4 flex flex-wrap justify-center gap-2">
-        {tagLabels.map((label, i) => {
-          const on = tags.includes(i)
+        {NOTE_TAGS.map((tag) => {
+          const on = tags.includes(tag)
           return (
             <button
-              key={label}
+              key={tag}
               type="button"
               aria-pressed={on}
-              onClick={() => setTags((current) => (on ? current.filter((x) => x !== i) : [...current, i]))}
+              onClick={() => setTags((current) => (on ? current.filter((x) => x !== tag) : [...current, tag]))}
               className={`rounded-full border px-3 py-1 text-sm ${on ? 'border-primary bg-primary text-primary-ink' : 'border-line text-ink-2'}`}
             >
-              {label}
+              {t(`comments.tags.${tag}`)}
             </button>
           )
         })}
@@ -154,11 +157,16 @@ function UploadDialog({ onClose }) {
 
 export default function Notes() {
   const { t, L, num, date } = useI18n()
-  const { notes, ratedNotes } = useDemo()
+  const { notes, ratedNotes, user } = useDemo()
   const { level, student, points } = useCurrentStudent()
   const [tab, setTab] = useState('top')
   const [rating, setRating] = useState(null)
   const [uploading, setUploading] = useState(false)
+  // ?comments=<note id> opens that note's comments, as a notification about a new comment does
+  const [params, setParams] = useSearchParams()
+  const discussed = notes.find((n) => n.id === params.get('comments') && n.status === 'reviewed')
+  const openComments = (note) => setParams({ comments: note.id }, { replace: true })
+  const closeComments = () => setParams({}, { replace: true })
   const [openReader, reader] = useReader()
   const [openFile, viewer] = useFileReader()
 
@@ -244,6 +252,7 @@ export default function Notes() {
                     <button type="button" onClick={() => readNote(note, 1)} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
                       <BookOpenText className="size-4" /> {t('pdf.openNote')}
                     </button>
+                    {note.status === 'reviewed' && <NoteTags tags={note.tags} className="mt-4" />}
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
                       <span className="flex items-center gap-2 text-ink-2">
                         {note.ratings ? (
@@ -257,13 +266,17 @@ export default function Notes() {
                         )}
                         <span>· {date(note.createdAt, { day: 'numeric', month: 'short' })}</span>
                       </span>
-                      {own ? (
-                        <span className="text-xs font-semibold text-primary">{t('student.notes.own')}</span>
-                      ) : note.status === 'reviewed' && (
-                        <button type="button" disabled={rated} onClick={() => setRating(note)} className={`${buttonStyles.ghost} py-1.5`}>
-                          <Star className="size-4" /> {rated ? t('student.notes.rated') : t('student.notes.rate')}
-                        </button>
-                      )}
+                      <span className="flex flex-wrap items-center gap-2">
+                        {/* Comments live on the server; the copy of the site without it has none */}
+                        {note.status === 'reviewed' && note.comments !== undefined && user && <CommentsButton note={note} onOpen={openComments} />}
+                        {own ? (
+                          <span className="text-xs font-semibold text-primary">{t('student.notes.own')}</span>
+                        ) : note.status === 'reviewed' && (
+                          <button type="button" disabled={rated} onClick={() => setRating(note)} className={`${buttonStyles.ghost} py-1.5`}>
+                            <Star className="size-4" /> {rated ? t('student.notes.rated') : t('student.notes.rate')}
+                          </button>
+                        )}
+                      </span>
                     </div>
                     {note.reviewNote && note.status === 'rejected' && own && <p className="mt-3 rounded-xl bg-bad-soft px-3 py-2 text-sm">{L(note.reviewNote)}</p>}
                   </li>
@@ -304,6 +317,7 @@ export default function Notes() {
         </aside>
       </div>
 
+      {discussed && <NoteComments note={discussed} canWrite onClose={closeComments} />}
       {rating && <RateDialog note={rating} onClose={() => setRating(null)} />}
       {reader}
       {viewer}

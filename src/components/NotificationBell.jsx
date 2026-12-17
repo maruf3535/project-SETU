@@ -1,4 +1,4 @@
-import { Banknote, Bell, BookOpen, CircleCheck, Clock3, IdCard, Inbox, Mail, MonitorPlay, PenLine, ScanLine, Undo2, Users } from 'lucide-react'
+import { Banknote, Bell, Flag, MessageSquare, BookOpen, CircleCheck, Clock3, IdCard, Inbox, Mail, MonitorPlay, PenLine, ScanLine, Undo2, Users } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n/I18nProvider'
@@ -11,11 +11,24 @@ import { useDismiss } from './useDismiss'
 // Builds the signed-in role's notifications from the shared demo data, newest decisions first
 function useNotifications(role) {
   const { t, L, money, num } = useI18n()
-  const { challenges, projects, notes, books, studentById, idRequests, actorId: me } = useDemo()
+  const { challenges, projects, notes, books, studentById, idRequests, reportedComments, actorId: me } = useDemo()
   const { courses } = useCourses()
   // Courses the signed-in student's teacher recommended to their section
   const recommended = useRecommendations({ role: 'student', id: me })
   const items = []
+  // The newest comment of someone else on each of my notes; a newer one counts as unseen again
+  const commentsOn = (list, author, portal) =>
+    list
+      .filter((n) => n.authorId === author && n.newestComment)
+      .forEach((n) =>
+        items.push({
+          id: `cm-${n.newestComment.id}`,
+          icon: MessageSquare,
+          tone: 'primary',
+          to: `/${portal}/notes?comments=${n.id}`,
+          text: t('comments.newOnYours', { name: n.newestComment.name, title: L(n.title) }),
+        }),
+      )
 
   if (role === 'industry') {
     const mine = challenges.filter((c) => c.orgId === me)
@@ -58,6 +71,7 @@ function useNotifications(role) {
         text: t({ reviewed: 'notify.noteLive', in_review: 'notify.noteReview', rejected: 'account.work.returnedNotice' }[n.status], { title: L(n.title) }),
       }),
     )
+    commentsOn(notes, me, 'student')
     courses
       .filter((c) => c.status === 'live' && recommended[c.id])
       .forEach((c) =>
@@ -78,6 +92,9 @@ function useNotifications(role) {
     challenges.filter((c) => c.status === 'review').forEach((c) =>
       items.push({ id: `gq-${c.id}`, icon: Inbox, tone: 'accent', to: '/government', text: t('notify.toReview', { title: L(c.title) }) }),
     )
+    reportedComments.forEach((c) =>
+      items.push({ id: `gc-${c.id}`, icon: Flag, tone: 'warn', to: '/government?tab=comments', text: t('comments.desk.notify', { title: L(c.noteTitle) }) }),
+    )
     notes.filter((n) => n.status === 'in_review').forEach((n) =>
       items.push({ id: `gn-${n.id}`, icon: PenLine, tone: 'primary', to: '/government', text: t('notify.noteToReview', { title: L(n.title) }) }),
     )
@@ -96,6 +113,7 @@ function useNotifications(role) {
   }
 
   if (role === 'teacher') {
+    commentsOn(notes, me, 'teacher')
     items.push({ id: 'omr-batch', icon: ScanLine, tone: 'primary', to: '/teacher/omr', text: t('notify.omr') })
     items.push({ id: 'books-free', icon: BookOpen, tone: 'ok', to: '/teacher', text: t('notify.teacherBook') })
   }

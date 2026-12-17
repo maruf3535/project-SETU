@@ -303,6 +303,7 @@ function merge(local, shared, user) {
     profiles: shared?.profiles ?? local.profiles,
     people: shared?.people ?? [],
     idRequests: shared?.idRequests ?? [],
+    reportedComments: shared?.reportedComments ?? [],
     user,
     actorId: user?.actorId ?? null,
     studentLevel: user?.role === 'student' ? user.details.level : local.studentLevel,
@@ -326,8 +327,9 @@ function DemoStore({ storageKey, children }) {
   // Says in the user's language why the server refused
   const explain = useCallback(
     (error) => {
-      const text = t(`account.errors.${error.code}`)
-      toast(text.startsWith('account.errors.') ? t('account.errors.server_error') : text, 'error')
+      // Comment errors have their own file
+      const known = [`account.errors.${error.code}`, `comments.errors.${error.code}`].map((key) => [key, t(key)]).find(([key, text]) => text !== key)
+      toast(known ? known[1] : t('account.errors.server_error'), 'error')
     },
     [t, toast],
   )

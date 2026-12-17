@@ -1,7 +1,10 @@
 import { BookOpen, CircleCheck, Clock3, FileUp, Gift, Star, Undo2, Upload } from 'lucide-react'
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { sendNoteFile } from '../../api/sendNote'
 import { useFileReader } from '../../components/pdf/useFileReader'
+import NoteComments, { CommentsButton } from '../../components/notes/NoteComments'
+import NoteTags from '../../components/notes/NoteTags'
 import { usePasscode } from '../../components/Passcode'
 import { useToast } from '../../components/Toast'
 import { buttonStyles, inputStyles, PageIntro, Panel } from '../../components/ui'
@@ -16,6 +19,8 @@ const statusStyles = {
   in_review: { className: 'bg-warn-soft text-warn', icon: Clock3 },
   rejected: { className: 'bg-bad-soft text-bad', icon: Undo2 },
 }
+// Which students' notes a teacher reads, the same as TEACHES in server/src/notes.js
+const NOTE_LEVEL = { primary: 'school', highSchool: 'school', collegeTeacher: 'college', universityTeacher: 'university' }
 const COVER_STYLES = { teal: 'bg-brand text-brand-ink', amber: 'bg-accent text-accent-ink', mist: 'bg-surface-2 text-ink' }
 
 export default function ClassNotes() {
@@ -26,7 +31,7 @@ export default function ClassNotes() {
 function ClassNotesPage() {
   const { t, L, num, date } = useI18n()
   const { level, persona } = useTeacher()
-  const { notes, books, dispatch, explain } = useDemo()
+  const { notes, books, dispatch, explain, user } = useDemo()
   const toast = useToast()
   const confirmPasscode = usePasscode()
   const defaultSubject = L(persona.subjects[0].label) + (level === 'school' ? ` · ${L(persona.classes[0].label)}` : '')
@@ -35,10 +40,15 @@ function ClassNotesPage() {
   const [file, setFile] = useState(null)
   const [sending, setSending] = useState(false)
   const [openFile, viewer] = useFileReader()
+  // ?comments=<note id> opens that note's comments, as a notification about a new comment does
+  const [params, setParams] = useSearchParams()
+  const discussed = notes.find((n) => n.id === params.get('comments') && n.status === 'reviewed')
 
   // Uploaded notes live in the shared store; seeded ones come from the teacher data unless the store already has them
   const fromStore = notes.filter((n) => n.authorId === persona.id)
   const mine = [...fromStore, ...teacherNotes.filter((n) => n.authorId === persona.id && !fromStore.some((s) => s.id === n.id))]
+  // Reviewed notes by others at this teacher's level, which the teacher can read and comment on
+  const shared = notes.filter((n) => n.status === 'reviewed' && n.authorId !== persona.id && n.level === (NOTE_LEVEL[user?.details.level] ?? level) && n.comments !== undefined)
   const copies = books.filter((b) => teacherCopies[level].includes(b.id))
 
   async function upload(event) {
@@ -105,6 +115,12 @@ function ClassNotesPage() {
                             <Star className="size-3.5 fill-accent text-accent" /> {num(note.rating)} · {t('teacher.notes.ratings', { n: num(note.ratings) })}
                           </p>
                         )}
+                        {note.status === 'reviewed' && <NoteTags tags={note.tags} className="mt-2" />}
+                        {note.status === 'reviewed' && note.comments !== undefined && (
+                          <div className="mt-2">
+                            <CommentsButton note={note} onOpen={(n) => setParams({ comments: n.id }, { replace: true })} />
+                          </div>
+                        )}
                         {note.status === 'rejected' && note.reviewNote && <p className="mt-2 rounded-xl bg-bad-soft px-3 py-2 text-sm">{L(note.reviewNote)}</p>}
                       </div>
                       <span className={`inline-flex shrink-0 items-center gap-1.5 self-start rounded-full px-2.5 py-1 text-xs font-semibold sm:self-center ${status.className}`}>
@@ -118,6 +134,27 @@ function ClassNotesPage() {
               <p className="px-5 py-6 text-ink-2">{t('teacher.notes.empty')}</p>
             )}
           </Panel>
+
+          {shared.length > 0 && (
+            <Panel title={t('comments.teacher.title', { n: num(shared.length) })}>
+              <p className="border-b border-line px-5 py-3 text-sm text-ink-2">{t('comments.teacher.body')}</p>
+              <ul className="divide-y divide-line">
+                {shared.map((note) => (
+                  <li key={note.id} className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:gap-4">
+                    <div className="min-w-0 flex-1">
+                      <p className="font-semibold">{L(note.title)}</p>
+                      <p className="text-sm text-ink-2">
+                        {note.author} · {L(note.subject)}
+                        {note.ratings > 0 && ` · ★ ${num(note.rating)}`}
+                      </p>
+                      <NoteTags tags={note.tags} className="mt-2" />
+                    </div>
+                    <CommentsButton note={note} onOpen={(n) => setParams({ comments: n.id }, { replace: true })} />
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          )}
 
           <section>
             <h2 className="flex items-center gap-2 font-semibold">
@@ -181,6 +218,7 @@ function ClassNotesPage() {
           </form>
         </Panel>
       </div>
+      {discussed && <NoteComments note={discussed} canWrite onClose={() => setParams({}, { replace: true })} />}
       {viewer}
     </div>
   )

@@ -1,6 +1,7 @@
 import cookie from '@fastify/cookie'
 import rateLimit from '@fastify/rate-limit'
 import Fastify from 'fastify'
+import { activityRoutes } from './activity.js'
 import { authRoutes } from './auth.js'
 import { canReadWork, challengeRoutes } from './challenges.js'
 import { createChanges } from './changes.js'
@@ -72,6 +73,7 @@ export async function buildApp({ pool, origin, storage, logger = false, push: pu
   await app.register(challengeRoutes, { prefix: '/api', pool, changes, push })
   await app.register(noteRoutes, { prefix: '/api', pool, changes, push })
   await app.register(ownerRoutes, { prefix: '/api', pool, changes })
+  await app.register(activityRoutes, { prefix: '/api', pool })
   await app.register(demoRoutes, { prefix: '/api', pool, changes, storage })
   await app.register(stateRoutes, { prefix: '/api', pool, changes })
   return app

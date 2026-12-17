@@ -1,7 +1,9 @@
+import { logActivity } from './activity.js'
 import { newPassword } from './accounts.js'
 import { ApiError } from './errors.js'
 import { hashPassword } from './passwords.js'
 import { openPassword, sealPassword } from './shownPasswords.js'
+import { inTransaction } from './transaction.js'
 import { requireUser } from './users.js'
 
 const OWNER = { roles: ['owner'] }
@@ -40,37 +42,48 @@ const suspendBody = { type: 'object', required: ['suspended'], properties: { sus
 export async function ownerRoutes(app, { pool, changes }) {
   app.post('/owner/settings', { schema: { body: settingsBody } }, async (request, reply) => {
     const owner = await requireOwner(pool, request)
-    await pool.execute("UPDATE settings SET value = ? WHERE name = 'passcode'", [JSON.stringify(request.body.passcode)])
-    request.log.info({ by: owner.id, passcode: request.body.passcode }, 'settings changed')
+    const { passcode } = request.body
+    await inTransaction(pool, async (db) => {
+      const [[now]] = await db.query("SELECT value FROM settings WHERE name = 'passcode' FOR UPDATE")
+      if (now?.value === passcode) return
+      await db.execute("UPDATE settings SET value = ? WHERE name = 'passcode'", [JSON.stringify(passcode)])
+      await logActivity(db, owner, passcode ? 'passcode.on' : 'passcode.off', { type: 'setting', id: 'passcode' })
+    })
+    request.log.info({ by: owner.id, passcode }, 'settings changed')
     changes.bump()
     return reply.code(204).send()
   })
 
   // Owners are managed on the server only, so one owner cannot lock out another from here
-  async function target(id) {
-    const [[user]] = await pool.execute('SELECT * FROM users WHERE id = ?', [id])
+  async function target(id, db = pool, lock = '') {
+    const [[user]] = await db.execute(`SELECT * FROM users WHERE id = ? ${lock}`, [id])
     if (!user) throw new ApiError(404, 'not_found', 'No such account')
     if (user.role === 'owner') throw new ApiError(403, 'owner_account', 'Owner accounts are changed on the server')
     return user
   }
 
   // Every browser of the account: no session and no notifications
-  async function signOutEverywhere(userId) {
-    await pool.execute('DELETE FROM sessions WHERE user_id = ?', [userId])
-    await pool.execute('DELETE FROM push_subscriptions WHERE user_id = ?', [userId])
+  async function signOutEverywhere(userId, db = pool) {
+    await db.execute('DELETE FROM sessions WHERE user_id = ?', [userId])
+    await db.execute('DELETE FROM push_subscriptions WHERE user_id = ?', [userId])
   }
 
   // A suspended account is signed out everywhere and cannot sign in until it is let back
   app.post('/owner/users/:id/suspend', { schema: { body: suspendBody } }, async (request, reply) => {
     const owner = await requireOwner(pool, request)
-    const user = await target(request.params.id)
     const { suspended } = request.body
-    if (suspended === (user.status === 'suspended')) return reply.code(204).send()
-    // Coming back, the account returns to where its ID review left it
-    const [[last]] = await pool.execute('SELECT status FROM verifications WHERE user_id = ? ORDER BY id DESC LIMIT 1', [user.id])
-    const back = user.verified_at ? 'verified' : last?.status === 'rejected' ? 'rejected' : 'pending'
-    await pool.execute('UPDATE users SET status = ? WHERE id = ?', [suspended ? 'suspended' : back, user.id])
-    if (suspended) await signOutEverywhere(user.id)
+    const user = await inTransaction(pool, async (db) => {
+      const user = await target(request.params.id, db, 'FOR UPDATE')
+      if (suspended === (user.status === 'suspended')) return null
+      // Coming back, the account returns to where its ID review left it
+      const [[last]] = await db.execute('SELECT status FROM verifications WHERE user_id = ? ORDER BY id DESC LIMIT 1', [user.id])
+      const back = user.verified_at ? 'verified' : last?.status === 'rejected' ? 'rejected' : 'pending'
+      await db.execute('UPDATE users SET status = ? WHERE id = ?', [suspended ? 'suspended' : back, user.id])
+      if (suspended) await signOutEverywhere(user.id, db)
+      await logActivity(db, owner, suspended ? 'account.suspend' : 'account.unsuspend', { type: 'account', id: user.id, title: user.display_name })
+      return user
+    })
+    if (!user) return reply.code(204).send()
     request.log.info({ by: owner.id, user: user.id, suspended }, 'account suspension changed')
     changes.bump()
     return reply.code(204).send()

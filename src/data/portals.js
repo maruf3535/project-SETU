@@ -7,6 +7,7 @@ import {
   FileText,
   FlaskConical,
   GraduationCap,
+  History,
   Handshake,
   House,
   IdCard,
@@ -105,6 +106,7 @@ export const portals = {
       { path: 'integrity', key: 'integrity', icon: ShieldAlert, tab: true },
       { path: 'courses', key: 'courseReview', icon: ListVideo },
       { path: 'insights', key: 'insights', icon: ChartColumn, tab: true },
+      { path: 'activity', key: 'activity', icon: History },
     ],
   },
   owner: {
@@ -116,6 +118,7 @@ export const portals = {
       { path: '', key: 'control', icon: SlidersHorizontal, tab: true },
       { path: 'users', key: 'users', icon: Users, tab: true },
       { path: 'demo-kit', key: 'demoKit', icon: QrCode, tab: true },
+      { path: 'activity', key: 'activity', icon: History, tab: true },
     ],
   },
 }
@@ -135,6 +138,6 @@ export const LIVE_PAGES = {
   teacher: ['classNotes'],
   publisher: [],
   industry: ['overview', 'challenges', 'postChallenge', 'talent'],
-  government: ['queue', 'ids'],
-  owner: ['control', 'users', 'demoKit'],
+  government: ['queue', 'ids', 'activity'],
+  owner: ['control', 'users', 'demoKit', 'activity'],
 }

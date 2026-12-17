@@ -22,4 +22,6 @@ export const msg = {
   noteSent: (name, t) => two({ title: 'Note to review', body: `${name}: ${t}` }, { title: 'পর্যালোচনার জন্য নোট', body: `${name}: ${t}` }),
   noteLive: (t, points) => two({ title: 'Your note is live', body: `“${t}” is public now. +${points} points.` }, { title: 'আপনার নোট প্রকাশিত হয়েছে', body: `“${t}” এখন সবার জন্য। +${points} পয়েন্ট।` }),
   noteReturned: (note) => two({ title: 'Note sent back', body: note }, { title: 'নোট ফেরত পাঠানো হয়েছে', body: note }),
+  commented: (name, t) => two({ title: 'New comment on your note', body: `${name} commented on “${titleOf(t, 'en')}”.` }, { title: 'আপনার নোটে নতুন মন্তব্য', body: `${name} “${titleOf(t, 'bn')}” নোটে মন্তব্য করেছেন।` }),
+  commentReported: (t) => two({ title: 'Comment reported', body: `On the note “${titleOf(t, 'en')}”.` }, { title: 'একটি মন্তব্য রিপোর্ট হয়েছে', body: `“${titleOf(t, 'bn')}” নোটে।` }),
 }

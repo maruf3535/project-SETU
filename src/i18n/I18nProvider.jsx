@@ -2,6 +2,8 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import bnBase from './bn'
 import enBase from './en'
 import account from './portals/account'
+import activity from './portals/activity'
+import comments from './portals/comments'
 import courses from './portals/courses'
 import filters from './portals/filters'
 import government from './portals/government'
@@ -11,7 +13,7 @@ import story from './portals/story'
 import teacher from './portals/teacher'
 
 // Portal text lives in its own file per portal, mounted under the portal's name (t('teacher.…'))
-const portalTexts = { account, teacher, government, publisher, reviews, courses, filters, story }
+const portalTexts = { account, activity, comments, teacher, government, publisher, reviews, courses, filters, story }
 const en = { ...enBase, ...Object.fromEntries(Object.entries(portalTexts).map(([k, v]) => [k, v.en])) }
 const bn = { ...bnBase, ...Object.fromEntries(Object.entries(portalTexts).map(([k, v]) => [k, v.bn])) }
 const dictionaries = { en, bn }

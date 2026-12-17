@@ -9,6 +9,7 @@ import { signupFields } from '../../data/onboarding'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useDemo } from '../../store/DemoStore'
 import { defaultPrivacy, publicDirectory, publicPathFor, publicUrlFor } from '../public/publicProfiles'
+import ActivityLog from '../activity/ActivityLog'
 import { useProfile } from './useProfile'
 
 const DIVISIONS = ['dhaka', 'chattogram', 'rajshahi', 'khulna', 'barishal', 'sylhet', 'rangpur', 'mymensingh']
@@ -264,6 +265,12 @@ function ProfileForm({ role }) {
           </section>
 
           <PublicProfileSection role={role} profileId={profile.id} editing={editing} />
+
+          {!editing && (
+            <section className="rounded-2xl border border-line bg-surface p-5">
+              <ActivityLog scope="own" embedded />
+            </section>
+          )}
 
           <p className="flex items-center gap-2 text-sm text-ink-2">
             <ShieldCheck className="size-4 shrink-0 text-primary" /> {t('profile.idPrivate')}

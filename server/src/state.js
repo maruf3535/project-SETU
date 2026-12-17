@@ -1,6 +1,6 @@
 import { listChallenges } from './challenges.js'
 import { currentRun } from './demo.js'
-import { listNotes } from './notes.js'
+import { listNotes, reportedComments } from './notes.js'
 import { controlState, readSettings } from './owner.js'
 import { listProfiles, listStudents } from './students.js'
 import { actorOf, findSessionUser, ownUser } from './users.js'
@@ -27,7 +27,10 @@ export async function stateRoutes(app, { pool, changes }) {
     if (!viewer) return state
     Object.assign(state, await listNotes(pool, viewer))
     if (user.role === 'student') state.points = { [actorOf(user)]: points[actorOf(user)] ?? 0 }
-    if (user.role === 'government') state.idRequests = await idRequests(pool)
+    if (user.role === 'government') {
+      state.idRequests = await idRequests(pool)
+      state.reportedComments = await reportedComments(pool)
+    }
     if (user.role === 'owner') state.control = await controlState(pool)
     return state
   })

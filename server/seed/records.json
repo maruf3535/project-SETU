@@ -4498,7 +4498,13 @@
    "rating": 4.7,
    "ratings": 98,
    "status": "reviewed",
-   "createdAt": "2026-10-11"
+   "createdAt": "2026-10-11",
+   "tags": {
+    "clear": 61,
+    "accurate": 34,
+    "organised": 22,
+    "examples": 9
+   }
   },
   {
    "id": "nt-newton",
@@ -4518,7 +4524,13 @@
    "rating": 4.9,
    "ratings": 164,
    "status": "reviewed",
-   "createdAt": "2026-10-02"
+   "createdAt": "2026-10-02",
+   "tags": {
+    "clear": 88,
+    "accurate": 52,
+    "organised": 47,
+    "examples": 103
+   }
   },
   {
    "id": "nt-rahim",
@@ -4558,7 +4570,13 @@
    "rating": 4.9,
    "ratings": 212,
    "status": "reviewed",
-   "createdAt": "2026-09-28"
+   "createdAt": "2026-09-28",
+   "tags": {
+    "clear": 74,
+    "accurate": 96,
+    "organised": 131,
+    "examples": 40
+   }
   },
   {
    "id": "nt-mole",
@@ -4578,7 +4596,13 @@
    "rating": 4.6,
    "ratings": 41,
    "status": "reviewed",
-   "createdAt": "2026-10-05"
+   "createdAt": "2026-10-05",
+   "tags": {
+    "clear": 24,
+    "accurate": 15,
+    "organised": 8,
+    "examples": 19
+   }
   },
   {
    "id": "nt-vectors",
@@ -4598,7 +4622,13 @@
    "rating": 4.4,
    "ratings": 57,
    "status": "reviewed",
-   "createdAt": "2026-10-09"
+   "createdAt": "2026-10-09",
+   "tags": {
+    "clear": 17,
+    "accurate": 26,
+    "organised": 12,
+    "examples": 33
+   }
   },
   {
    "id": "nt-graphs",
@@ -4618,7 +4648,13 @@
    "rating": 4.8,
    "ratings": 77,
    "status": "reviewed",
-   "createdAt": "2026-10-03"
+   "createdAt": "2026-10-03",
+   "tags": {
+    "clear": 45,
+    "accurate": 31,
+    "organised": 20,
+    "examples": 38
+   }
   },
   {
    "id": "nt-dbms",
@@ -4638,7 +4674,13 @@
    "rating": 4.5,
    "ratings": 30,
    "status": "reviewed",
-   "createdAt": "2026-10-13"
+   "createdAt": "2026-10-13",
+   "tags": {
+    "clear": 16,
+    "accurate": 11,
+    "organised": 18,
+    "examples": 5
+   }
   },
   {
    "id": "nt-rahim-poster",
@@ -4658,7 +4700,13 @@
    "rating": 4.6,
    "ratings": 52,
    "status": "reviewed",
-   "createdAt": "2026-09-19"
+   "createdAt": "2026-09-19",
+   "tags": {
+    "clear": 35,
+    "accurate": 14,
+    "organised": 21,
+    "examples": 10
+   }
   },
   {
    "id": "nt-rahim-chem",
@@ -4702,7 +4750,13 @@
    "rating": 4.5,
    "ratings": 61,
    "status": "reviewed",
-   "createdAt": "2026-10-14"
+   "createdAt": "2026-10-14",
+   "tags": {
+    "clear": 40,
+    "accurate": 27,
+    "organised": 30,
+    "examples": 6
+   }
   },
   {
    "id": "nt-somas",
@@ -4722,7 +4776,13 @@
    "rating": 4.2,
    "ratings": 38,
    "status": "reviewed",
-   "createdAt": "2026-09-30"
+   "createdAt": "2026-09-30",
+   "tags": {
+    "clear": 12,
+    "accurate": 14,
+    "organised": 9,
+    "examples": 20
+   }
   },
   {
    "id": "nt-bonds",
@@ -4742,7 +4802,13 @@
    "rating": 4.8,
    "ratings": 87,
    "status": "reviewed",
-   "createdAt": "2026-10-06"
+   "createdAt": "2026-10-06",
+   "tags": {
+    "clear": 58,
+    "accurate": 33,
+    "organised": 41,
+    "examples": 17
+   }
   },
   {
    "id": "nt-ict-school",
@@ -4826,7 +4892,13 @@
    "rating": 4.7,
    "ratings": 96,
    "status": "reviewed",
-   "createdAt": "2026-10-12"
+   "createdAt": "2026-10-12",
+   "tags": {
+    "clear": 49,
+    "accurate": 55,
+    "organised": 28,
+    "examples": 12
+   }
   },
   {
    "id": "nt-gas",
@@ -4846,7 +4918,13 @@
    "rating": 4.3,
    "ratings": 44,
    "status": "reviewed",
-   "createdAt": "2026-09-24"
+   "createdAt": "2026-09-24",
+   "tags": {
+    "clear": 13,
+    "accurate": 18,
+    "organised": 7,
+    "examples": 36
+   }
   },
   {
    "id": "nt-number",
@@ -4866,7 +4944,13 @@
    "rating": 4.8,
    "ratings": 133,
    "status": "reviewed",
-   "createdAt": "2026-10-15"
+   "createdAt": "2026-10-15",
+   "tags": {
+    "clear": 79,
+    "accurate": 62,
+    "organised": 44,
+    "examples": 71
+   }
   },
   {
    "id": "nt-nusrat-dp",
@@ -4930,7 +5014,13 @@
    "rating": 4.6,
    "ratings": 48,
    "status": "reviewed",
-   "createdAt": "2026-10-15"
+   "createdAt": "2026-10-15",
+   "tags": {
+    "clear": 29,
+    "accurate": 13,
+    "organised": 22,
+    "examples": 8
+   }
   },
   {
    "id": "nt-regression",
@@ -4950,7 +5040,13 @@
    "rating": 4.7,
    "ratings": 65,
    "status": "reviewed",
-   "createdAt": "2026-09-29"
+   "createdAt": "2026-09-29",
+   "tags": {
+    "clear": 26,
+    "accurate": 35,
+    "organised": 19,
+    "examples": 42
+   }
   },
   {
    "id": "nt-circuits",
@@ -4970,7 +5066,2153 @@
    "rating": 4.2,
    "ratings": 27,
    "status": "reviewed",
-   "createdAt": "2026-10-07"
+   "createdAt": "2026-10-07",
+   "tags": {
+    "clear": 6,
+    "accurate": 12,
+    "organised": 5,
+    "examples": 16
+   }
+  }
+ ],
+ "comments": [
+  {
+   "id": "cm-trig-1",
+   "noteId": "nt-trig",
+   "authorId": "st-lamia-haque",
+   "name": "Lamia Haque",
+   "role": "student",
+   "initials": "LH",
+   "text": {
+    "en": "I printed this and stuck it above my desk. Very handy.",
+    "bn": "প্রিন্ট করে পড়ার টেবিলের ওপর লাগিয়ে রেখেছি। খুব কাজের।"
+   },
+   "at": "2026-10-12T11:20"
+  },
+  {
+   "id": "cm-trig-2",
+   "noteId": "nt-trig",
+   "authorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "initials": "RU",
+   "text": {
+    "en": "Can you add the values for 15° and 75° too?",
+    "bn": "১৫° ও ৭৫°-এর মানগুলোও যোগ করা যাবে?"
+   },
+   "at": "2026-10-13T14:05"
+  },
+  {
+   "id": "cm-trig-3",
+   "noteId": "nt-trig",
+   "authorId": "teacher-kamrul",
+   "name": "Md. Kamrul Hasan",
+   "role": "teacher",
+   "initials": "KH",
+   "text": {
+    "en": "All the identities are correct. Learn how to derive the first three instead of memorising them.",
+    "bn": "সব অভেদ ঠিক আছে। প্রথম তিনটি মুখস্থ না করে প্রমাণ করতে শেখো।"
+   },
+   "at": "2026-10-14T05:40"
+  },
+  {
+   "id": "cm-trig-4",
+   "noteId": "nt-trig",
+   "authorId": "st-tahmid-reza",
+   "name": "Tahmid Reza",
+   "role": "student",
+   "initials": "TR",
+   "text": {
+    "en": "Solved two board questions with only this page open.",
+    "bn": "শুধু এই পৃষ্ঠা খুলে রেখেই দুটি বোর্ড প্রশ্ন সমাধান করেছি।"
+   },
+   "at": "2026-10-16T15:30"
+  },
+  {
+   "id": "cm-newton-1",
+   "noteId": "nt-newton",
+   "authorId": "st-arman-siddique",
+   "name": "Arman Siddique",
+   "role": "student",
+   "initials": "AS",
+   "text": {
+    "en": "The lift problem finally makes sense to me.",
+    "bn": "লিফটের অঙ্কটা অবশেষে বুঝতে পারলাম।"
+   },
+   "at": "2026-10-04T12:10"
+  },
+  {
+   "id": "cm-newton-2",
+   "noteId": "nt-newton",
+   "authorId": "teacher-kamrul",
+   "name": "Md. Kamrul Hasan",
+   "role": "teacher",
+   "initials": "KH",
+   "text": {
+    "en": "Good mind map. I shared it with my Class 9 section.",
+    "bn": "ভালো মাইন্ড ম্যাপ। আমার ৯ম শ্রেণির শাখায় দিয়েছি।"
+   },
+   "at": "2026-10-05T04:30"
+  },
+  {
+   "id": "cm-newton-3",
+   "noteId": "nt-newton",
+   "authorId": "st-jannatul-mawa",
+   "name": "Jannatul Mawa",
+   "role": "student",
+   "initials": "JM",
+   "text": {
+    "en": "In sum 4, is friction ignored on purpose?",
+    "bn": "৪ নম্বর অঙ্কে কি ঘর্ষণ ইচ্ছে করেই বাদ দেওয়া হয়েছে?"
+   },
+   "at": "2026-10-07T13:45"
+  },
+  {
+   "id": "cm-newton-4",
+   "noteId": "nt-newton",
+   "authorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "initials": "RU",
+   "text": {
+    "en": "Yes, the question says “smooth surface”, so there is no friction.",
+    "bn": "হ্যাঁ, প্রশ্নে “মসৃণ তল” বলা আছে, তাই ঘর্ষণ নেই।"
+   },
+   "at": "2026-10-08T15:15"
+  },
+  {
+   "id": "cm-newton-5",
+   "noteId": "nt-newton",
+   "authorId": "st-sharmin-sultana",
+   "name": "Sharmin Sultana",
+   "role": "student",
+   "initials": "SS",
+   "text": {
+    "en": "Best three pages for the night before the exam.",
+    "bn": "পরীক্ষার আগের রাতের জন্য সেরা তিন পৃষ্ঠা।"
+   },
+   "at": "2026-10-15T10:00"
+  },
+  {
+   "id": "cm-organic-1",
+   "noteId": "nt-organic",
+   "authorId": "st-ishrat-zaman",
+   "name": "Ishrat Zaman",
+   "role": "student",
+   "initials": "IZ",
+   "text": {
+    "en": "The colour code for conditions and reagents is a great idea.",
+    "bn": "শর্ত আর বিকারক আলাদা রঙে দেখানোর ভাবনাটা দারুণ।"
+   },
+   "at": "2026-09-30T12:00"
+  },
+  {
+   "id": "cm-organic-2",
+   "noteId": "nt-organic",
+   "authorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "initials": "TF",
+   "text": {
+    "en": "Please add the Cannizzaro reaction. It came twice in recent years.",
+    "bn": "ক্যানিজারো বিক্রিয়াটা যোগ করে দিন। সম্প্রতি দুবার এসেছে।"
+   },
+   "at": "2026-10-01T14:25"
+  },
+  {
+   "id": "cm-organic-3",
+   "noteId": "nt-organic",
+   "authorId": "st-wasif-karim",
+   "name": "Wasif Karim",
+   "role": "student",
+   "initials": "WK",
+   "text": {
+    "en": "Covers almost everything in chapter 2.",
+    "bn": "দ্বিতীয় অধ্যায়ের প্রায় সবই আছে।"
+   },
+   "at": "2026-10-06T09:35"
+  },
+  {
+   "id": "cm-organic-4",
+   "noteId": "nt-organic",
+   "authorId": "st-puja-deb",
+   "name": "Puja Deb",
+   "role": "student",
+   "initials": "PD",
+   "text": {
+    "en": "I revise one page of this every morning.",
+    "bn": "প্রতিদিন সকালে এর এক পৃষ্ঠা করে রিভিশন দিই।"
+   },
+   "at": "2026-10-13T16:10"
+  },
+  {
+   "id": "cm-mole-1",
+   "noteId": "nt-mole",
+   "authorId": "st-nafis-iqbal",
+   "name": "Nafis Iqbal",
+   "role": "student",
+   "initials": "NI",
+   "text": {
+    "en": "The limiting reagent shortcut saved me a lot of time.",
+    "bn": "লিমিটিং বিক্রিয়কের শর্টকাটে অনেক সময় বেঁচেছে।"
+   },
+   "at": "2026-10-06T13:20"
+  },
+  {
+   "id": "cm-mole-2",
+   "noteId": "nt-mole",
+   "authorId": "st-nadia-islam",
+   "name": "Nadia Islam",
+   "role": "student",
+   "initials": "NI",
+   "text": {
+    "en": "Does the 22.4 litre rule still hold at 25 °C?",
+    "bn": "২৫ °সে তাপমাত্রায়ও কি ২২.৪ লিটারের নিয়ম খাটে?"
+   },
+   "at": "2026-10-08T11:50"
+  },
+  {
+   "id": "cm-mole-3",
+   "noteId": "nt-mole",
+   "authorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "initials": "TF",
+   "text": {
+    "en": "No, use 24.8 litres at 25 °C and 100 kPa. I will add a line about it.",
+    "bn": "না, ২৫ °সে ও ১০০ kPa-তে ২৪.৮ লিটার। এ নিয়ে একটা লাইন যোগ করব।"
+   },
+   "at": "2026-10-08T15:40"
+  },
+  {
+   "id": "cm-mole-4",
+   "noteId": "nt-mole",
+   "authorId": "st-abir-hossain",
+   "name": "Abir Hossain",
+   "role": "student",
+   "initials": "AH",
+   "text": {
+    "en": "Clear and short. Thank you, apu!",
+    "bn": "পরিষ্কার ও ছোট। ধন্যবাদ, আপু!"
+   },
+   "at": "2026-10-14T10:15"
+  },
+  {
+   "id": "cm-vectors-1",
+   "noteId": "nt-vectors",
+   "authorId": "st-tamim-hasan",
+   "name": "Tamim Hasan",
+   "role": "student",
+   "initials": "TH",
+   "text": {
+    "en": "The river crossing part is explained step by step. Loved it.",
+    "bn": "নদী পারাপারের অংশটা ধাপে ধাপে বোঝানো। দারুণ লেগেছে।"
+   },
+   "at": "2026-10-10T12:30"
+  },
+  {
+   "id": "cm-vectors-2",
+   "noteId": "nt-vectors",
+   "authorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "initials": "TF",
+   "text": {
+    "en": "Page 5 uses i, j, k before explaining them. A short note would help.",
+    "bn": "৫ম পৃষ্ঠায় i, j, k ব্যাখ্যার আগেই ব্যবহার হয়েছে। ছোট একটা টীকা থাকলে ভালো হতো।"
+   },
+   "at": "2026-10-11T14:00"
+  },
+  {
+   "id": "cm-vectors-3",
+   "noteId": "nt-vectors",
+   "authorId": "teacher-kamrul",
+   "name": "Md. Kamrul Hasan",
+   "role": "teacher",
+   "initials": "KH",
+   "text": {
+    "en": "A complete set of question types. Practise the dot product ones twice.",
+    "bn": "সব ধরনের প্রশ্নই আছে। ডট গুণনের অঙ্কগুলো দুবার করে অনুশীলন করো।"
+   },
+   "at": "2026-10-13T04:50"
+  },
+  {
+   "id": "cm-graphs-1",
+   "noteId": "nt-graphs",
+   "authorId": "teacher-mahbub",
+   "name": "Dr. Mahbubur Rahman",
+   "role": "teacher",
+   "initials": "MR",
+   "text": {
+    "en": "Careful work. The Dijkstra trace on page 6 is exactly how I want it in the exam.",
+    "bn": "যত্ন করে করা কাজ। ৬ষ্ঠ পৃষ্ঠার ডায়াক্সট্রা ট্রেসটি পরীক্ষায় ঠিক এভাবেই চাই।"
+   },
+   "at": "2026-10-05T05:15"
+  },
+  {
+   "id": "cm-graphs-2",
+   "noteId": "nt-graphs",
+   "authorId": "st-rakib",
+   "name": "Rakib Hasan",
+   "role": "student",
+   "initials": "RH",
+   "text": {
+    "en": "Could you add a page on Bellman-Ford with a negative edge?",
+    "bn": "নেগেটিভ এজসহ বেলম্যান-ফোর্ডের একটা পৃষ্ঠা যোগ করা যাবে?"
+   },
+   "at": "2026-10-06T13:10"
+  },
+  {
+   "id": "cm-graphs-3",
+   "noteId": "nt-graphs",
+   "authorId": "st-nusrat",
+   "name": "Nusrat Akter",
+   "role": "student",
+   "initials": "NA",
+   "text": {
+    "en": "Good idea, I will put it in the next version.",
+    "bn": "ভালো প্রস্তাব, পরের সংস্করণে রাখব।"
+   },
+   "at": "2026-10-06T16:20"
+  },
+  {
+   "id": "cm-graphs-4",
+   "noteId": "nt-graphs",
+   "authorId": "st-tanjim",
+   "name": "Tanjim Rahman",
+   "role": "student",
+   "initials": "TR",
+   "text": {
+    "en": "BFS and DFS side by side made the difference very clear.",
+    "bn": "BFS ও DFS পাশাপাশি থাকায় পার্থক্যটা একদম পরিষ্কার।"
+   },
+   "at": "2026-10-11T09:05"
+  },
+  {
+   "id": "cm-graphs-5",
+   "noteId": "nt-graphs",
+   "authorId": "st-farzana-mim",
+   "name": "Farzana Mim",
+   "role": "student",
+   "initials": "FM",
+   "text": {
+    "en": "Your handwriting is better than my printed book!",
+    "bn": "আপনার হাতের লেখা আমার ছাপা বইয়ের চেয়েও সুন্দর!"
+   },
+   "at": "2026-10-15T14:45"
+  },
+  {
+   "id": "cm-dbms-1",
+   "noteId": "nt-dbms",
+   "authorId": "st-nusrat",
+   "name": "Nusrat Akter",
+   "role": "student",
+   "initials": "NA",
+   "text": {
+    "en": "The 3NF and BCNF example is the one I was looking for.",
+    "bn": "3NF ও BCNF-এর ঠিক এই উদাহরণটাই খুঁজছিলাম।"
+   },
+   "at": "2026-10-14T13:30"
+  },
+  {
+   "id": "cm-dbms-2",
+   "noteId": "nt-dbms",
+   "authorId": "st-sadia",
+   "name": "Sadia Mahmud",
+   "role": "student",
+   "initials": "SM",
+   "text": {
+    "en": "Short enough to revise on the bus.",
+    "bn": "বাসে বসেই রিভিশন দেওয়ার মতো ছোট।"
+   },
+   "at": "2026-10-15T11:25"
+  },
+  {
+   "id": "cm-dbms-3",
+   "noteId": "nt-dbms",
+   "authorId": "teacher-mahbub",
+   "name": "Dr. Mahbubur Rahman",
+   "role": "teacher",
+   "initials": "MR",
+   "text": {
+    "en": "Correct. Also write down why each step removes an anomaly.",
+    "bn": "ঠিক আছে। প্রতিটি ধাপ কেন অ্যানোমালি দূর করে, সেটাও লিখে রাখো।"
+   },
+   "at": "2026-10-16T05:05"
+  },
+  {
+   "id": "cm-rahim-poster-1",
+   "noteId": "nt-rahim-poster",
+   "authorId": "st-mehedi-parvez",
+   "name": "Mehedi Parvez",
+   "role": "student",
+   "initials": "MP",
+   "text": {
+    "en": "Concave mirror diagrams are so easy to follow here.",
+    "bn": "অবতল দর্পণের চিত্রগুলো এখানে বোঝা খুব সহজ।"
+   },
+   "at": "2026-09-21T12:40"
+  },
+  {
+   "id": "cm-rahim-poster-2",
+   "noteId": "nt-rahim-poster",
+   "authorId": "teacher-kamrul",
+   "name": "Md. Kamrul Hasan",
+   "role": "teacher",
+   "initials": "KH",
+   "text": {
+    "en": "Use a ruler and arrowheads exactly like this in the exam.",
+    "bn": "পরীক্ষায় ঠিক এভাবেই স্কেল ও তিরচিহ্ন ব্যবহার করবে।"
+   },
+   "at": "2026-09-23T04:20"
+  },
+  {
+   "id": "cm-rahim-poster-3",
+   "noteId": "nt-rahim-poster",
+   "authorId": "st-afia-anjum",
+   "name": "Afia Anjum",
+   "role": "student",
+   "initials": "AA",
+   "text": {
+    "en": "Please make one for lenses as well.",
+    "bn": "লেন্সের জন্যও একটা বানান।"
+   },
+   "at": "2026-10-02T14:15"
+  },
+  {
+   "id": "cm-rahim-poster-4",
+   "noteId": "nt-rahim-poster",
+   "authorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "initials": "RU",
+   "text": {
+    "en": "Working on it. Coming next week!",
+    "bn": "কাজ চলছে। আগামী সপ্তাহে আসছে!"
+   },
+   "at": "2026-10-02T15:50"
+  },
+  {
+   "id": "cm-cell-1",
+   "noteId": "nt-cell",
+   "authorId": "st-maliha-akter",
+   "name": "Maliha Akter",
+   "role": "student",
+   "initials": "MA",
+   "text": {
+    "en": "I could draw the cell from memory after two tries.",
+    "bn": "দুবার চেষ্টার পরেই মন থেকে কোষ আঁকতে পেরেছি।"
+   },
+   "at": "2026-10-15T12:05"
+  },
+  {
+   "id": "cm-cell-2",
+   "noteId": "nt-cell",
+   "authorId": "st-nowshin-tabassum",
+   "name": "Nowshin Tabassum",
+   "role": "student",
+   "initials": "NT",
+   "text": {
+    "en": "The plant and animal cell comparison is the best part.",
+    "bn": "উদ্ভিদ ও প্রাণিকোষের তুলনাটা সবচেয়ে ভালো।"
+   },
+   "at": "2026-10-16T10:40"
+  },
+  {
+   "id": "cm-cell-3",
+   "noteId": "nt-cell",
+   "authorId": "st-sabbir-chowdhury",
+   "name": "Sabbir Chowdhury",
+   "role": "student",
+   "initials": "SC",
+   "text": {
+    "en": "Is the Golgi body label on the right place in the second picture?",
+    "bn": "দ্বিতীয় ছবিতে গলগি বডির লেবেল কি ঠিক জায়গায় আছে?"
+   },
+   "at": "2026-10-17T06:30"
+  },
+  {
+   "id": "cm-somas-1",
+   "noteId": "nt-somas",
+   "authorId": "st-shirina-begum",
+   "name": "Shirina Begum",
+   "role": "student",
+   "initials": "SB",
+   "text": {
+    "en": "The examples are easy to remember.",
+    "bn": "উদাহরণগুলো মনে রাখা সহজ।"
+   },
+   "at": "2026-10-02T11:15"
+  },
+  {
+   "id": "cm-somas-2",
+   "noteId": "nt-somas",
+   "authorId": "st-nayeem-islam",
+   "name": "Nayeem Islam",
+   "role": "student",
+   "initials": "NI",
+   "text": {
+    "en": "Visit my page for paid suggestion papers, 100% common!",
+    "bn": "টাকার বিনিময়ে ১০০% কমন সাজেশন পেতে আমার পেজে আসুন!"
+   },
+   "at": "2026-10-05T13:55",
+   "reports": [
+    {
+     "by": "st-shirina-begum",
+     "reason": "spam",
+     "at": "2026-10-16T12:20"
+    },
+    {
+     "by": "st-rafiul-karim",
+     "reason": "spam",
+     "at": "2026-10-16T15:35"
+    }
+   ]
+  },
+  {
+   "id": "cm-somas-3",
+   "noteId": "nt-somas",
+   "authorId": "st-rafiul-karim",
+   "name": "Rafiul Karim",
+   "role": "student",
+   "initials": "RK",
+   "text": {
+    "en": "Two more examples of bahubrihi would make it perfect.",
+    "bn": "বহুব্রীহির আরও দুটি উদাহরণ থাকলে একদম পূর্ণ হতো।"
+   },
+   "at": "2026-10-09T10:25"
+  },
+  {
+   "id": "cm-bonds-1",
+   "noteId": "nt-bonds",
+   "authorId": "st-sabina-yasmin",
+   "name": "Sabina Yasmin",
+   "role": "student",
+   "initials": "SY",
+   "text": {
+    "en": "The electron pictures helped me more than the text in the book.",
+    "bn": "বইয়ের লেখার চেয়ে ইলেকট্রনের ছবিগুলো বেশি কাজে লেগেছে।"
+   },
+   "at": "2026-10-07T12:50"
+  },
+  {
+   "id": "cm-bonds-2",
+   "noteId": "nt-bonds",
+   "authorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "initials": "RU",
+   "text": {
+    "en": "Now I know why salt melts at such a high temperature.",
+    "bn": "এখন বুঝলাম লবণের গলনাঙ্ক এত বেশি কেন।"
+   },
+   "at": "2026-10-09T14:30"
+  },
+  {
+   "id": "cm-bonds-3",
+   "noteId": "nt-bonds",
+   "authorId": "st-tanvir-sikder",
+   "name": "Tanvir Sikder",
+   "role": "student",
+   "initials": "TS",
+   "text": {
+    "en": "Could you show the MgO example as well?",
+    "bn": "MgO-এর উদাহরণটাও দেখানো যাবে?"
+   },
+   "at": "2026-10-12T11:35"
+  },
+  {
+   "id": "cm-bonds-4",
+   "noteId": "nt-bonds",
+   "authorId": "st-shuvo-mondal",
+   "name": "Shuvo Mondal",
+   "role": "student",
+   "initials": "SM",
+   "text": {
+    "en": "Side by side is the right way to learn this.",
+    "bn": "পাশাপাশি রেখে শেখাটাই ঠিক উপায়।"
+   },
+   "at": "2026-10-16T13:00"
+  },
+  {
+   "id": "cm-plant-1",
+   "noteId": "nt-plant",
+   "authorId": "st-moushumi-biswas",
+   "name": "Moushumi Biswas",
+   "role": "student",
+   "initials": "MB",
+   "text": {
+    "en": "The xylem and phloem table is very clear.",
+    "bn": "জাইলেম ও ফ্লোয়েমের ছকটা খুব পরিষ্কার।"
+   },
+   "at": "2026-10-13T12:15"
+  },
+  {
+   "id": "cm-plant-2",
+   "noteId": "nt-plant",
+   "authorId": "st-zahin-ahmed",
+   "name": "Zahin Ahmed",
+   "role": "student",
+   "initials": "ZA",
+   "text": {
+    "en": "Good for the practical exam too.",
+    "bn": "ব্যবহারিক পরীক্ষার জন্যও ভালো।"
+   },
+   "at": "2026-10-14T14:40"
+  },
+  {
+   "id": "cm-plant-3",
+   "noteId": "nt-plant",
+   "authorId": "st-ritu-rani",
+   "name": "Ritu Rani",
+   "role": "student",
+   "initials": "RR",
+   "text": {
+    "en": "I would add the scale next to each drawing.",
+    "bn": "প্রতিটি চিত্রের পাশে স্কেল থাকলে ভালো হতো।"
+   },
+   "at": "2026-10-16T11:10"
+  },
+  {
+   "id": "cm-gas-1",
+   "noteId": "nt-gas",
+   "authorId": "st-asif-mahmud",
+   "name": "Asif Mahmud",
+   "role": "student",
+   "initials": "AM",
+   "text": {
+    "en": "Sum 12 uses Celsius by mistake. It should be Kelvin.",
+    "bn": "১২ নম্বর অঙ্কে ভুলে সেলসিয়াস ব্যবহার হয়েছে। কেলভিন হবে।"
+   },
+   "at": "2026-09-26T13:25"
+  },
+  {
+   "id": "cm-gas-2",
+   "noteId": "nt-gas",
+   "authorId": "st-sajid-mollah",
+   "name": "Sajid Mollah",
+   "role": "student",
+   "initials": "SM",
+   "text": {
+    "en": "Only a fool would not know this already.",
+    "bn": "এগুলো যে জানে না সে বোকা।"
+   },
+   "at": "2026-09-28T12:05",
+   "reports": [
+    {
+     "by": "st-tasnim",
+     "reason": "rude",
+     "at": "2026-10-17T11:45"
+    }
+   ]
+  },
+  {
+   "id": "cm-gas-3",
+   "noteId": "nt-gas",
+   "authorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "initials": "TF",
+   "text": {
+    "en": "The mixed sums at the end are close to the board standard.",
+    "bn": "শেষের মিশ্র অঙ্কগুলো বোর্ডের মানের কাছাকাছি।"
+   },
+   "at": "2026-10-03T15:20"
+  },
+  {
+   "id": "cm-gas-4",
+   "noteId": "nt-gas",
+   "authorId": "st-lubna-jahan",
+   "name": "Lubna Jahan",
+   "role": "student",
+   "initials": "LJ",
+   "text": {
+    "en": "I solved all 25 in three days. Very useful practice.",
+    "bn": "তিন দিনে ২৫টিই করেছি। খুব ভালো অনুশীলন।"
+   },
+   "at": "2026-10-10T10:50"
+  },
+  {
+   "id": "cm-number-1",
+   "noteId": "nt-number",
+   "authorId": "st-sumaiya-binte-noor",
+   "name": "Sumaiya Binte Noor",
+   "role": "student",
+   "initials": "SN",
+   "text": {
+    "en": "Octal to hexadecimal through binary is so much quicker.",
+    "bn": "বাইনারি হয়ে অক্টাল থেকে হেক্সাডেসিমেল অনেক দ্রুত হয়।"
+   },
+   "at": "2026-10-16T09:20"
+  },
+  {
+   "id": "cm-number-2",
+   "noteId": "nt-number",
+   "authorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "initials": "TF",
+   "text": {
+    "en": "Every conversion in one place, exactly what I needed.",
+    "bn": "সব রূপান্তর এক জায়গায়, ঠিক এটাই দরকার ছিল।"
+   },
+   "at": "2026-10-16T13:50"
+  },
+  {
+   "id": "cm-number-3",
+   "noteId": "nt-number",
+   "authorId": "st-riad-howlader",
+   "name": "Riad Howlader",
+   "role": "student",
+   "initials": "RH",
+   "text": {
+    "en": "Please add two sums with fractions.",
+    "bn": "ভগ্নাংশসহ দুটি অঙ্ক যোগ করুন।"
+   },
+   "at": "2026-10-17T08:15"
+  },
+  {
+   "id": "cm-hash-1",
+   "noteId": "nt-hash",
+   "authorId": "st-adnan-rahim",
+   "name": "Adnan Rahim",
+   "role": "student",
+   "initials": "AR",
+   "text": {
+    "en": "Chaining and probing on the same table is a smart way to show it.",
+    "bn": "একই টেবিলে চেইনিং ও প্রোবিং দেখানোটা দারুণ বুদ্ধি।"
+   },
+   "at": "2026-10-16T12:35"
+  },
+  {
+   "id": "cm-hash-2",
+   "noteId": "nt-hash",
+   "authorId": "st-nusrat",
+   "name": "Nusrat Akter",
+   "role": "student",
+   "initials": "NA",
+   "text": {
+    "en": "You could mention the load factor in one line.",
+    "bn": "এক লাইনে লোড ফ্যাক্টরের কথাও বলা যায়।"
+   },
+   "at": "2026-10-16T16:05"
+  },
+  {
+   "id": "cm-hash-3",
+   "noteId": "nt-hash",
+   "authorId": "st-rezwan-kabir",
+   "name": "Rezwan Kabir",
+   "role": "student",
+   "initials": "RK",
+   "text": {
+    "en": "One page and nothing is missing.",
+    "bn": "এক পৃষ্ঠা, অথচ কিছুই বাদ নেই।"
+   },
+   "at": "2026-10-17T09:45"
+  },
+  {
+   "id": "cm-regression-1",
+   "noteId": "nt-regression",
+   "authorId": "st-faisal-ahmed",
+   "name": "Faisal Ahmed",
+   "role": "student",
+   "initials": "FA",
+   "text": {
+    "en": "Doing it by hand first made the R output easy to read.",
+    "bn": "আগে হাতে করায় R-এর আউটপুট পড়া সহজ হয়েছে।"
+   },
+   "at": "2026-10-01T10:30"
+  },
+  {
+   "id": "cm-regression-2",
+   "noteId": "nt-regression",
+   "authorId": "st-rumana-yeasmin",
+   "name": "Rumana Yeasmin",
+   "role": "student",
+   "initials": "RY",
+   "text": {
+    "en": "Can you share the data file used on page 5?",
+    "bn": "৫ম পৃষ্ঠার ডেটা ফাইলটা শেয়ার করা যাবে?"
+   },
+   "at": "2026-10-04T13:40"
+  },
+  {
+   "id": "cm-regression-3",
+   "noteId": "nt-regression",
+   "authorId": "teacher-mahbub",
+   "name": "Dr. Mahbubur Rahman",
+   "role": "teacher",
+   "initials": "MR",
+   "text": {
+    "en": "Good method. Always plot the residuals before trusting the line.",
+    "bn": "ভালো পদ্ধতি। রেখায় ভরসা করার আগে সব সময় রেসিডুয়াল এঁকে দেখবে।"
+   },
+   "at": "2026-10-07T05:30"
+  },
+  {
+   "id": "cm-regression-4",
+   "noteId": "nt-regression",
+   "authorId": "st-mousumi-akhter",
+   "name": "Mousumi Akhter",
+   "role": "student",
+   "initials": "MA",
+   "text": {
+    "en": "This got me through my lab report.",
+    "bn": "এটা দিয়েই আমার ল্যাব রিপোর্ট শেষ করেছি।"
+   },
+   "at": "2026-10-13T11:20"
+  },
+  {
+   "id": "cm-circuits-1",
+   "noteId": "nt-circuits",
+   "authorId": "st-tousif-mahbub",
+   "name": "Tousif Mahbub",
+   "role": "student",
+   "initials": "TM",
+   "text": {
+    "en": "The Thevenin steps are in the right order, easy to copy into an answer.",
+    "bn": "থেভেনিনের ধাপগুলো ঠিক ক্রমে আছে, উত্তরে লেখা সহজ।"
+   },
+   "at": "2026-10-09T12:20"
+  },
+  {
+   "id": "cm-circuits-2",
+   "noteId": "nt-circuits",
+   "authorId": "st-fahim",
+   "name": "Fahim Chowdhury",
+   "role": "student",
+   "initials": "FC",
+   "text": {
+    "en": "In figure 7 the current source arrow looks reversed.",
+    "bn": "৭ নম্বর চিত্রে কারেন্ট সোর্সের তির উল্টো মনে হচ্ছে।"
+   },
+   "at": "2026-10-11T14:10"
+  },
+  {
+   "id": "cm-circuits-3",
+   "noteId": "nt-circuits",
+   "authorId": "st-imran-gazi",
+   "name": "Imran Gazi",
+   "role": "student",
+   "initials": "IG",
+   "text": {
+    "en": "More examples with dependent sources, please.",
+    "bn": "ডিপেন্ডেন্ট সোর্সের আরও উদাহরণ চাই।"
+   },
+   "at": "2026-10-14T13:05"
+  }
+ ],
+ "activity": [
+  {
+   "id": "log-2026-09-05T0500-owner-sample-demoreset",
+   "at": "2026-09-05T05:00",
+   "actorId": "owner-sample",
+   "name": "Setu owner 1",
+   "role": "owner",
+   "action": "demo.reset",
+   "type": "demo",
+   "itemId": "demo",
+   "title": ""
+  },
+  {
+   "id": "log-2026-09-06T0410-gov-dhaka-challengeapprove",
+   "at": "2026-09-06T04:10",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "challenge.approve",
+   "type": "challenge",
+   "itemId": "ch-dashboard",
+   "title": {
+    "en": "Farmer survey dashboard",
+    "bn": "কৃষক জরিপ ড্যাশবোর্ড"
+   }
+  },
+  {
+   "id": "log-2026-09-07T1300-st-rakib-challengeapply",
+   "at": "2026-09-07T13:00",
+   "actorId": "st-rakib",
+   "name": "Rakib Hasan",
+   "role": "student",
+   "action": "challenge.apply",
+   "type": "challenge",
+   "itemId": "ch-dashboard",
+   "title": {
+    "en": "Farmer survey dashboard",
+    "bn": "কৃষক জরিপ ড্যাশবোর্ড"
+   }
+  },
+  {
+   "id": "log-2026-09-09T0530-agrosense-challengeassign",
+   "at": "2026-09-09T05:30",
+   "actorId": "agrosense",
+   "name": "AgroSense Ltd.",
+   "role": "industry",
+   "action": "challenge.assign",
+   "type": "challenge",
+   "itemId": "ch-dashboard",
+   "title": {
+    "en": "Farmer survey dashboard",
+    "bn": "কৃষক জরিপ ড্যাশবোর্ড"
+   }
+  },
+  {
+   "id": "log-2026-09-18T1520-st-rahim-noteupload",
+   "at": "2026-09-18T15:20",
+   "actorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "action": "note.upload",
+   "type": "note",
+   "itemId": "nt-rahim-poster",
+   "title": {
+    "en": "Light: ray diagrams drawn step by step",
+    "bn": "আলো: ধাপে ধাপে আঁকা রশ্মিচিত্র"
+   }
+  },
+  {
+   "id": "log-2026-09-19T0510-gov-dhaka-noteapprove",
+   "at": "2026-09-19T05:10",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "note.approve",
+   "type": "note",
+   "itemId": "nt-rahim-poster",
+   "title": {
+    "en": "Light: ray diagrams drawn step by step",
+    "bn": "আলো: ধাপে ধাপে আঁকা রশ্মিচিত্র"
+   }
+  },
+  {
+   "id": "log-2026-09-20T1430-st-rakib-challengesubmit",
+   "at": "2026-09-20T14:30",
+   "actorId": "st-rakib",
+   "name": "Rakib Hasan",
+   "role": "student",
+   "action": "challenge.submit",
+   "type": "challenge",
+   "itemId": "ch-dashboard",
+   "title": {
+    "en": "Farmer survey dashboard",
+    "bn": "কৃষক জরিপ ড্যাশবোর্ড"
+   }
+  },
+  {
+   "id": "log-2026-09-21T0645-agrosense-challengepay",
+   "at": "2026-09-21T06:45",
+   "actorId": "agrosense",
+   "name": "AgroSense Ltd.",
+   "role": "industry",
+   "action": "challenge.pay",
+   "type": "challenge",
+   "itemId": "ch-dashboard",
+   "title": {
+    "en": "Farmer survey dashboard",
+    "bn": "কৃষক জরিপ ড্যাশবোর্ড"
+   }
+  },
+  {
+   "id": "log-2026-09-21T1410-st-tasnim-noteupload",
+   "at": "2026-09-21T14:10",
+   "actorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "action": "note.upload",
+   "type": "note",
+   "itemId": "nt-tasnim-orbit",
+   "title": {
+    "en": "Satellite motion formulas",
+    "bn": "কৃত্রিম উপগ্রহের গতির সূত্র"
+   }
+  },
+  {
+   "id": "log-2026-09-22T0525-gov-dhaka-notereturn",
+   "at": "2026-09-22T05:25",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "note.return",
+   "type": "note",
+   "itemId": "nt-tasnim-orbit",
+   "title": {
+    "en": "Satellite motion formulas",
+    "bn": "কৃত্রিম উপগ্রহের গতির সূত্র"
+   }
+  },
+  {
+   "id": "log-2026-09-23T0420-teacher-kamrul-commentadd",
+   "at": "2026-09-23T04:20",
+   "actorId": "teacher-kamrul",
+   "name": "Md. Kamrul Hasan",
+   "role": "teacher",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-rahim-poster-2",
+   "title": {
+    "en": "Light: ray diagrams drawn step by step",
+    "bn": "আলো: ধাপে ধাপে আঁকা রশ্মিচিত্র"
+   }
+  },
+  {
+   "id": "log-2026-09-26T1505-st-nusrat-noteupload",
+   "at": "2026-09-26T15:05",
+   "actorId": "st-nusrat",
+   "name": "Nusrat Akter",
+   "role": "student",
+   "action": "note.upload",
+   "type": "note",
+   "itemId": "nt-nusrat-os",
+   "title": {
+    "en": "Process scheduling, worked timelines",
+    "bn": "প্রসেস শিডিউলিং, টাইমলাইনসহ"
+   }
+  },
+  {
+   "id": "log-2026-09-27T0435-gov-dhaka-notereturn",
+   "at": "2026-09-27T04:35",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "note.return",
+   "type": "note",
+   "itemId": "nt-nusrat-os",
+   "title": {
+    "en": "Process scheduling, worked timelines",
+    "bn": "প্রসেস শিডিউলিং, টাইমলাইনসহ"
+   }
+  },
+  {
+   "id": "log-2026-09-28T0600-agrosense-challengepost",
+   "at": "2026-09-28T06:00",
+   "actorId": "agrosense",
+   "name": "AgroSense Ltd.",
+   "role": "industry",
+   "action": "challenge.post",
+   "type": "challenge",
+   "itemId": "ch-leaf",
+   "title": {
+    "en": "Leaf disease photo classifier prototype",
+    "bn": "পাতার রোগ শনাক্তের ছবি-ক্লাসিফায়ার প্রোটোটাইপ"
+   }
+  },
+  {
+   "id": "log-2026-09-28T0915-gov-dhaka-challengeapprove",
+   "at": "2026-09-28T09:15",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "challenge.approve",
+   "type": "challenge",
+   "itemId": "ch-leaf",
+   "title": {
+    "en": "Leaf disease photo classifier prototype",
+    "bn": "পাতার রোগ শনাক্তের ছবি-ক্লাসিফায়ার প্রোটোটাইপ"
+   }
+  },
+  {
+   "id": "log-2026-09-28T1340-st-nusrat-challengeapply",
+   "at": "2026-09-28T13:40",
+   "actorId": "st-nusrat",
+   "name": "Nusrat Akter",
+   "role": "student",
+   "action": "challenge.apply",
+   "type": "challenge",
+   "itemId": "ch-leaf",
+   "title": {
+    "en": "Leaf disease photo classifier prototype",
+    "bn": "পাতার রোগ শনাক্তের ছবি-ক্লাসিফায়ার প্রোটোটাইপ"
+   }
+  },
+  {
+   "id": "log-2026-09-29T0550-agrosense-challengeassign",
+   "at": "2026-09-29T05:50",
+   "actorId": "agrosense",
+   "name": "AgroSense Ltd.",
+   "role": "industry",
+   "action": "challenge.assign",
+   "type": "challenge",
+   "itemId": "ch-leaf",
+   "title": {
+    "en": "Leaf disease photo classifier prototype",
+    "bn": "পাতার রোগ শনাক্তের ছবি-ক্লাসিফায়ার প্রোটোটাইপ"
+   }
+  },
+  {
+   "id": "log-2026-10-01T0520-agrosense-challengepost",
+   "at": "2026-10-01T05:20",
+   "actorId": "agrosense",
+   "name": "AgroSense Ltd.",
+   "role": "industry",
+   "action": "challenge.post",
+   "type": "challenge",
+   "itemId": "ch-leaflet",
+   "title": {
+    "en": "Fertiliser leaflet in plain Bangla",
+    "bn": "সহজ বাংলায় সার ব্যবহারের লিফলেট"
+   }
+  },
+  {
+   "id": "log-2026-10-01T0830-gov-dhaka-challengeapprove",
+   "at": "2026-10-01T08:30",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "challenge.approve",
+   "type": "challenge",
+   "itemId": "ch-leaflet",
+   "title": {
+    "en": "Fertiliser leaflet in plain Bangla",
+    "bn": "সহজ বাংলায় সার ব্যবহারের লিফলেট"
+   }
+  },
+  {
+   "id": "log-2026-10-01T1425-st-tasnim-commentadd",
+   "at": "2026-10-01T14:25",
+   "actorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-organic-2",
+   "title": {
+    "en": "Organic reactions cheat-sheet",
+    "bn": "জৈব বিক্রিয়ার চিট-শিট"
+   }
+  },
+  {
+   "id": "log-2026-10-02T1420-st-nusrat-noteupload",
+   "at": "2026-10-02T14:20",
+   "actorId": "st-nusrat",
+   "name": "Nusrat Akter",
+   "role": "student",
+   "action": "note.upload",
+   "type": "note",
+   "itemId": "nt-graphs",
+   "title": {
+    "en": "Graph algorithms, handwritten lecture notes",
+    "bn": "গ্রাফ অ্যালগরিদম, হাতে লেখা লেকচার নোট"
+   }
+  },
+  {
+   "id": "log-2026-10-02T1550-st-rahim-commentadd",
+   "at": "2026-10-02T15:50",
+   "actorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-rahim-poster-4",
+   "title": {
+    "en": "Light: ray diagrams drawn step by step",
+    "bn": "আলো: ধাপে ধাপে আঁকা রশ্মিচিত্র"
+   }
+  },
+  {
+   "id": "log-2026-10-03T0440-gov-dhaka-noteapprove",
+   "at": "2026-10-03T04:40",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "note.approve",
+   "type": "note",
+   "itemId": "nt-graphs",
+   "title": {
+    "en": "Graph algorithms, handwritten lecture notes",
+    "bn": "গ্রাফ অ্যালগরিদম, হাতে লেখা লেকচার নোট"
+   }
+  },
+  {
+   "id": "log-2026-10-03T1210-st-rahim-noterate",
+   "at": "2026-10-03T12:10",
+   "actorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "action": "note.rate",
+   "type": "note",
+   "itemId": "nt-newton",
+   "title": {
+    "en": "Newton’s three laws, mind map with solved sums",
+    "bn": "নিউটনের তিন সূত্র, সমাধানসহ মাইন্ড ম্যাপ"
+   }
+  },
+  {
+   "id": "log-2026-10-03T1520-st-tasnim-commentadd",
+   "at": "2026-10-03T15:20",
+   "actorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-gas-3",
+   "title": {
+    "en": "Gas laws with 25 solved sums",
+    "bn": "২৫টি সমাধানসহ গ্যাসের সূত্র"
+   }
+  },
+  {
+   "id": "log-2026-10-04T0515-aloshiksha-challengepost",
+   "at": "2026-10-04T05:15",
+   "actorId": "aloshiksha",
+   "name": "Alo Shiksha Foundation",
+   "role": "industry",
+   "action": "challenge.post",
+   "type": "challenge",
+   "itemId": "ch-reading-fair",
+   "title": {
+    "en": "Banners for a village reading fair",
+    "bn": "গ্রামের বই মেলার ব্যানার"
+   }
+  },
+  {
+   "id": "log-2026-10-04T0755-gov-dhaka-challengeapprove",
+   "at": "2026-10-04T07:55",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "challenge.approve",
+   "type": "challenge",
+   "itemId": "ch-reading-fair",
+   "title": {
+    "en": "Banners for a village reading fair",
+    "bn": "গ্রামের বই মেলার ব্যানার"
+   }
+  },
+  {
+   "id": "log-2026-10-04T1325-st-rahim-challengeapply",
+   "at": "2026-10-04T13:25",
+   "actorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "action": "challenge.apply",
+   "type": "challenge",
+   "itemId": "ch-reading-fair",
+   "title": {
+    "en": "Banners for a village reading fair",
+    "bn": "গ্রামের বই মেলার ব্যানার"
+   }
+  },
+  {
+   "id": "log-2026-10-04T1455-st-tasnim-noteupload",
+   "at": "2026-10-04T14:55",
+   "actorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "action": "note.upload",
+   "type": "note",
+   "itemId": "nt-mole",
+   "title": {
+    "en": "Mole concept shortcuts for admission tests",
+    "bn": "ভর্তি পরীক্ষার জন্য মোল ধারণার শর্টকাট"
+   }
+  },
+  {
+   "id": "log-2026-10-05T0430-teacher-kamrul-commentadd",
+   "at": "2026-10-05T04:30",
+   "actorId": "teacher-kamrul",
+   "name": "Md. Kamrul Hasan",
+   "role": "teacher",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-newton-2",
+   "title": {
+    "en": "Newton’s three laws, mind map with solved sums",
+    "bn": "নিউটনের তিন সূত্র, সমাধানসহ মাইন্ড ম্যাপ"
+   }
+  },
+  {
+   "id": "log-2026-10-05T0505-gov-dhaka-noteapprove",
+   "at": "2026-10-05T05:05",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "note.approve",
+   "type": "note",
+   "itemId": "nt-mole",
+   "title": {
+    "en": "Mole concept shortcuts for admission tests",
+    "bn": "ভর্তি পরীক্ষার জন্য মোল ধারণার শর্টকাট"
+   }
+  },
+  {
+   "id": "log-2026-10-05T0515-teacher-mahbub-commentadd",
+   "at": "2026-10-05T05:15",
+   "actorId": "teacher-mahbub",
+   "name": "Dr. Mahbubur Rahman",
+   "role": "teacher",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-graphs-1",
+   "title": {
+    "en": "Graph algorithms, handwritten lecture notes",
+    "bn": "গ্রাফ অ্যালগরিদম, হাতে লেখা লেকচার নোট"
+   }
+  },
+  {
+   "id": "log-2026-10-05T0610-aloshiksha-challengeassign",
+   "at": "2026-10-05T06:10",
+   "actorId": "aloshiksha",
+   "name": "Alo Shiksha Foundation",
+   "role": "industry",
+   "action": "challenge.assign",
+   "type": "challenge",
+   "itemId": "ch-reading-fair",
+   "title": {
+    "en": "Banners for a village reading fair",
+    "bn": "গ্রামের বই মেলার ব্যানার"
+   }
+  },
+  {
+   "id": "log-2026-10-05T1335-st-tasnim-challengeapply",
+   "at": "2026-10-05T13:35",
+   "actorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "action": "challenge.apply",
+   "type": "challenge",
+   "itemId": "ch-fee-tracker",
+   "title": {
+    "en": "Learning-centre fee tracker",
+    "bn": "শিক্ষাকেন্দ্রের ফি ট্র্যাকার"
+   }
+  },
+  {
+   "id": "log-2026-10-06T0620-aloshiksha-challengeassign",
+   "at": "2026-10-06T06:20",
+   "actorId": "aloshiksha",
+   "name": "Alo Shiksha Foundation",
+   "role": "industry",
+   "action": "challenge.assign",
+   "type": "challenge",
+   "itemId": "ch-fee-tracker",
+   "title": {
+    "en": "Learning-centre fee tracker",
+    "bn": "শিক্ষাকেন্দ্রের ফি ট্র্যাকার"
+   }
+  },
+  {
+   "id": "log-2026-10-06T1620-st-nusrat-commentadd",
+   "at": "2026-10-06T16:20",
+   "actorId": "st-nusrat",
+   "name": "Nusrat Akter",
+   "role": "student",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-graphs-3",
+   "title": {
+    "en": "Graph algorithms, handwritten lecture notes",
+    "bn": "গ্রাফ অ্যালগরিদম, হাতে লেখা লেকচার নোট"
+   }
+  },
+  {
+   "id": "log-2026-10-07T0530-teacher-mahbub-commentadd",
+   "at": "2026-10-07T05:30",
+   "actorId": "teacher-mahbub",
+   "name": "Dr. Mahbubur Rahman",
+   "role": "teacher",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-regression-3",
+   "title": {
+    "en": "Linear regression by hand, then in R",
+    "bn": "হাতে-কলমে ও R-এ লিনিয়ার রিগ্রেশন"
+   }
+  },
+  {
+   "id": "log-2026-10-07T0900-owner-sample-passcodeon",
+   "at": "2026-10-07T09:00",
+   "actorId": "owner-sample",
+   "name": "Setu owner 1",
+   "role": "owner",
+   "action": "passcode.on",
+   "type": "setting",
+   "itemId": "passcode",
+   "title": ""
+  },
+  {
+   "id": "log-2026-10-07T1545-st-rahim-noteupload",
+   "at": "2026-10-07T15:45",
+   "actorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "action": "note.upload",
+   "type": "note",
+   "itemId": "nt-rahim-chem",
+   "title": {
+    "en": "Periodic table memory tricks",
+    "bn": "পর্যায় সারণি মনে রাখার কৌশল"
+   }
+  },
+  {
+   "id": "log-2026-10-08T0455-gov-dhaka-notereturn",
+   "at": "2026-10-08T04:55",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "note.return",
+   "type": "note",
+   "itemId": "nt-rahim-chem",
+   "title": {
+    "en": "Periodic table memory tricks",
+    "bn": "পর্যায় সারণি মনে রাখার কৌশল"
+   }
+  },
+  {
+   "id": "log-2026-10-08T0910-owner-sample-passcodeoff",
+   "at": "2026-10-08T09:10",
+   "actorId": "owner-sample",
+   "name": "Setu owner 1",
+   "role": "owner",
+   "action": "passcode.off",
+   "type": "setting",
+   "itemId": "passcode",
+   "title": ""
+  },
+  {
+   "id": "log-2026-10-08T1515-st-rahim-commentadd",
+   "at": "2026-10-08T15:15",
+   "actorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-newton-4",
+   "title": {
+    "en": "Newton’s three laws, mind map with solved sums",
+    "bn": "নিউটনের তিন সূত্র, সমাধানসহ মাইন্ড ম্যাপ"
+   }
+  },
+  {
+   "id": "log-2026-10-08T1540-st-tasnim-commentadd",
+   "at": "2026-10-08T15:40",
+   "actorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-mole-3",
+   "title": {
+    "en": "Mole concept shortcuts for admission tests",
+    "bn": "ভর্তি পরীক্ষার জন্য মোল ধারণার শর্টকাট"
+   }
+  },
+  {
+   "id": "log-2026-10-09T0535-gov-dhaka-idapprove",
+   "at": "2026-10-09T05:35",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "id.approve",
+   "type": "id",
+   "itemId": "sample-id-1",
+   "title": "Sadman Sakib"
+  },
+  {
+   "id": "log-2026-10-09T0550-gov-dhaka-idreject",
+   "at": "2026-10-09T05:50",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "id.reject",
+   "type": "id",
+   "itemId": "sample-id-2",
+   "title": "Nafisa Kamal"
+  },
+  {
+   "id": "log-2026-10-09T1430-st-rahim-commentadd",
+   "at": "2026-10-09T14:30",
+   "actorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-bonds-2",
+   "title": {
+    "en": "Ionic and covalent bonds, side by side",
+    "bn": "আয়নিক ও সমযোজী বন্ধন, পাশাপাশি"
+   }
+  },
+  {
+   "id": "log-2026-10-10T0510-agrosense-challengepost",
+   "at": "2026-10-10T05:10",
+   "actorId": "agrosense",
+   "name": "AgroSense Ltd.",
+   "role": "industry",
+   "action": "challenge.post",
+   "type": "challenge",
+   "itemId": "ch-photos",
+   "title": {
+    "en": "Clean and label 3,000 rice field photos",
+    "bn": "৩,০০০ ধানক্ষেতের ছবি পরিষ্কার ও লেবেল করা"
+   }
+  },
+  {
+   "id": "log-2026-10-10T0820-gov-dhaka-challengeapprove",
+   "at": "2026-10-10T08:20",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "challenge.approve",
+   "type": "challenge",
+   "itemId": "ch-photos",
+   "title": {
+    "en": "Clean and label 3,000 rice field photos",
+    "bn": "৩,০০০ ধানক্ষেতের ছবি পরিষ্কার ও লেবেল করা"
+   }
+  },
+  {
+   "id": "log-2026-10-10T1405-st-nusrat-noterate",
+   "at": "2026-10-10T14:05",
+   "actorId": "st-nusrat",
+   "name": "Nusrat Akter",
+   "role": "student",
+   "action": "note.rate",
+   "type": "note",
+   "itemId": "nt-regression",
+   "title": {
+    "en": "Linear regression by hand, then in R",
+    "bn": "হাতে-কলমে ও R-এ লিনিয়ার রিগ্রেশন"
+   }
+  },
+  {
+   "id": "log-2026-10-11T0630-agrosense-challengepost",
+   "at": "2026-10-11T06:30",
+   "actorId": "agrosense",
+   "name": "AgroSense Ltd.",
+   "role": "industry",
+   "action": "challenge.post",
+   "type": "challenge",
+   "itemId": "ch-soil-sensor",
+   "title": {
+    "en": "Low-cost soil moisture logger",
+    "bn": "স্বল্পমূল্যের মাটির আর্দ্রতা লগার"
+   }
+  },
+  {
+   "id": "log-2026-10-11T0940-gov-dhaka-challengereturn",
+   "at": "2026-10-11T09:40",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "challenge.return",
+   "type": "challenge",
+   "itemId": "ch-soil-sensor",
+   "title": {
+    "en": "Low-cost soil moisture logger",
+    "bn": "স্বল্পমূল্যের মাটির আর্দ্রতা লগার"
+   }
+  },
+  {
+   "id": "log-2026-10-11T1400-st-tasnim-commentadd",
+   "at": "2026-10-11T14:00",
+   "actorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-vectors-2",
+   "title": {
+    "en": "Vectors: every board question type",
+    "bn": "ভেক্টর: বোর্ডের সব ধরনের প্রশ্ন"
+   }
+  },
+  {
+   "id": "log-2026-10-11T1630-st-anika-challengesubmit",
+   "at": "2026-10-11T16:30",
+   "actorId": "st-anika",
+   "name": "Anika Tabassum",
+   "role": "student",
+   "action": "challenge.submit",
+   "type": "challenge",
+   "itemId": "ch-leaflet",
+   "title": {
+    "en": "Fertiliser leaflet in plain Bangla",
+    "bn": "সহজ বাংলায় সার ব্যবহারের লিফলেট"
+   }
+  },
+  {
+   "id": "log-2026-10-12T0500-gov-dhaka-idapprove",
+   "at": "2026-10-12T05:00",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "id.approve",
+   "type": "id",
+   "itemId": "sample-id-3",
+   "title": "Grameen Fresh Ltd."
+  },
+  {
+   "id": "log-2026-10-12T1315-st-nusrat-challengesubmit",
+   "at": "2026-10-12T13:15",
+   "actorId": "st-nusrat",
+   "name": "Nusrat Akter",
+   "role": "student",
+   "action": "challenge.submit",
+   "type": "challenge",
+   "itemId": "ch-leaf",
+   "title": {
+    "en": "Leaf disease photo classifier prototype",
+    "bn": "পাতার রোগ শনাক্তের ছবি-ক্লাসিফায়ার প্রোটোটাইপ"
+   }
+  },
+  {
+   "id": "log-2026-10-12T1450-st-tasnim-noterate",
+   "at": "2026-10-12T14:50",
+   "actorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "action": "note.rate",
+   "type": "note",
+   "itemId": "nt-plant",
+   "title": {
+    "en": "Plant tissue, drawn and compared",
+    "bn": "উদ্ভিদ টিস্যু, চিত্র ও তুলনা"
+   }
+  },
+  {
+   "id": "log-2026-10-13T0450-teacher-kamrul-commentadd",
+   "at": "2026-10-13T04:50",
+   "actorId": "teacher-kamrul",
+   "name": "Md. Kamrul Hasan",
+   "role": "teacher",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-vectors-3",
+   "title": {
+    "en": "Vectors: every board question type",
+    "bn": "ভেক্টর: বোর্ডের সব ধরনের প্রশ্ন"
+   }
+  },
+  {
+   "id": "log-2026-10-13T0545-agrosense-challengerevise",
+   "at": "2026-10-13T05:45",
+   "actorId": "agrosense",
+   "name": "AgroSense Ltd.",
+   "role": "industry",
+   "action": "challenge.revise",
+   "type": "challenge",
+   "itemId": "ch-leaf",
+   "title": {
+    "en": "Leaf disease photo classifier prototype",
+    "bn": "পাতার রোগ শনাক্তের ছবি-ক্লাসিফায়ার প্রোটোটাইপ"
+   }
+  },
+  {
+   "id": "log-2026-10-13T0605-agrosense-challengeinvite",
+   "at": "2026-10-13T06:05",
+   "actorId": "agrosense",
+   "name": "AgroSense Ltd.",
+   "role": "industry",
+   "action": "challenge.invite",
+   "type": "challenge",
+   "itemId": "ch-price-board",
+   "title": {
+    "en": "Daily vegetable price board design",
+    "bn": "প্রতিদিনের সবজির দামের বোর্ড ডিজাইন"
+   }
+  },
+  {
+   "id": "log-2026-10-13T1405-st-rahim-commentadd",
+   "at": "2026-10-13T14:05",
+   "actorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-trig-2",
+   "title": {
+    "en": "Trigonometry formulas, one page",
+    "bn": "ত্রিকোণমিতির সূত্র, এক পৃষ্ঠায়"
+   }
+  },
+  {
+   "id": "log-2026-10-13T1410-st-rahim-challengesubmit",
+   "at": "2026-10-13T14:10",
+   "actorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "action": "challenge.submit",
+   "type": "challenge",
+   "itemId": "ch-reading-fair",
+   "title": {
+    "en": "Banners for a village reading fair",
+    "bn": "গ্রামের বই মেলার ব্যানার"
+   }
+  },
+  {
+   "id": "log-2026-10-14T0445-gov-dhaka-idreject",
+   "at": "2026-10-14T04:45",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "id.reject",
+   "type": "id",
+   "itemId": "sample-id-4",
+   "title": "Habiba Sultana"
+  },
+  {
+   "id": "log-2026-10-14T0540-teacher-kamrul-commentadd",
+   "at": "2026-10-14T05:40",
+   "actorId": "teacher-kamrul",
+   "name": "Md. Kamrul Hasan",
+   "role": "teacher",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-trig-3",
+   "title": {
+    "en": "Trigonometry formulas, one page",
+    "bn": "ত্রিকোণমিতির সূত্র, এক পৃষ্ঠায়"
+   }
+  },
+  {
+   "id": "log-2026-10-14T0615-agrosense-challengeinvite",
+   "at": "2026-10-14T06:15",
+   "actorId": "agrosense",
+   "name": "AgroSense Ltd.",
+   "role": "industry",
+   "action": "challenge.invite",
+   "type": "challenge",
+   "itemId": "ch-weed-drone",
+   "title": {
+    "en": "Spot weeds in drone photos",
+    "bn": "ড্রোনের ছবিতে আগাছা শনাক্ত করা"
+   }
+  },
+  {
+   "id": "log-2026-10-14T0710-aloshiksha-challengerevise",
+   "at": "2026-10-14T07:10",
+   "actorId": "aloshiksha",
+   "name": "Alo Shiksha Foundation",
+   "role": "industry",
+   "action": "challenge.revise",
+   "type": "challenge",
+   "itemId": "ch-reading-fair",
+   "title": {
+    "en": "Banners for a village reading fair",
+    "bn": "গ্রামের বই মেলার ব্যানার"
+   }
+  },
+  {
+   "id": "log-2026-10-14T1320-st-tasnim-challengesubmit",
+   "at": "2026-10-14T13:20",
+   "actorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "action": "challenge.submit",
+   "type": "challenge",
+   "itemId": "ch-fee-tracker",
+   "title": {
+    "en": "Learning-centre fee tracker",
+    "bn": "শিক্ষাকেন্দ্রের ফি ট্র্যাকার"
+   }
+  },
+  {
+   "id": "log-2026-10-14T1330-st-nusrat-commentadd",
+   "at": "2026-10-14T13:30",
+   "actorId": "st-nusrat",
+   "name": "Nusrat Akter",
+   "role": "student",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-dbms-1",
+   "title": {
+    "en": "Database normalisation cheat-sheet",
+    "bn": "ডেটাবেস নরমালাইজেশন চিট-শিট"
+   }
+  },
+  {
+   "id": "log-2026-10-14T1510-st-nusrat-commentdelete",
+   "at": "2026-10-14T15:10",
+   "actorId": "st-nusrat",
+   "name": "Nusrat Akter",
+   "role": "student",
+   "action": "comment.delete",
+   "type": "comment",
+   "itemId": "nt-dbms",
+   "title": {
+    "en": "Database normalisation cheat-sheet",
+    "bn": "ডেটাবেস নরমালাইজেশন চিট-শিট"
+   }
+  },
+  {
+   "id": "log-2026-10-15T0525-gov-dhaka-idapprove",
+   "at": "2026-10-15T05:25",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "id.approve",
+   "type": "id",
+   "itemId": "sample-id-5",
+   "title": "Tareq Aziz"
+  },
+  {
+   "id": "log-2026-10-15T0640-aloshiksha-challengerevise",
+   "at": "2026-10-15T06:40",
+   "actorId": "aloshiksha",
+   "name": "Alo Shiksha Foundation",
+   "role": "industry",
+   "action": "challenge.revise",
+   "type": "challenge",
+   "itemId": "ch-fee-tracker",
+   "title": {
+    "en": "Learning-centre fee tracker",
+    "bn": "শিক্ষাকেন্দ্রের ফি ট্র্যাকার"
+   }
+  },
+  {
+   "id": "log-2026-10-15T0830-owner-sample-accountsuspend",
+   "at": "2026-10-15T08:30",
+   "actorId": "owner-sample",
+   "name": "Setu owner 1",
+   "role": "owner",
+   "action": "account.suspend",
+   "type": "account",
+   "itemId": "sample-user-1",
+   "title": "Test Visitor"
+  },
+  {
+   "id": "log-2026-10-15T1245-st-rahim-commentdelete",
+   "at": "2026-10-15T12:45",
+   "actorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "action": "comment.delete",
+   "type": "comment",
+   "itemId": "nt-cell",
+   "title": {
+    "en": "Cell structure, labelled and coloured",
+    "bn": "কোষের গঠন, চিহ্নিত ও রঙিন"
+   }
+  },
+  {
+   "id": "log-2026-10-15T1420-st-nusrat-noteupload",
+   "at": "2026-10-15T14:20",
+   "actorId": "st-nusrat",
+   "name": "Nusrat Akter",
+   "role": "student",
+   "action": "note.upload",
+   "type": "note",
+   "itemId": "nt-nusrat-dp",
+   "title": {
+    "en": "Dynamic programming in six patterns",
+    "bn": "ছয়টি ধাঁচে ডায়নামিক প্রোগ্রামিং"
+   }
+  },
+  {
+   "id": "log-2026-10-15T1530-st-tasnim-commentdelete",
+   "at": "2026-10-15T15:30",
+   "actorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "action": "comment.delete",
+   "type": "comment",
+   "itemId": "nt-vectors",
+   "title": {
+    "en": "Vectors: every board question type",
+    "bn": "ভেক্টর: বোর্ডের সব ধরনের প্রশ্ন"
+   }
+  },
+  {
+   "id": "log-2026-10-15T1550-st-rahim-commentreport",
+   "at": "2026-10-15T15:50",
+   "actorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "action": "comment.report",
+   "type": "comment",
+   "itemId": "nt-trig",
+   "title": {
+    "en": "Trigonometry formulas, one page",
+    "bn": "ত্রিকোণমিতির সূত্র, এক পৃষ্ঠায়"
+   }
+  },
+  {
+   "id": "log-2026-10-16T0430-gov-dhaka-commentkeep",
+   "at": "2026-10-16T04:30",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "comment.keep",
+   "type": "comment",
+   "itemId": "nt-trig",
+   "title": {
+    "en": "Trigonometry formulas, one page",
+    "bn": "ত্রিকোণমিতির সূত্র, এক পৃষ্ঠায়"
+   }
+  },
+  {
+   "id": "log-2026-10-16T0500-teacher-kamrul-commentreport",
+   "at": "2026-10-16T05:00",
+   "actorId": "teacher-kamrul",
+   "name": "Md. Kamrul Hasan",
+   "role": "teacher",
+   "action": "comment.report",
+   "type": "comment",
+   "itemId": "nt-newton",
+   "title": {
+    "en": "Newton’s three laws, mind map with solved sums",
+    "bn": "নিউটনের তিন সূত্র, সমাধানসহ মাইন্ড ম্যাপ"
+   }
+  },
+  {
+   "id": "log-2026-10-16T0505-teacher-mahbub-commentadd",
+   "at": "2026-10-16T05:05",
+   "actorId": "teacher-mahbub",
+   "name": "Dr. Mahbubur Rahman",
+   "role": "teacher",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-dbms-3",
+   "title": {
+    "en": "Database normalisation cheat-sheet",
+    "bn": "ডেটাবেস নরমালাইজেশন চিট-শিট"
+   }
+  },
+  {
+   "id": "log-2026-10-16T0520-gov-dhaka-commentremove",
+   "at": "2026-10-16T05:20",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "comment.remove",
+   "type": "comment",
+   "itemId": "nt-newton",
+   "title": {
+    "en": "Newton’s three laws, mind map with solved sums",
+    "bn": "নিউটনের তিন সূত্র, সমাধানসহ মাইন্ড ম্যাপ"
+   }
+  },
+  {
+   "id": "log-2026-10-16T0610-teacher-mahbub-commentreport",
+   "at": "2026-10-16T06:10",
+   "actorId": "teacher-mahbub",
+   "name": "Dr. Mahbubur Rahman",
+   "role": "teacher",
+   "action": "comment.report",
+   "type": "comment",
+   "itemId": "nt-circuits",
+   "title": {
+    "en": "Circuit theorems with solved boards",
+    "bn": "সমাধানসহ সার্কিট থিওরেম"
+   }
+  },
+  {
+   "id": "log-2026-10-16T0700-gov-dhaka-commentremove",
+   "at": "2026-10-16T07:00",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "comment.remove",
+   "type": "comment",
+   "itemId": "nt-circuits",
+   "title": {
+    "en": "Circuit theorems with solved boards",
+    "bn": "সমাধানসহ সার্কিট থিওরেম"
+   }
+  },
+  {
+   "id": "log-2026-10-16T0800-owner-sample-accountunsuspend",
+   "at": "2026-10-16T08:00",
+   "actorId": "owner-sample",
+   "name": "Setu owner 1",
+   "role": "owner",
+   "action": "account.unsuspend",
+   "type": "account",
+   "itemId": "sample-user-1",
+   "title": "Test Visitor"
+  },
+  {
+   "id": "log-2026-10-16T1000-gov-dhaka-idapprove",
+   "at": "2026-10-16T10:00",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "id.approve",
+   "type": "id",
+   "itemId": "sample-id-6",
+   "title": "Nobodoy Prokashoni"
+  },
+  {
+   "id": "log-2026-10-16T1220-st-shirina-begum-commentreport",
+   "at": "2026-10-16T12:20",
+   "actorId": "st-shirina-begum",
+   "name": "Shirina Begum",
+   "role": "student",
+   "action": "comment.report",
+   "type": "comment",
+   "itemId": "cm-somas-2",
+   "title": {
+    "en": "Samas and sandhi on two pages",
+    "bn": "দুই পৃষ্ঠায় সমাস ও সন্ধি"
+   }
+  },
+  {
+   "id": "log-2026-10-16T1350-st-tasnim-commentadd",
+   "at": "2026-10-16T13:50",
+   "actorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-number-2",
+   "title": {
+    "en": "Number systems, every conversion",
+    "bn": "সংখ্যা পদ্ধতি, সব রূপান্তর"
+   }
+  },
+  {
+   "id": "log-2026-10-16T1415-st-nusrat-commentreport",
+   "at": "2026-10-16T14:15",
+   "actorId": "st-nusrat",
+   "name": "Nusrat Akter",
+   "role": "student",
+   "action": "comment.report",
+   "type": "comment",
+   "itemId": "nt-dbms",
+   "title": {
+    "en": "Database normalisation cheat-sheet",
+    "bn": "ডেটাবেস নরমালাইজেশন চিট-শিট"
+   }
+  },
+  {
+   "id": "log-2026-10-16T1535-st-rafiul-karim-commentreport",
+   "at": "2026-10-16T15:35",
+   "actorId": "st-rafiul-karim",
+   "name": "Rafiul Karim",
+   "role": "student",
+   "action": "comment.report",
+   "type": "comment",
+   "itemId": "cm-somas-2",
+   "title": {
+    "en": "Samas and sandhi on two pages",
+    "bn": "দুই পৃষ্ঠায় সমাস ও সন্ধি"
+   }
+  },
+  {
+   "id": "log-2026-10-16T1605-st-nusrat-commentadd",
+   "at": "2026-10-16T16:05",
+   "actorId": "st-nusrat",
+   "name": "Nusrat Akter",
+   "role": "student",
+   "action": "comment.add",
+   "type": "comment",
+   "itemId": "cm-hash-2",
+   "title": {
+    "en": "Hashing: collisions on one page",
+    "bn": "হ্যাশিং: এক পৃষ্ঠায় কলিশন"
+   }
+  },
+  {
+   "id": "log-2026-10-17T0415-gov-dhaka-commentkeep",
+   "at": "2026-10-17T04:15",
+   "actorId": "gov-dhaka",
+   "name": "Farhana Yasmin",
+   "role": "government",
+   "action": "comment.keep",
+   "type": "comment",
+   "itemId": "nt-dbms",
+   "title": {
+    "en": "Database normalisation cheat-sheet",
+    "bn": "ডেটাবেস নরমালাইজেশন চিট-শিট"
+   }
+  },
+  {
+   "id": "log-2026-10-17T0440-teacher-kamrul-commentdelete",
+   "at": "2026-10-17T04:40",
+   "actorId": "teacher-kamrul",
+   "name": "Md. Kamrul Hasan",
+   "role": "teacher",
+   "action": "comment.delete",
+   "type": "comment",
+   "itemId": "nt-bonds",
+   "title": {
+    "en": "Ionic and covalent bonds, side by side",
+    "bn": "আয়নিক ও সমযোজী বন্ধন, পাশাপাশি"
+   }
+  },
+  {
+   "id": "log-2026-10-17T0510-teacher-mahbub-commentdelete",
+   "at": "2026-10-17T05:10",
+   "actorId": "teacher-mahbub",
+   "name": "Dr. Mahbubur Rahman",
+   "role": "teacher",
+   "action": "comment.delete",
+   "type": "comment",
+   "itemId": "nt-graphs",
+   "title": {
+    "en": "Graph algorithms, handwritten lecture notes",
+    "bn": "গ্রাফ অ্যালগরিদম, হাতে লেখা লেকচার নোট"
+   }
+  },
+  {
+   "id": "log-2026-10-17T0530-agrosense-challengepost",
+   "at": "2026-10-17T05:30",
+   "actorId": "agrosense",
+   "name": "AgroSense Ltd.",
+   "role": "industry",
+   "action": "challenge.post",
+   "type": "challenge",
+   "itemId": "ch-campaign",
+   "title": {
+    "en": "Facebook campaign for free soil testing",
+    "bn": "বিনামূল্যে মাটি পরীক্ষার ফেসবুক ক্যাম্পেইন"
+   }
+  },
+  {
+   "id": "log-2026-10-17T0620-sonarthread-challengepost",
+   "at": "2026-10-17T06:20",
+   "actorId": "sonarthread",
+   "name": "Sonar Thread Apparels",
+   "role": "industry",
+   "action": "challenge.post",
+   "type": "challenge",
+   "itemId": "ch-line-balance",
+   "title": {
+    "en": "Sewing-line output dashboard",
+    "bn": "সেলাই লাইনের উৎপাদন ড্যাশবোর্ড"
+   }
+  },
+  {
+   "id": "log-2026-10-17T1145-st-tasnim-commentreport",
+   "at": "2026-10-17T11:45",
+   "actorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "action": "comment.report",
+   "type": "comment",
+   "itemId": "cm-gas-2",
+   "title": {
+    "en": "Gas laws with 25 solved sums",
+    "bn": "২৫টি সমাধানসহ গ্যাসের সূত্র"
+   }
+  },
+  {
+   "id": "log-2026-10-17T1435-st-tasnim-noteupload",
+   "at": "2026-10-17T14:35",
+   "actorId": "st-tasnim",
+   "name": "Tasnim Ferdous",
+   "role": "student",
+   "action": "note.upload",
+   "type": "note",
+   "itemId": "nt-tasnim-cprog",
+   "title": {
+    "en": "C programming: 20 outputs explained",
+    "bn": "সি প্রোগ্রামিং: ২০টি আউটপুটের ব্যাখ্যা"
+   }
+  },
+  {
+   "id": "log-2026-10-17T1525-st-rahim-noteupload",
+   "at": "2026-10-17T15:25",
+   "actorId": "st-rahim",
+   "name": "Rahim Uddin",
+   "role": "student",
+   "action": "note.upload",
+   "type": "note",
+   "itemId": "nt-rahim",
+   "title": {
+    "en": "All formulas of Physics Ch 2–4",
+    "bn": "পদার্থবিজ্ঞান অধ্যায় ২–৪-এর সব সূত্র"
+   }
   }
  ]
 }

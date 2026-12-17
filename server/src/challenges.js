@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto'
+import { logActivity } from './activity.js'
 import { ApiError } from './errors.js'
 import { ownFile } from './files.js'
 import { msg } from './messages.js'
@@ -70,7 +71,7 @@ export async function canReadWork(pool, file, user) {
 
 export async function challengeRoutes(app, { pool, changes, push = { later: () => {} } }) {
   // One step of a challenge's life: locks it, checks who is asking and that it is in the right status, then changes it
-  // `tell` names who hears about the step, once it is saved
+  // `tell` names who hears about the step, once it is saved. A change that answers false did nothing, so it is not logged.
   function step(path, { role, body, from, mine, tell }, change) {
     app.post(`/challenges/:id/${path}`, body ? { schema: { body } } : {}, async (request, reply) => {
       const user = await requireUser(pool, request, { roles: [role] })
@@ -80,7 +81,8 @@ export async function challengeRoutes(app, { pool, changes, push = { later: () =
         if (!challenge || (mine === 'org' && challenge.org_id !== me)) throw new ApiError(404, 'not_found', 'Not found')
         if (mine === 'solver' && challenge.solver_id !== me) throw new ApiError(403, 'wrong_role', 'Someone else is working on this')
         if (challenge.status !== from) throw new ApiError(409, 'wrong_status', `This challenge is ${challenge.status}, not ${from}`)
-        await change(db, { challenge, me, user, body: request.body })
+        const changed = await change(db, { challenge, me, user, body: request.body })
+        if (changed !== false) await logActivity(db, user, `challenge.${path === 'accept' ? 'pay' : path}`, { type: 'challenge', id: challenge.id, title: challenge.content.title })
         return { challenge, me, user, body: request.body }
       })
       changes.bump()
@@ -91,7 +93,11 @@ export async function challengeRoutes(app, { pool, changes, push = { later: () =
       return reply.code(204).send()
     })
   }
-  const link = (db, challenge, student, kind) => db.execute('INSERT IGNORE INTO challenge_students (challenge_id, student_id, kind) VALUES (?, ?, ?)', [challenge.id, student, kind])
+  // Answers false when the student was already on the list
+  async function link(db, challenge, student, kind) {
+    const [added] = await db.execute('INSERT IGNORE INTO challenge_students (challenge_id, student_id, kind) VALUES (?, ?, ?)', [challenge.id, student, kind])
+    return added.affectedRows > 0
+  }
   async function mustExist(db, studentId) {
     const [[student]] = await db.execute('SELECT * FROM students WHERE id = ? FOR UPDATE', [studentId])
     if (!student) throw new ApiError(404, 'not_found', 'No such student')
@@ -104,7 +110,10 @@ export async function challengeRoutes(app, { pool, changes, push = { later: () =
     if (deadline < today()) throw new ApiError(400, 'deadline_passed', 'The deadline is in the past')
     const id = `ch-${randomBytes(8).toString('hex')}`
     const content = { title: title.trim(), summary: summary.trim(), deliverables, skills, deadline, formats, mentor: mentor || null, postedAt: today(), sentAt: new Date().toISOString() }
-    await pool.execute('INSERT INTO challenges (id, org_id, org, content, reward) VALUES (?, ?, ?, ?, ?)', [id, actorOf(user), user.display_name, JSON.stringify(content), reward])
+    await inTransaction(pool, async (db) => {
+      await db.execute('INSERT INTO challenges (id, org_id, org, content, reward) VALUES (?, ?, ?, ?, ?)', [id, actorOf(user), user.display_name, JSON.stringify(content), reward])
+      await logActivity(db, user, 'challenge.post', { type: 'challenge', id, title: content.title })
+    })
     changes.bump()
     push.later({ role: 'government' }, { ...msg.challengeSent(user.display_name, title.trim()), url: `/government/review/challenge/${id}`, tag: id })
     return reply.code(201).send({ id })
@@ -120,7 +129,7 @@ export async function challengeRoutes(app, { pool, changes, push = { later: () =
   step('apply', { role: 'student', from: 'open', tell: ({ challenge: c, user }) => ({ to: org(c), message: msg.applied(user.display_name, c.content.title), url: company(c) }) }, (db, { challenge, me }) => link(db, challenge, me, 'applied'))
   step('invite', { role: 'industry', mine: 'org', from: 'open', body: studentBody, tell: ({ challenge: c, body }) => ({ to: { actors: [body.studentId] }, message: msg.invited(c.org, c.content.title), url: student(c) }) }, async (db, { challenge, body }) => {
     await mustExist(db, body.studentId)
-    await link(db, challenge, body.studentId, 'invited')
+    return link(db, challenge, body.studentId, 'invited')
   })
   step('assign', { role: 'industry', mine: 'org', from: 'open', body: studentBody, tell: ({ challenge: c, body }) => ({ to: { actors: [body.studentId] }, message: msg.assigned(c.org, c.content.title), url: student(c) }) }, async (db, { challenge, body }) => {
     const [[applied]] = await db.execute("SELECT 1 FROM challenge_students WHERE challenge_id = ? AND student_id = ? AND kind = 'applied'", [challenge.id, body.studentId])

@@ -1,13 +1,14 @@
 import { ArrowRight, CircleCheck, Clock3, IdCard, Lock } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { buttonStyles, PageIntro, Panel, Stat } from '../../components/ui'
+import ReportedComments from './ReportedComments'
 import { idRequests } from '../../data/demo/government'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useDemo } from '../../store/DemoStore'
 import { hoursWaiting, KIND_ICONS, useReviewedToday, useReviewQueue, useWaitLabel } from './review'
 import { PriorityPill } from './shared'
 
-const TABS = ['content', 'ids', 'notes']
+const TABS = ['content', 'ids', 'notes', 'comments']
 
 export function QueueRow({ item }) {
   const { t, L, num } = useI18n()
@@ -84,7 +85,7 @@ function IdSummary({ pending }) {
 
 export default function Queue() {
   const { t, num } = useI18n()
-  const { portalState, idRequests: live } = useDemo()
+  const { portalState, idRequests: live, reportedComments } = useDemo()
   const [params, setParams] = useSearchParams()
   const queue = useReviewQueue()
   const reviewed = useReviewedToday()
@@ -96,6 +97,7 @@ export default function Queue() {
     content: queue.filter((i) => i.tab === 'content').length,
     notes: queue.filter((i) => i.tab === 'notes').length,
     ids: pendingIds.length,
+    comments: reportedComments.length,
   }
   const rows = queue.filter((i) => i.tab === tab)
   const priority = queue.filter((i) => i.priority).length
@@ -109,7 +111,7 @@ export default function Queue() {
       </PageIntro>
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <Stat tone="brand" label={t('government.queue.statWaiting')} value={num(queue.length + pendingIds.length)} note={t('government.queue.statWaitingNote')} />
+        <Stat tone="brand" label={t('government.queue.statWaiting')} value={num(queue.length + pendingIds.length + reportedComments.length)} note={t('government.queue.statWaitingNote')} />
         <Stat label={t('government.queue.statPriority')} value={num(priority)} note={t('government.queue.statPriorityNote')} />
         <Stat label={t('government.queue.statReviewed')} value={num(reviewed)} />
       </div>
@@ -129,7 +131,7 @@ export default function Queue() {
                 tab === key ? 'border-accent text-ink' : 'border-transparent text-ink-2 hover:text-ink'
               }`}
             >
-              {t(`government.queue.tabs.${key}`)}
+              {key === 'comments' ? t('comments.desk.tab') : t(`government.queue.tabs.${key}`)}
               <span className={`rounded-full px-2 py-0.5 text-xs tabular-nums ${tab === key ? 'bg-accent text-accent-ink' : 'bg-surface-2'}`}>{num(counts[key])}</span>
             </button>
           ))}
@@ -138,6 +140,8 @@ export default function Queue() {
         <div id="queue-panel" role="tabpanel" aria-labelledby={`queue-tab-${tab}`}>
           {tab === 'ids' ? (
             <IdSummary pending={pendingIds} />
+          ) : tab === 'comments' ? (
+            <ReportedComments />
           ) : rows.length ? (
             <ul className="divide-y divide-line">
               {rows.map((item) => (

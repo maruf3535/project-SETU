@@ -1,3 +1,4 @@
+import { logActivity } from './activity.js'
 import { ApiError } from './errors.js'
 import { msg } from './messages.js'
 import { ownFile } from './files.js'
@@ -88,13 +89,15 @@ export async function verificationRoutes(app, { pool, changes, push = { later: (
         if (used) throw new ApiError(409, 'id_in_use', 'Another account is already verified with this number')
       }
       await db.execute('UPDATE verifications SET status = ?, reason = ?, reviewer_id = ?, decided_at = UTC_TIMESTAMP() WHERE id = ?', [approve ? 'approved' : 'rejected', approve ? null : reason, reviewer.id, row.id])
+      const [[user]] = await db.execute('SELECT * FROM users WHERE id = ?', [row.user_id])
       if (approve) {
         await db.execute("UPDATE users SET status = 'verified', verified_by = ?, verified_at = UTC_TIMESTAMP() WHERE id = ?", [reviewer.details.office, row.user_id])
-        const [[user]] = await db.execute('SELECT * FROM users WHERE id = ?', [row.user_id])
         await onApproved(db, user)
       } else {
         await db.execute("UPDATE users SET status = 'rejected' WHERE id = ?", [row.user_id])
       }
+      // The person's name only: the ID number and the reason stay out of the log
+      await logActivity(db, reviewer, approve ? 'id.approve' : 'id.reject', { type: 'id', id: row.id, title: user.display_name })
       return row
     })
     changes.bump()

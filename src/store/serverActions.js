@@ -30,5 +30,10 @@ export const serverActions = {
   addSkill: { slice: 'students', request: (a) => ['POST', 'me/skills', { skill: a.skill }] },
   uploadNote: { slice: 'notes', request: (a) => ['POST', 'notes', a.note] },
   reviewNote: { slice: 'notes', request: (a) => ['POST', `notes/${id(a.noteId)}/review`, { approve: a.status === 'reviewed', note: a.note }] },
-  rateNote: { slice: 'notes', request: (a) => ['POST', `notes/${id(a.noteId)}/rate`, { stars: a.stars }] },
+  rateNote: { slice: 'notes', request: (a) => ['POST', `notes/${id(a.noteId)}/rate`, { stars: a.stars, tags: a.tags }] },
+  // Comments on reviewed notes. The list itself is read with api('GET', `notes/${id}/comments`).
+  addComment: { slice: 'notes', request: (a) => ['POST', `notes/${id(a.noteId)}/comments`, { text: a.text }] },
+  deleteComment: { slice: 'notes', request: (a) => ['DELETE', `comments/${id(a.id)}`] },
+  reportComment: { slice: 'notes', request: (a) => ['POST', `comments/${id(a.id)}/report`, { reason: a.reason }] },
+  decideComment: { slice: 'reportedComments', request: (a) => ['POST', `comments/${id(a.id)}/decide`, { keep: a.keep }] },
 }
