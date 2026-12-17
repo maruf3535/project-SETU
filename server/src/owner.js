@@ -1,6 +1,7 @@
 import { newPassword } from './accounts.js'
 import { ApiError } from './errors.js'
 import { hashPassword } from './passwords.js'
+import { openPassword, sealPassword } from './shownPasswords.js'
 import { requireUser } from './users.js'
 
 const OWNER = { roles: ['owner'] }
@@ -75,12 +76,20 @@ export async function ownerRoutes(app, { pool, changes }) {
     return reply.code(204).send()
   })
 
-  // The new password is shown once, to the owner who asked; old sessions end
+  // Asked for only when an owner switches passwords on, so they are not part of the regular state
+  app.get('/owner/passwords', async (request) => {
+    const owner = await requireOwner(pool, request)
+    const [rows] = await pool.query('SELECT id, shown_password FROM users WHERE shown_password IS NOT NULL')
+    request.log.info({ by: owner.id }, 'passwords shown')
+    return { passwords: Object.fromEntries(rows.map((r) => [r.id, openPassword(r.shown_password)]).filter(([, password]) => password)) }
+  })
+
+  // Old sessions end; the owners can read the new password later on the accounts page
   app.post('/owner/users/:id/password', async (request) => {
     const owner = await requireOwner(pool, request)
     const user = await target(request.params.id)
     const password = newPassword()
-    await pool.execute('UPDATE users SET password_hash = ? WHERE id = ?', [await hashPassword(password), user.id])
+    await pool.execute('UPDATE users SET password_hash = ?, shown_password = ? WHERE id = ?', [await hashPassword(password), sealPassword(password), user.id])
     await signOutEverywhere(user.id)
     request.log.info({ by: owner.id, user: user.id }, 'password reset by owner')
     return { password }

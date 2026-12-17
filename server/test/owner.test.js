@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { as, call, codeOf, login, owner, post, setUpTestApp, state, verified } from './helpers.js'
+import { as, call, codeOf, ctx, login, owner, post, setUpTestApp, state, verified } from './helpers.js'
 
 setUpTestApp()
 
@@ -45,4 +45,21 @@ test('suspend signs the account out and blocks it; lifting it lets it back in; a
   const ownerId = (await state(other)).me.id
   assert.deepEqual(codeOf(await post(`owner/users/${ownerId}/suspend`, boss, { suspended: true })), [403, 'owner_account'])
   assert.deepEqual(codeOf(await post(`owner/users/${id}/password`, await as('gov-dhaka'))), [403, 'wrong_role'])
+})
+
+test('owners can read the passwords Setu made, never one a visitor chose, and nobody else can', async () => {
+  const boss = await owner()
+  await as('gov-dhaka', 'desk@setu.demo')
+  const visitor = await verified('student', { name: 'Arif Hossain', level: 'university', institution: 'University of Dhaka' })
+  const id = visitor.id.slice(2)
+  const read = async (cookies) => call('GET', 'owner/passwords', { cookies })
+  const [[desk]] = await ctx.pool.execute("SELECT id, shown_password FROM users WHERE email = 'desk@setu.demo'")
+  const { passwords } = (await read(boss)).json()
+  const gov = await login('desk@setu.demo', passwords[desk.id])
+  assert.equal(desk.shown_password.includes(passwords[desk.id]), false, 'the database holds it encrypted')
+  assert.equal(passwords[id], undefined)
+  assert.deepEqual(codeOf(await read(gov)), [403, 'wrong_role'])
+  assert.deepEqual(codeOf(await read({})), [401, 'not_signed_in'])
+  const { password } = (await post(`owner/users/${id}/password`, boss)).json()
+  assert.equal((await read(boss)).json().passwords[id], password)
 })

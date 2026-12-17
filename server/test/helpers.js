@@ -15,6 +15,8 @@ import { createStudent } from '../src/students.js'
 // These tests empty the tables, so they refuse to run on anything but a test database
 assert.match(config.db.database, /_test$/)
 
+process.env.PASSWORD_VIEW_KEY = Buffer.alloc(32, 7).toString('base64url')
+
 export const ctx = { pool: null, app: null, sent: [] }
 
 export function setUpTestApp() {

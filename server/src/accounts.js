@@ -10,6 +10,7 @@ import mysql from 'mysql2/promise'
 import { config } from './config.js'
 import { hashPassword } from './passwords.js'
 import { PERSONAS, SPARES } from './personas.js'
+import { sealPassword } from './shownPasswords.js'
 
 // No letters or digits that look alike, because people type these on phones
 const LETTERS = 'abcdefghjkmnpqrstuvwxyz23456789'
@@ -21,9 +22,9 @@ export async function createTeamAccount(db, persona, email) {
   if (!sample) throw new Error(`Unknown identity ${persona}. Use one of: ${Object.keys(PERSONAS).join(', ')}`)
   const password = newPassword()
   const [result] = await db.execute(
-    `INSERT IGNORE INTO users (email, password_hash, role, status, display_name, details, persona, is_team, verified_by, verified_at)
-     VALUES (?, ?, ?, 'verified', ?, ?, ?, 1, ?, UTC_TIMESTAMP())`,
-    [email.toLowerCase(), await hashPassword(password), sample.role, Object.values(sample.details)[0], JSON.stringify(sample.details), persona, 'Dhaka Division Review Team'],
+    `INSERT IGNORE INTO users (email, password_hash, role, status, display_name, details, persona, is_team, verified_by, verified_at, shown_password)
+     VALUES (?, ?, ?, 'verified', ?, ?, ?, 1, ?, UTC_TIMESTAMP(), ?)`,
+    [email.toLowerCase(), await hashPassword(password), sample.role, Object.values(sample.details)[0], JSON.stringify(sample.details), persona, 'Dhaka Division Review Team', sealPassword(password)],
   )
   return result.affectedRows ? password : null
 }
@@ -32,9 +33,9 @@ export async function createTeamAccount(db, persona, email) {
 export async function createOwner(db, email, name) {
   const password = newPassword()
   const [result] = await db.execute(
-    `INSERT IGNORE INTO users (email, password_hash, role, status, display_name, details, is_team, verified_by, verified_at)
-     VALUES (?, ?, 'owner', 'verified', ?, ?, 1, 'Setu team', UTC_TIMESTAMP())`,
-    [email.toLowerCase(), await hashPassword(password), name, JSON.stringify({ name, office: 'Setu project team' })],
+    `INSERT IGNORE INTO users (email, password_hash, role, status, display_name, details, is_team, verified_by, verified_at, shown_password)
+     VALUES (?, ?, 'owner', 'verified', ?, ?, 1, 'Setu team', UTC_TIMESTAMP(), ?)`,
+    [email.toLowerCase(), await hashPassword(password), name, JSON.stringify({ name, office: 'Setu project team' }), sealPassword(password)],
   )
   return result.affectedRows ? password : null
 }
@@ -54,7 +55,7 @@ export async function createTeam(db) {
 
 export async function resetPassword(db, email) {
   const password = newPassword()
-  const [result] = await db.execute('UPDATE users SET password_hash = ? WHERE email = ?', [await hashPassword(password), email.toLowerCase()])
+  const [result] = await db.execute('UPDATE users SET password_hash = ?, shown_password = ? WHERE email = ?', [await hashPassword(password), sealPassword(password), email.toLowerCase()])
   if (!result.affectedRows) throw new Error(`No account with the email ${email}`)
   // Whoever knew the old password is signed out
   await db.execute('DELETE s FROM sessions s JOIN users u ON u.id = s.user_id WHERE u.email = ?', [email.toLowerCase()])
