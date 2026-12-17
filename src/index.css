@@ -174,6 +174,60 @@
   animation: setu-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
+/* Presentation page (/story) */
+.story-sky {
+  background: linear-gradient(#0d252b, #1b454c);
+}
+
+.story-text {
+  animation: story-rise 0.5s ease-out both;
+}
+
+.story-panel {
+  animation: story-rise 0.3s ease-out both;
+}
+
+.story-sign {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: setu-pop 0.45s 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.story-leg {
+  transform-origin: 0 -22px;
+  animation: story-step 0.5s ease-in-out infinite alternate;
+}
+
+.story-leg-2 {
+  animation-direction: alternate-reverse;
+}
+
+.story-flow {
+  animation: story-flow 1.2s linear infinite;
+}
+
+@keyframes story-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@keyframes story-step {
+  from {
+    transform: rotate(-26deg);
+  }
+  to {
+    transform: rotate(26deg);
+  }
+}
+
+@keyframes story-flow {
+  to {
+    stroke-dashoffset: -5.5;
+  }
+}
+
 /* Wrong passcode: a short horizontal shake */
 .setu-shake {
   animation: setu-shake 0.36s ease-in-out;

@@ -1,8 +1,8 @@
 import { Printer, RotateCcw, TriangleAlert } from 'lucide-react'
-import QRCode from 'qrcode'
 import { useEffect, useState } from 'react'
 import { api } from '../../api/client'
 import { appUrl } from '../../appUrl'
+import Qr from '../../components/Qr'
 import SetuMark from '../../components/SetuMark'
 import { useToast } from '../../components/Toast'
 import { buttonStyles, Dialog, inputStyles, PageIntro, Panel } from '../../components/ui'
@@ -16,19 +16,6 @@ function cardUrl(card) {
   const known = { name: card.name, org: card.name, level: card.level, institution: card.institution, subject: card.subject, pubId: card.number, license: card.number }
   const params = signupFields[card.role].filter((f) => known[f.id]).map((f) => [f.id, known[f.id]])
   return appUrl(`/onboarding/${card.role}/details?${new URLSearchParams([...params, ['card', card.number]])}`)
-}
-
-// Dark on white in both themes, so every phone camera can read it
-function Qr({ url, label, className }) {
-  const [svg, setSvg] = useState('')
-  useEffect(() => {
-    let live = true
-    QRCode.toString(url, { type: 'svg', margin: 0, errorCorrectionLevel: 'L', color: { dark: '#16363d', light: '#ffffff' } }).then((s) => live && setSvg(s))
-    return () => {
-      live = false
-    }
-  }, [url])
-  return <div role="img" aria-label={label} className={`shrink-0 bg-white ${className}`} dangerouslySetInnerHTML={{ __html: svg }} />
 }
 
 // Bank-card size on paper (86 × 54 mm). Always light, because it is made for paper.

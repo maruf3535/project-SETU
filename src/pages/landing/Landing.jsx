@@ -20,11 +20,10 @@ import {
   TriangleAlert,
   UserX,
 } from 'lucide-react'
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import Avatar from '../../components/Avatar'
 import { gutter } from '../../components/gutter'
 import LanguageToggle from '../../components/LanguageToggle'
+import MemberPhoto from '../../components/MemberPhoto'
 import SetuMark from '../../components/SetuMark'
 import ThemeToggle from '../../components/ThemeToggle'
 import { portals, ROLES } from '../../data/portals'
@@ -127,13 +126,12 @@ function Hero() {
               >
                 {t('landing.hero.primary')} <ArrowRight className="size-4" />
               </Link>
-              <button
-                type="button"
-                onClick={() => scrollToId('how')}
+              <Link
+                to="/story"
                 className="rounded-full border border-brand-ink/25 px-6 py-3 font-semibold text-brand-ink transition-colors hover:bg-brand-ink/10"
               >
                 {t('landing.hero.secondary')}
-              </button>
+              </Link>
             </div>
           </div>
           <HeroMockup />
@@ -385,20 +383,6 @@ function Impact() {
         </ul>
       </div>
     </section>
-  )
-}
-
-// Shows public/team/<photo> when the file exists, otherwise the member's initials
-function MemberPhoto({ member }) {
-  const [failed, setFailed] = useState(false)
-  if (failed || !member.photo) return <Avatar initials={member.initials} className="size-28 text-3xl" />
-  return (
-    <img
-      src={`${import.meta.env.BASE_URL}team/${member.photo}`}
-      alt={member.name}
-      onError={() => setFailed(true)}
-      className="size-28 rounded-full object-cover ring-4 ring-accent/30"
-    />
   )
 }
 
