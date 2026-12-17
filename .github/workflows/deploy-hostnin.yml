@@ -21,17 +21,42 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      # Only for the API tests; the live site uses the MySQL on the server
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only
+          MYSQL_DATABASE: setu_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -pci-only"
+          --health-interval 5s --health-timeout 5s --health-retries 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
       - run: npm ci
       - run: npm run build
 
+      - name: Test the API
+        working-directory: server
+        env:
+          APP_ORIGIN: http://localhost:5173
+          DB_NAME: setu_test
+          DB_USER: root
+          DB_PASSWORD: ci-only
+        run: |
+          npm ci --omit=dev
+          npm test
+
       # The key can only run /usr/local/bin/setu-deploy on the server,
-      # which unpacks the upload and switches the live site to it
+      # which updates the database, switches the live site to the upload and goes back if the API fails
       - name: Upload and go live
         env:
           SETU_DEPLOY_KEY: ${{ secrets.SETU_DEPLOY_KEY }}
@@ -40,10 +65,14 @@ jobs:
           install -m 700 -d ~/.ssh
           (umask 077; printf '%s\n' "$SETU_DEPLOY_KEY" > ~/.ssh/setu)
           echo "$SITE_HOST $SITE_HOST_KEY" > ~/.ssh/known_hosts
-          tar -czf - -C dist . | ssh -T -i ~/.ssh/setu -o IdentitiesOnly=yes -o BatchMode=yes "setu@$SITE_HOST"
+          mkdir release
+          cp -r dist release/web
+          cp -r server release/server
+          tar -czf - -C release web server | ssh -T -i ~/.ssh/setu -o IdentitiesOnly=yes -o BatchMode=yes "setu@$SITE_HOST"
 
       - name: Check the live site
         run: |
           set -euo pipefail
           curl -fsSL --retry 5 --retry-all-errors "https://$SITE_HOST/" -o live.html
           cmp live.html dist/index.html
+          curl -fsS "https://$SITE_HOST/api/health"

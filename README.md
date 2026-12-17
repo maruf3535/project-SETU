@@ -167,6 +167,14 @@ The demo is deployed to three places:
 
 Every push to `maruf` deploys to the Hostnin server through `.github/workflows/deploy-hostnin.yml`. It needs one repository secret, `SETU_DEPLOY_KEY`.
 
+### Backend
+
+The API lives in `server/` (Node 24, Fastify, MySQL). It has sign-up, sign-in, sign-out and the signed-in user, under `/api/auth`. **The screens do not use it yet**, so the app still shows demo data.
+
+- Database changes go in a new numbered file in `server/migrations/`. Each file runs once, during the deploy.
+- Settings come from environment variables, see `server/.env.example`. Never commit a real `.env`.
+- `npm test` in `server/` empties the database it runs on, so it only accepts one whose name ends in `_test`.
+
 GitHub Pages deployment runs through the workflow in `.github/workflows/deploy.yml`. It builds with `DEPLOY_TARGET=gh-pages`, which sets the base path to `/project-SETU/`.
 
 ---
