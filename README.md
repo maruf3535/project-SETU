@@ -1,6 +1,6 @@
 # SETU: Bridging Education, Skills & Opportunity
 
-**SETU** ("Setu" means *bridge* in Bangla) is a government-verified, AI-powered platform that connects students, teachers, publishers, government and industry on one path, from learning to real opportunity.
+**SETU** ("Setu" means *bridge* in Bangla) is an AI-powered platform, designed for government verification, that connects students, teachers, publishers, government and industry on one path, from learning to real opportunity.
 
 > **Vision:** value skills, not only grades.
 
@@ -11,9 +11,11 @@
 
 ## About This Repository
 
-This repository contains a **static, front-end-only interactive demo** of SETU, built for the competition presentation.
+This repository contains the working competition demo of SETU: a web app with its own API and database.
 
-- There is **no backend or database**. All data shown in the app is demo data.
+- **Live on the database:** accounts, ID verification, company challenges from posting to payment, notes sharing and public profiles.
+- **Sample data:** every other screen, marked with a small "Sample data" label. The AI features show prepared answers.
+- All people, organisations, ID numbers and payments are invented. Never upload a real ID.
 - The app is organised as **role-based web portals**: Student, Teacher, Publisher, Industry and Government. It also includes a landing page and an onboarding flow.
 - It has an **English / Bangla language toggle** and **light / dark themes**.
 - Some portals are still under development.
@@ -169,7 +171,11 @@ Every push to `maruf` deploys to the Hostnin server through `.github/workflows/d
 
 ### Backend
 
-The API lives in `server/` (Node 24, Fastify, MySQL). It has sign-up, sign-in, sign-out and the signed-in user, under `/api/auth`. **The screens do not use it yet**, so the app still shows demo data.
+The API lives in `server/` (Node 24, Fastify, MySQL). Open pages ask `GET /api/state` every few seconds, so a decision on one device shows on the others. For local work, run the API on port 3200 (or set `API_PORT`) next to `npm run dev`.
+
+- `npm run accounts -- create-team` in `server/` creates the team accounts and prints their passwords once. `reset-password <email>` sets a new one.
+- The review desk has a **Demo kit** page for team accounts: printable sample ID cards, a sign-up QR code and a reset. **The reset deletes every account that is not a team account.**
+- `server/seed/records.json` holds the sample records. `npm run seed:build` makes it again from `src/data/demo/`.
 
 - Database changes go in a new numbered file in `server/migrations/`. Each file runs once, during the deploy.
 - Settings come from environment variables, see `server/.env.example`. Never commit a real `.env`.

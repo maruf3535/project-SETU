@@ -1,7 +1,6 @@
-import { Banknote, Bell, BookOpen, CircleCheck, Clock3, Inbox, Mail, MonitorPlay, PenLine, ScanLine, Undo2, Users } from 'lucide-react'
+import { Banknote, Bell, BookOpen, CircleCheck, Clock3, IdCard, Inbox, Mail, MonitorPlay, PenLine, ScanLine, Undo2, Users } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { studentLevels } from '../data/demo/studentLevels'
 import { useI18n } from '../i18n/I18nProvider'
 import { useCourses } from '../store/CoursesStore'
 import { useDemo } from '../store/DemoStore'
@@ -11,14 +10,14 @@ import { useDismiss } from './useDismiss'
 // Builds the signed-in role's notifications from the shared demo data, newest decisions first
 function useNotifications(role) {
   const { t, L, money, num } = useI18n()
-  const { challenges, projects, notes, books, studentById, studentLevel } = useDemo()
+  const { challenges, projects, notes, books, studentById, idRequests, actorId: me } = useDemo()
   const { courses } = useCourses()
-  // Courses the current demo student's teacher recommended to their section
-  const recommended = useRecommendations({ role: 'student', id: studentLevels[studentLevel].studentId })
+  // Courses the signed-in student's teacher recommended to their section
+  const recommended = useRecommendations({ role: 'student', id: me })
   const items = []
 
   if (role === 'industry') {
-    const mine = challenges.filter((c) => c.orgId === 'agrosense')
+    const mine = challenges.filter((c) => c.orgId === me)
     mine.filter((c) => c.status === 'submitted').forEach((c) =>
       items.push({ id: `sub-${c.id}`, icon: Inbox, tone: 'accent', to: `/industry/challenges/${c.id}`, text: t('notify.submitted', { name: studentById[c.solver]?.name, title: L(c.title) }) }),
     )
@@ -34,10 +33,12 @@ function useNotifications(role) {
     mine.filter((c) => c.status === 'review').forEach((c) =>
       items.push({ id: `rev-${c.id}`, icon: Clock3, tone: 'warn', to: `/industry/challenges/${c.id}`, text: t('notify.inReview', { title: L(c.title) }) }),
     )
+    mine.filter((c) => c.status === 'returned').forEach((c) =>
+      items.push({ id: `ret-${c.id}`, icon: Undo2, tone: 'warn', to: `/industry/challenges/${c.id}`, text: t('account.work.returnedNotice', { title: L(c.title) }) }),
+    )
   }
 
   if (role === 'student') {
-    const me = studentLevels[studentLevel].studentId
     challenges.filter((c) => c.solver === me && c.status === 'in_progress' && c.revisionNote).forEach((c) =>
       items.push({ id: `revise-${c.id}`, icon: Undo2, tone: 'warn', to: `/student/opportunities/${c.id}`, text: t('notify.revision', { org: c.org, title: L(c.title) }) }),
     )
@@ -50,10 +51,10 @@ function useNotifications(role) {
     notes.filter((n) => n.authorId === me).forEach((n) =>
       items.push({
         id: `note-${n.id}-${n.status}`,
-        icon: n.status === 'reviewed' ? CircleCheck : Clock3,
+        icon: { reviewed: CircleCheck, in_review: Clock3, rejected: Undo2 }[n.status],
         tone: n.status === 'reviewed' ? 'ok' : 'warn',
         to: '/student/notes',
-        text: t(n.status === 'reviewed' ? 'notify.noteLive' : 'notify.noteReview', { title: L(n.title) }),
+        text: t({ reviewed: 'notify.noteLive', in_review: 'notify.noteReview', rejected: 'account.work.returnedNotice' }[n.status], { title: L(n.title) }),
       }),
     )
     courses
@@ -70,6 +71,9 @@ function useNotifications(role) {
   }
 
   if (role === 'government') {
+    idRequests.filter((r) => r.status === 'pending').forEach((r) =>
+      items.push({ id: `id-${r.id}`, icon: IdCard, tone: 'accent', to: '/government/ids', text: t('account.desk.newId', { name: r.name }) }),
+    )
     challenges.filter((c) => c.status === 'review').forEach((c) =>
       items.push({ id: `gq-${c.id}`, icon: Inbox, tone: 'accent', to: '/government', text: t('notify.toReview', { title: L(c.title) }) }),
     )

@@ -1,9 +1,8 @@
-import { studentLevels } from '../../data/demo/studentLevels'
+import { initialsOf } from '../../data/demo/profiles'
 import Exam from './Exam'
 import ExamResult from './ExamResult'
 import Home from './Home'
 import Learn from './Learn'
-import LevelSwitcher from './LevelSwitcher'
 import Notes from './Notes'
 import Opportunities, { OpportunityDetail } from './Opportunities'
 import Portfolio from './Portfolio'
@@ -37,12 +36,11 @@ export const extraRoutes = [
   { path: 'courses/:id/watch', element: CoursePlayer },
 ]
 
-export function SidebarExtra() {
-  return <LevelSwitcher tone="dark" />
-}
+// No level switcher: the account decides the level
+export const SidebarExtra = undefined
 
-// The signed-in student changes with the level switcher
 export function getSidebarUser({ demo, i18n }) {
-  const student = demo.studentById[studentLevels[demo.studentLevel].studentId]
+  const student = demo.studentById[demo.actorId]
+  if (!student) return { name: demo.user.name, initials: initialsOf(demo.user.name), detail: demo.user.details.institution }
   return { name: student.name, initials: student.initials, detail: `${i18n.L(student.dept)} · ${student.university}` }
 }

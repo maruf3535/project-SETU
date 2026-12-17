@@ -1,16 +1,7 @@
 import { ChevronLeft, ChevronRight, LoaderCircle, Maximize, Minimize, MoveHorizontal, PanelLeft, TriangleAlert, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useI18n } from '../../i18n/I18nProvider'
-
-// pdf.js is large, so it loads only when a reader first opens
-let pdfjsPromise = null
-function loadPdfjs() {
-  pdfjsPromise ??= Promise.all([import('pdfjs-dist'), import('pdfjs-dist/build/pdf.worker.min.mjs?url')]).then(([lib, worker]) => {
-    lib.GlobalWorkerOptions.workerSrc = worker.default
-    return lib
-  })
-  return pdfjsPromise
-}
+import { loadPdfjs } from './pdfjs'
 
 const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3]
 
@@ -60,21 +51,22 @@ export default function PdfReader({ open, onClose, src, title, initialPage = 1, 
   useEffect(() => {
     if (!open || !src) return undefined
     let cancelled = false
-    let loaded = null
+    let task = null
     setDoc(null)
     setError(false)
     setPage(initialPage)
     loadPdfjs()
-      .then((lib) => lib.getDocument({ url: `${import.meta.env.BASE_URL}${src}` }).promise)
-      .then((pdf) => {
-        loaded = pdf
-        if (cancelled) pdf.destroy()
-        else setDoc(pdf)
+      .then((lib) => {
+        if (cancelled) return null
+        task = lib.getDocument({ url: src.startsWith('/') ? src : `${import.meta.env.BASE_URL}${src}` })
+        return task.promise
       })
+      .then((pdf) => !cancelled && setDoc(pdf))
       .catch(() => !cancelled && setError(true))
     return () => {
       cancelled = true
-      loaded?.destroy()
+      // Closing happens on the loading task; the document itself has no destroy()
+      task?.destroy()
     }
   }, [open, src, initialPage])
 

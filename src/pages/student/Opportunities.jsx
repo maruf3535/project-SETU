@@ -1,6 +1,7 @@
 import { ArrowLeft, BadgeCheck, Briefcase, CalendarDays, Check, Circle, Clock3, FileUp, FlaskConical, Landmark, Mail, ShieldCheck, Target, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { sendFiles } from '../../api/sendFiles'
 import { usePasscode } from '../../components/Passcode'
 import { useToast } from '../../components/Toast'
 import { buttonStyles, Dialog, inputStyles, PageIntro, SkillChip, StatusPill } from '../../components/ui'
@@ -22,22 +23,28 @@ function PayLabel({ item }) {
 
 function SubmitDialog({ challenge, onClose }) {
   const { t, L } = useI18n()
-  const { dispatch } = useDemo()
+  const { dispatch, explain } = useDemo()
   const toast = useToast()
   const confirmPasscode = usePasscode()
   const [files, setFiles] = useState([])
+  const [sending, setSending] = useState(false)
 
   async function submit(event) {
     event.preventDefault()
     const note = new FormData(event.currentTarget).get('note').trim()
     if (!(await confirmPasscode(t('passcode.actions.submitWork', { title: L(challenge.title) })))) return
-    dispatch({
-      type: 'submit',
-      id: challenge.id,
-      submission: { note, files: files.length ? files : ['solution-report.pdf'], at: new Date().toISOString().slice(0, 10) },
-    })
-    toast(t('student.opps.submittedToast', { org: challenge.org }))
-    onClose()
+    setSending(true)
+    try {
+      const sent = await sendFiles('work', files)
+      const submission = { note, files: sent, fileIds: sent.map((f) => f.id), at: new Date().toISOString().slice(0, 10) }
+      if (!(await dispatch({ type: 'submit', id: challenge.id, submission }))) return
+      toast(t('student.opps.submittedToast', { org: challenge.org }))
+      onClose()
+    } catch (error) {
+      explain(error)
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -51,17 +58,18 @@ function SubmitDialog({ challenge, onClose }) {
             required
             rows={4}
             placeholder={t('student.opps.submitPlaceholder')}
-            defaultValue="Model reaches 91% accuracy on 600 held-out photos from Rangpur and Dinajpur. The script labels a folder in under a minute on a laptop. Method note attached."
+            // A ready answer for the sample challenge only
+            defaultValue={challenge.id === 'ch-leaf' ? 'Model reaches 91% accuracy on 600 held-out photos from Rangpur and Dinajpur. The script labels a folder in under a minute on a laptop. Method note attached.' : ''}
             className={`${inputStyles} mt-1.5`}
           />
         </label>
         <label htmlFor="submit-files" className="flex items-center gap-3 rounded-xl border-2 border-dashed border-line px-4 py-3 text-sm text-ink-2 hover:border-primary">
           <FileUp className="size-5 text-primary" />
-          <span className="truncate">{files.length ? files.join(', ') : t('student.opps.attach')}</span>
-          <input id="submit-files" type="file" multiple className="sr-only" onChange={(e) => setFiles([...e.target.files].map((f) => f.name))} />
+          <span className="truncate">{files.length ? files.map((f) => f.name).join(', ') : t('student.opps.attach')}</span>
+          <input id="submit-files" type="file" multiple accept="application/pdf,image/*" className="sr-only" onChange={(e) => setFiles([...e.target.files].slice(0, 5))} />
         </label>
-        <button type="submit" className={`${buttonStyles.accent} py-3`}>
-          {t('student.opps.submitButton')}
+        <button type="submit" disabled={sending} className={`${buttonStyles.accent} py-3`}>
+          {sending ? t('account.verify.sending') : t('student.opps.submitButton')}
         </button>
       </form>
     </Dialog>
@@ -116,7 +124,10 @@ export default function Opportunities() {
   const { t, L, num } = useI18n()
   const [tab, setTab] = useState('forYou')
   const all = useMatchedOpportunities().filter((item) => item.kind !== 'challenge' || item.challenge.status === 'open')
-  const shown = tab === 'forYou' ? all.filter((item) => item.match >= 50 || item.invited) : all.filter((item) => item.kind === tab)
+  const matched = all.filter((item) => item.match >= 50 || item.invited)
+  // A new student has no skills to match yet, and should still find work
+  const noMatch = tab === 'forYou' && !matched.length
+  const shown = tab === 'forYou' ? (noMatch ? all : matched) : all.filter((item) => item.kind === tab)
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -137,6 +148,7 @@ export default function Opportunities() {
         ))}
       </div>
 
+      {noMatch && <p className="mb-4 rounded-xl bg-surface-2 px-4 py-3 text-sm">{t('account.work.noMatch')}</p>}
       {shown.length ? (
         <ul className="grid gap-3">
           {shown.map((item) => {
@@ -200,7 +212,8 @@ export function OpportunityDetail() {
 
   async function apply() {
     if (!(await confirmPasscode(t('passcode.actions.apply', { title: L(item.title), org: item.org })))) return
-    dispatch(challenge ? { type: 'apply', id: challenge.id, studentId: student.id } : { type: 'applyRole', roleId: item.id, studentId: student.id })
+    const sent = await dispatch(challenge ? { type: 'apply', id: challenge.id, studentId: student.id } : { type: 'applyRole', roleId: item.id, studentId: student.id })
+    if (!sent) return
     toast(t('student.opps.appliedToast', { org: item.org }))
   }
 

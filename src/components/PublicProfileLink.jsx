@@ -1,15 +1,15 @@
 import { ExternalLink } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n/I18nProvider'
-import { slugify } from '../pages/public/publicProfiles'
+import { slugFor } from '../pages/public/publicProfiles'
 
-// Small icon link from a student card to that student's public, government-verified page
-export default function PublicProfileLink({ name }) {
+// Small icon link from a student card to that student's public page
+export default function PublicProfileLink({ id, name }) {
   const { t } = useI18n()
   const label = t('publicProfile.openFor', { name })
   return (
     <Link
-      to={`/u/${slugify(name)}`}
+      to={`/u/${slugFor(id, name)}`}
       target="_blank"
       rel="noreferrer"
       title={label}

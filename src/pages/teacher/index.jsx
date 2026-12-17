@@ -1,11 +1,9 @@
-import { teacherLevels } from '../../data/demo/teacher'
 import ClassNotes from './ClassNotes'
 import Generator from './Generator'
 import Home from './Home'
-import LevelSwitcher from './LevelSwitcher'
 import Omr from './Omr'
 import Research from './Research'
-import { teacherLevelOf } from './useTeacher'
+import { personaFor } from './useTeacher'
 import Written from './Written'
 import { TeacherReviewerDesk } from '../reviews/ReviewerDesk'
 import { CourseDetail, CoursePlayer, CreateCourse, TeacherCourses } from '../courses'
@@ -32,12 +30,10 @@ export const extraRoutes = [
   { path: 'courses/:id/watch', element: CoursePlayer },
 ]
 
-export function SidebarExtra() {
-  return <LevelSwitcher tone="dark" />
-}
+// No level switcher: the account decides the level
+export const SidebarExtra = undefined
 
-// The signed-in teacher changes with the level switcher
 export function getSidebarUser({ demo, i18n }) {
-  const persona = teacherLevels[teacherLevelOf(demo.portalState)]
+  const persona = personaFor(demo).persona
   return { name: persona.name, initials: persona.initials, detail: i18n.L(persona.detail) }
 }

@@ -6,15 +6,12 @@ import { usePasscode } from '../../components/Passcode'
 import { useToast } from '../../components/Toast'
 import { buttonStyles, inputStyles } from '../../components/ui'
 import { signupFields } from '../../data/onboarding'
-import { initialsOf } from '../../data/demo/profiles'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useDemo } from '../../store/DemoStore'
 import { defaultPrivacy, publicDirectory, publicPathFor, publicUrlFor } from '../public/publicProfiles'
 import { useProfile } from './useProfile'
 
 const DIVISIONS = ['dhaka', 'chattogram', 'rajshahi', 'khulna', 'barishal', 'sylhet', 'rangpur', 'mymensingh']
-// IDs a review team has verified can't be edited here; changing them needs a fresh review
-const LOCKED = ['pubId', 'license', 'employeeId']
 
 // Square-crops and shrinks a chosen photo so it stays small in browser storage
 function readPhoto(file) {
@@ -136,16 +133,11 @@ function ProfileForm({ role }) {
   async function save(event) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
-    const fields = Object.fromEntries(detailFields.filter((f) => !LOCKED.includes(f.id)).map((f) => [f.id, form.get(f.id).trim()]))
-    const name = fields.name ?? fields.org ?? profile.name
     if (!(await confirmPasscode(t('passcode.actions.saveProfile')))) return
-    profile.dispatch({
+    const saved = await profile.dispatch({
       type: 'updateProfile',
       id: profile.id,
       changes: {
-        fields,
-        name: profile.id.startsWith('st-') ? name : undefined,
-        initials: initialsOf(name),
         email: form.get('email').trim(),
         phone: form.get('phone').trim(),
         division: form.get('division'),
@@ -155,6 +147,7 @@ function ProfileForm({ role }) {
         privacy: Object.fromEntries(PRIVACY_KEYS.filter((k) => privacyKeysFor(role).includes(k)).map((k) => [k, form.get(`privacy-${k}`) === 'on'])),
       },
     })
+    if (!saved) return
     setEditing(false)
     toast(t('profile.saved'))
   }
@@ -202,40 +195,18 @@ function ProfileForm({ role }) {
         <div className="mt-6 grid gap-6">
           <section className="rounded-2xl border border-line bg-surface px-5 py-2">
             <h3 className="pt-3 text-xs font-semibold tracking-[0.12em] text-ink-2 uppercase">{t('profile.details')}</h3>
-            {editing ? (
-              <div className="grid gap-4 py-4 sm:grid-cols-2">
-                {detailFields.map((field) => {
-                  const id = `profile-${field.id}`
-                  const locked = LOCKED.includes(field.id)
-                  return (
-                    <label key={field.id} htmlFor={id} className="text-sm font-medium">
-                      <span className="flex items-center gap-1.5">
-                        {t(`onboarding.details.fields.${field.label}`)} {locked && <Lock className="size-3.5 text-ink-2" />}
-                      </span>
-                      {field.type === 'select' ? (
-                        <select id={id} name={field.id} defaultValue={profile.fields[field.id]} className={`${inputStyles} mt-1.5`}>
-                          {field.options.map((o) => (
-                            <option key={o} value={o}>
-                              {t(`onboarding.details.levels.${o}`)}
-                            </option>
-                          ))}
-                        </select>
-                      ) : (
-                        <input id={id} name={field.id} required disabled={locked} defaultValue={profile.fields[field.id]} className={`${inputStyles} mt-1.5 disabled:opacity-60`} />
-                      )}
-                      {locked && <span className="mt-1 block text-xs font-normal text-ink-2">{t('profile.lockedNote')}</span>}
-                    </label>
-                  )
-                })}
-              </div>
-            ) : (
-              <dl className="divide-y divide-line">
-                {detailFields.map((field) => (
-                  <Row key={field.id} label={t(`onboarding.details.fields.${field.label}`)}>
-                    {fieldValue(field)}
-                  </Row>
-                ))}
-              </dl>
+            {/* Compared with the ID during verification, so these stay as they are */}
+            <dl className="divide-y divide-line">
+              {detailFields.map((field) => (
+                <Row key={field.id} label={t(`onboarding.details.fields.${field.label}`)}>
+                  {fieldValue(field)}
+                </Row>
+              ))}
+            </dl>
+            {editing && (
+              <p className="flex items-center gap-1.5 border-t border-line py-3 text-xs text-ink-2">
+                <Lock className="size-3.5" /> {t('account.locked')}
+              </p>
             )}
           </section>
 
@@ -249,7 +220,7 @@ function ProfileForm({ role }) {
                 </label>
                 <label htmlFor="profile-phone" className="text-sm font-medium">
                   {t('profile.phone')}
-                  <input id="profile-phone" name="phone" type="tel" required defaultValue={profile.phone} className={`${inputStyles} mt-1.5`} />
+                  <input id="profile-phone" name="phone" type="tel" defaultValue={profile.phone} className={`${inputStyles} mt-1.5`} />
                 </label>
                 <label htmlFor="profile-division" className="text-sm font-medium">
                   {t('profile.division')}
@@ -307,7 +278,7 @@ function ProfileForm({ role }) {
 
         {editing && (
           <div className="sticky bottom-24 mt-6 flex flex-wrap items-center justify-end gap-2 rounded-2xl border border-line bg-surface p-3 shadow-[0_12px_32px_-16px_rgb(0_0_0/0.4)] lg:bottom-6">
-            <span className="mr-auto text-xs text-ink-2">{t('profile.photoNote')}</span>
+            <span className="mr-auto text-xs text-ink-2">{t('account.profileNote')}</span>
             <button type="button" onClick={cancel} className={buttonStyles.ghost}>
               {t('common.cancel')}
             </button>

@@ -6,7 +6,7 @@ import { buttonStyles, Dialog, inputStyles } from '../../components/ui'
 import { SKILLS } from '../../data/demo/challenges'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useCurrentStudent, useDemo } from '../../store/DemoStore'
-import { slugify } from '../public/publicProfiles'
+import { slugFor } from '../public/publicProfiles'
 
 const evidenceIcons = { project: FolderGit2, award: Award, challenge: Target, research: FlaskConical, review: BookCheck }
 const levelWidth = { beginner: '35%', intermediate: '65%', advanced: '90%' }
@@ -23,7 +23,7 @@ export default function Portfolio() {
   const skills = [...student.skills].sort((a, b) => Number(b.verified) - Number(a.verified))
 
   async function share() {
-    const link = `${window.location.origin}${window.location.pathname}#/u/${slugify(student.name)}`
+    const link = `${window.location.origin}${window.location.pathname}#/u/${slugFor(student.id, student.name)}`
     try {
       await navigator.clipboard.writeText(link)
     } catch {
@@ -32,10 +32,10 @@ export default function Portfolio() {
     toast(t('student.portfolio.shared'))
   }
 
-  function add(event) {
+  async function add(event) {
     event.preventDefault()
     if (!skill) return
-    dispatch({ type: 'addSkill', studentId: student.id, skill })
+    if (!(await dispatch({ type: 'addSkill', studentId: student.id, skill }))) return
     toast(t('student.portfolio.added', { skill }))
     setSkill('')
     setAdding(false)
@@ -52,7 +52,7 @@ export default function Portfolio() {
           <p className="text-ink-2">
             {L(student.dept)} · {student.university} · {t(`common.divisions.${student.division}`)}
           </p>
-          {student.rating >= 4.8 && (
+          {student.rating >= 4.8 && student.completed >= 3 && (
             <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-accent-soft px-2.5 py-1 text-xs font-semibold text-warn">
               <Star className="size-3.5 fill-current" /> {t('student.portfolio.topContributor')}
             </span>
@@ -65,7 +65,7 @@ export default function Portfolio() {
 
       <dl className="mt-4 grid grid-cols-3 gap-3">
         {[
-          [t('student.portfolio.rating'), `★ ${num(student.rating)}`],
+          [t('student.portfolio.rating'), student.rating ? `★ ${num(student.rating)}` : '–'],
           [t('student.portfolio.completed'), num(student.completed)],
           [t('student.portfolio.earned'), money(student.earned)],
         ].map(([label, value]) => (
@@ -84,6 +84,7 @@ export default function Portfolio() {
               <Plus className="size-4" /> {t('student.portfolio.add')}
             </button>
           </div>
+          {!skills.length && <p className="mt-4 text-sm text-ink-2">{t('account.work.noSkills')}</p>}
           <ul className="mt-4 grid gap-4">
             {skills.map((s) => (
               <li key={s.name}>
@@ -106,6 +107,7 @@ export default function Portfolio() {
 
         <section className="rounded-2xl border border-line bg-surface p-5">
           <h3 className="text-xs font-semibold tracking-[0.12em] text-ink-2 uppercase">{t('student.portfolio.evidence')}</h3>
+          {!student.evidence.length && <p className="mt-4 text-sm text-ink-2">{t('account.work.noEvidence')}</p>}
           <ul className="mt-4 grid gap-3">
             {student.evidence.map((item, i) => {
               const Icon = evidenceIcons[item.kind]

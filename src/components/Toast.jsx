@@ -1,4 +1,4 @@
-import { CircleCheck } from 'lucide-react'
+import { CircleAlert, CircleCheck } from 'lucide-react'
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 
 const ToastContext = createContext(() => {})
@@ -7,7 +7,7 @@ const ToastContext = createContext(() => {})
 export function ToastProvider({ children }) {
   const [toast, setToast] = useState(null)
 
-  const show = useCallback((message) => setToast({ message, id: Date.now() }), [])
+  const show = useCallback((message, kind = 'ok') => setToast({ message, kind, id: Date.now() }), [])
 
   useEffect(() => {
     if (!toast) return undefined
@@ -27,7 +27,7 @@ export function ToastProvider({ children }) {
             key={toast.id}
             className="flex max-w-md items-center gap-2.5 rounded-2xl bg-brand px-4 py-3 text-sm font-medium text-brand-ink shadow-[0_16px_40px_-12px_rgb(0_0_0/0.5)]"
           >
-            <CircleCheck className="size-5 shrink-0 text-accent" />
+            {toast.kind === 'error' ? <CircleAlert className="size-5 shrink-0 text-accent" /> : <CircleCheck className="size-5 shrink-0 text-accent" />}
             {toast.message}
           </p>
         )}

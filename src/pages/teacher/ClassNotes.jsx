@@ -1,5 +1,7 @@
 import { BookOpen, CircleCheck, Clock3, FileUp, Gift, Star, Undo2, Upload } from 'lucide-react'
 import { useState } from 'react'
+import { sendNoteFile } from '../../api/sendNote'
+import { useFileReader } from '../../components/pdf/useFileReader'
 import { usePasscode } from '../../components/Passcode'
 import { useToast } from '../../components/Toast'
 import { buttonStyles, inputStyles, PageIntro, Panel } from '../../components/ui'
@@ -24,14 +26,15 @@ export default function ClassNotes() {
 function ClassNotesPage() {
   const { t, L, num, date } = useI18n()
   const { level, persona } = useTeacher()
-  const { notes, books, dispatch } = useDemo()
+  const { notes, books, dispatch, explain } = useDemo()
   const toast = useToast()
   const confirmPasscode = usePasscode()
   const defaultSubject = L(persona.subjects[0].label) + (level === 'school' ? ` · ${L(persona.classes[0].label)}` : '')
   const [title, setTitle] = useState('')
   const [subject, setSubject] = useState(defaultSubject)
-  const [pages, setPages] = useState('4')
-  const [file, setFile] = useState('')
+  const [file, setFile] = useState(null)
+  const [sending, setSending] = useState(false)
+  const [openFile, viewer] = useFileReader()
 
   // Uploaded notes live in the shared store; seeded ones come from the teacher data unless the store already has them
   const fromStore = notes.filter((n) => n.authorId === persona.id)
@@ -41,10 +44,12 @@ function ClassNotesPage() {
   async function upload(event) {
     event.preventDefault()
     if (!title.trim() || !subject.trim()) return
+    if (!file) return explain({ code: 'file_needed' })
     if (!(await confirmPasscode(t('passcode.actions.uploadNote', { title: title.trim() })))) return
-    dispatch({
-      type: 'uploadNote',
-      note: {
+    setSending(true)
+    try {
+      const uploaded = await sendNoteFile(file)
+      const note = {
         id: newId(`nt-${persona.id}`),
         level,
         authorId: persona.id,
@@ -53,16 +58,21 @@ function ClassNotesPage() {
         initials: persona.initials,
         title: title.trim(),
         subject: subject.trim(),
-        pages: Math.max(1, Number(pages) || 1),
+        ...uploaded,
         rating: 0,
         ratings: 0,
         status: 'in_review',
         createdAt: nowIso().slice(0, 10),
-      },
-    })
-    toast(t('teacher.notes.sentToast', { title: title.trim() }))
-    setTitle('')
-    setFile('')
+      }
+      if (!(await dispatch({ type: 'uploadNote', note }))) return
+      toast(t('teacher.notes.sentToast', { title: title.trim() }))
+      setTitle('')
+      setFile(null)
+    } catch (error) {
+      explain(error)
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -80,7 +90,13 @@ function ClassNotesPage() {
                   return (
                     <li key={note.id} className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:gap-4">
                       <div className="min-w-0 flex-1">
-                        <p className="font-semibold">{L(note.title)}</p>
+                        {note.file ? (
+                          <button type="button" onClick={() => openFile(note.file, { title: L(note.title) })} className="text-left font-semibold hover:text-primary hover:underline">
+                            {L(note.title)}
+                          </button>
+                        ) : (
+                          <p className="font-semibold">{L(note.title)}</p>
+                        )}
                         <p className="text-sm text-ink-2">
                           {L(note.subject)} · {t('teacher.notes.pages', { n: num(note.pages) })} · {date(note.createdAt)}
                         </p>
@@ -150,25 +166,22 @@ function ClassNotesPage() {
               {t('teacher.notes.subject')}
               <input id="note-subject" required value={subject} onChange={(e) => setSubject(e.target.value)} className={`${inputStyles} font-normal`} />
             </label>
-            <label htmlFor="note-pages" className="grid gap-1.5 text-sm font-semibold">
-              {t('teacher.notes.pagesLabel')}
-              <input id="note-pages" type="number" min="1" max="200" inputMode="numeric" value={pages} onChange={(e) => setPages(e.target.value)} className={`${inputStyles} font-normal`} />
-            </label>
             <div>
               <Eyebrow>{t('teacher.notes.file')}</Eyebrow>
               <label htmlFor="note-file" className="mt-1.5 flex items-center gap-3 rounded-xl border border-dashed border-line px-4 py-3 text-sm hover:border-primary">
                 <FileUp className="size-5 shrink-0 text-ink-2" />
-                <span className="min-w-0 truncate">{file || t('teacher.notes.choose')}</span>
-                <input id="note-file" type="file" accept=".pdf,image/*" onChange={(e) => setFile(e.target.files?.[0]?.name ?? '')} className="sr-only" />
+                <span className="min-w-0 truncate">{file?.name ?? t('teacher.notes.choose')}</span>
+                <input id="note-file" type="file" accept=".pdf,image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="sr-only" />
               </label>
             </div>
-            <button type="submit" className={buttonStyles.accent}>
-              <Upload className="size-4" /> {t('teacher.notes.submit')}
+            <button type="submit" disabled={sending} className={buttonStyles.accent}>
+              <Upload className="size-4" /> {sending ? t('account.verify.sending') : t('teacher.notes.submit')}
             </button>
             <p className="text-xs text-ink-2">{t('teacher.notes.reviewNote')}</p>
           </form>
         </Panel>
       </div>
+      {viewer}
     </div>
   )
 }

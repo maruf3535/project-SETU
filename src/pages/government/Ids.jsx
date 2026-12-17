@@ -7,6 +7,7 @@ import { buttonStyles, Dialog, inputStyles, PageIntro } from '../../components/u
 import { idRequests } from '../../data/demo/government'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useDemo } from '../../store/DemoStore'
+import LiveIds from './LiveIds'
 import { hoursWaiting, useCountReview, useWaitLabel } from './review'
 
 const FILTERS = ['pending', 'done']
@@ -182,7 +183,7 @@ function RequestCard({ request, decision, onApprove, onReject }) {
 
 export default function Ids() {
   const { t, L, num } = useI18n()
-  const { portalState, dispatch } = useDemo()
+  const { portalState, dispatch, idRequests: live } = useDemo()
   const toast = useToast()
   const confirmPasscode = usePasscode()
   const countReview = useCountReview()
@@ -194,23 +195,29 @@ export default function Ids() {
   const pending = idRequests.filter((r) => !decisions[r.id]).sort((a, b) => hoursWaiting(b.submittedAt) - hoursWaiting(a.submittedAt))
   const done = idRequests.filter((r) => decisions[r.id])
   const shown = filter === 'pending' ? pending : done
+  // People who really signed up. First come, first served; decided ones newest first.
+  const livePending = live.filter((r) => r.status === 'pending').reverse()
+  const liveDone = live.filter((r) => r.status !== 'pending')
   const quickReasons = t('government.ids.quickReasons')
 
-  function decide(request, value) {
+  // Sample requests are decided in this browser, real ones on the server
+  async function decide(request, value) {
+    if (request.fileId) return dispatch({ type: 'decideId', id: request.id, approve: value.status === 'approved', reason: value.reason })
     dispatch({ type: 'setPortalState', key: 'government.ids', value: { ...decisions, [request.id]: value } })
     countReview()
+    return true
   }
 
   async function approve(request) {
     if (!(await confirmPasscode(t('passcode.actions.approveId', { name: request.name })))) return
-    decide(request, { status: 'approved' })
+    if (!(await decide(request, { status: 'approved' }))) return
     toast(t('government.ids.approvedToast', { name: request.name }))
   }
 
   async function confirmReject(event) {
     event.preventDefault()
     if (!(await confirmPasscode(t('passcode.actions.rejectId', { name: rejecting.name })))) return
-    decide(rejecting, { status: 'rejected', reason: reason.trim() })
+    if (!(await decide(rejecting, { status: 'rejected', reason: reason.trim() }))) return
     toast(t('government.ids.rejectedToast', { name: rejecting.name }))
     setRejecting(null)
     setReason('')
@@ -235,11 +242,25 @@ export default function Ids() {
               filter === key ? 'bg-ink text-canvas' : 'border border-line bg-surface text-ink-2 hover:text-ink'
             }`}
           >
-            {t(`government.ids.filters.${key}`)} <span className="tabular-nums">· {num(key === 'pending' ? pending.length : done.length)}</span>
+            {t(`government.ids.filters.${key}`)} <span className="tabular-nums">· {num(key === 'pending' ? pending.length + livePending.length : done.length + liveDone.length)}</span>
           </button>
         ))}
       </div>
 
+      <LiveIds
+        requests={filter === 'pending' ? livePending : liveDone}
+        filter={filter}
+        onApprove={approve}
+        onReject={(r) => {
+          setRejecting(r)
+          setReason(r.checks.number ? (r.checks.name ? '' : t('account.desk.reasonName')) : t('account.desk.reasonNumber'))
+        }}
+      />
+
+      <h3 className="mb-3 flex items-center gap-2 font-semibold">
+        {t('account.desk.sampleTitle')}
+        <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[10px] font-semibold text-ink-2">{t('account.sampleTag')}</span>
+      </h3>
       {shown.length ? (
         <ul className="grid gap-4">
           {shown.map((request) => (
@@ -264,7 +285,7 @@ export default function Ids() {
       <Dialog open={Boolean(rejecting)} title={rejecting ? t('government.ids.rejectTitle', { name: rejecting.name }) : ''} onClose={() => setRejecting(null)}>
         {rejecting && (
           <form onSubmit={confirmReject} className="grid gap-3">
-            <p className="text-sm text-ink-2">{t('government.ids.rejectBody', { doc: L(rejecting.docTitle) })}</p>
+            <p className="text-sm text-ink-2">{t('government.ids.rejectBody', { doc: rejecting.docTitle ? L(rejecting.docTitle) : t(`onboarding.verify.docs.${rejecting.role}`) })}</p>
             <div className="flex flex-wrap gap-2">
               {quickReasons.map((text) => (
                 <button

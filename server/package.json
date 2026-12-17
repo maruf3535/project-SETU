@@ -9,7 +9,9 @@
   "scripts": {
     "start": "node src/index.js",
     "migrate": "node src/migrate.js",
-    "test": "node --test"
+    "accounts": "node src/accounts.js",
+    "seed:build": "node seed/build.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.js"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.6",

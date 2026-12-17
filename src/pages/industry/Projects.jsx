@@ -5,14 +5,15 @@ import { useToast } from '../../components/Toast'
 import { buttonStyles, PageIntro, StatusPill } from '../../components/ui'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useDemo } from '../../store/DemoStore'
-import { MY_ORG } from './shared'
+import { useMyOrg } from './shared'
 
 export default function Projects() {
   const { t, L, money, date, num } = useI18n()
   const { projects, studentById, dispatch } = useDemo()
   const toast = useToast()
   const confirmPasscode = usePasscode()
-  const mine = projects.filter((p) => p.orgId === MY_ORG.id)
+  const org = useMyOrg()
+  const mine = projects.filter((p) => p.orgId === org.id)
 
   async function release(project, index) {
     const milestone = project.milestones[index]

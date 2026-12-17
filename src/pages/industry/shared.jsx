@@ -5,11 +5,14 @@ import { useI18n } from '../../i18n/I18nProvider'
 import { useDemo } from '../../store/DemoStore'
 
 // The signed-in organisation in the Industry portal
-export const MY_ORG = { id: 'agrosense', name: 'AgroSense Ltd.' }
+export function useMyOrg() {
+  const { actorId, user } = useDemo()
+  return { id: actorId, name: user.name }
+}
 
 export function useOwnChallenges() {
-  const { challenges } = useDemo()
-  return challenges.filter((c) => c.orgId === MY_ORG.id)
+  const { challenges, actorId } = useDemo()
+  return challenges.filter((c) => c.orgId === actorId)
 }
 
 export function ChallengeRow({ challenge }) {

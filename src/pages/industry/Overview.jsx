@@ -7,7 +7,7 @@ import { ChallengeRow, useOwnChallenges } from './shared'
 
 export default function IndustryOverview() {
   const { t, L, money, num } = useI18n()
-  const { studentById } = useDemo()
+  const { studentById, user } = useDemo()
   const mine = useOwnChallenges()
 
   const escrow = mine.filter((c) => ESCROW_STATUSES.includes(c.status)).reduce((sum, c) => sum + c.reward, 0)
@@ -36,7 +36,7 @@ export default function IndustryOverview() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageIntro title={t('industry.greeting')} body={t('industry.overviewBody')}>
+      <PageIntro title={t('account.greeting', { name: user.details.contact })} body={t('account.verifiedOrg', { org: user.name })}>
         <Link to="/industry/talent" className={buttonStyles.ghost}>
           <Users className="size-4" /> {t('industry.findCta')}
         </Link>

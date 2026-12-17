@@ -1,0 +1,21 @@
+// pdf.js is large, so it loads only when something first needs it
+let pdfjsPromise = null
+export function loadPdfjs() {
+  pdfjsPromise ??= Promise.all([import('pdfjs-dist'), import('pdfjs-dist/build/pdf.worker.min.mjs?url')]).then(([lib, worker]) => {
+    lib.GlobalWorkerOptions.workerSrc = worker.default
+    return lib
+  })
+  return pdfjsPromise
+}
+
+// Pages in a file someone picked: a photo is one page. Throws when a PDF cannot be opened.
+export async function countPages(file) {
+  if (file.type.startsWith('image/')) return 1
+  const lib = await loadPdfjs()
+  const task = lib.getDocument({ data: await file.arrayBuffer() })
+  try {
+    return (await task.promise).numPages
+  } finally {
+    task.destroy()
+  }
+}

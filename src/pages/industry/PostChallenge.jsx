@@ -1,15 +1,17 @@
 import { Check, Lock, Send, ShieldCheck, Users } from 'lucide-react'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { usePasscode } from '../../components/Passcode'
 import { useToast } from '../../components/Toast'
 import { buttonStyles, inputStyles, PageIntro } from '../../components/ui'
 import { SKILLS } from '../../data/demo/challenges'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useDemo } from '../../store/DemoStore'
-import { MY_ORG } from './shared'
+import { useMyOrg } from './shared'
 
 const summaryIcons = [ShieldCheck, Lock, Users]
+
+const dayFromNow = (days) => new Date(Date.now() + days * 864e5).toISOString().slice(0, 10)
 
 function Field({ id, label, hint, children }) {
   return (
@@ -24,14 +26,18 @@ function Field({ id, label, hint, children }) {
 }
 
 export default function PostChallenge() {
-  const { t, money } = useI18n()
-  const { dispatch } = useDemo()
+  const { t, L, money } = useI18n()
+  const { dispatch, challenges } = useDemo()
+  const org = useMyOrg()
+  const [params] = useSearchParams()
+  // A challenge the reviewer sent back, opened again to correct it
+  const draft = challenges.find((c) => c.id === params.get('from') && c.orgId === org.id)
   const toast = useToast()
   const confirmPasscode = usePasscode()
   const navigate = useNavigate()
-  const [skills, setSkills] = useState(['Bangla translation', 'Technical writing'])
-  const [reward, setReward] = useState(4000)
-  const [formats, setFormats] = useState(['solo', 'team'])
+  const [skills, setSkills] = useState(draft?.skills ?? ['Bangla translation', 'Technical writing'])
+  const [reward, setReward] = useState(draft?.reward ?? 4000)
+  const [formats, setFormats] = useState(draft?.formats ?? ['solo', 'team'])
 
   function toggleSkill(skill) {
     setSkills((current) => (current.includes(skill) ? current.filter((s) => s !== skill) : [...current, skill]))
@@ -50,12 +56,12 @@ export default function PostChallenge() {
     const action = t('passcode.actions.postChallenge', { title: form.get('title').trim(), amount: money(Number(reward) || 0) })
     if (!(await confirmPasscode(action))) return
     const id = `ch-${Date.now()}`
-    dispatch({
+    const sent = await dispatch({
       type: 'post',
       challenge: {
         id,
-        orgId: MY_ORG.id,
-        org: MY_ORG.name,
+        orgId: org.id,
+        org: org.name,
         title: form.get('title').trim(),
         summary: form.get('problem').trim(),
         deliverables: form.get('deliverables').split('\n').map((line) => line.trim()).filter(Boolean),
@@ -71,8 +77,9 @@ export default function PostChallenge() {
         solver: null,
       },
     })
+    if (!sent) return
     toast(t('industry.post.sent'))
-    navigate(`/industry/challenges/${id}`)
+    navigate(`/industry/challenges/${sent.id ?? id}`)
   }
 
   const summarySteps = t('industry.post.summarySteps')
@@ -88,7 +95,7 @@ export default function PostChallenge() {
               id="post-title"
               name="title"
               required
-              defaultValue="Seed storage guide in plain Bangla"
+              defaultValue={draft ? L(draft.title) : 'Seed storage guide in plain Bangla'}
               placeholder={t('industry.post.fields.titlePlaceholder')}
               className={inputStyles}
             />
@@ -99,7 +106,11 @@ export default function PostChallenge() {
               name="problem"
               required
               rows={3}
-              defaultValue="Farmers lose part of their seed to damp and pests because our storage guide is written in technical English. We need a short Bangla version they can follow."
+              defaultValue={
+                draft
+                  ? L(draft.summary)
+                  : 'Farmers lose part of their seed to damp and pests because our storage guide is written in technical English. We need a short Bangla version they can follow.'
+              }
               placeholder={t('industry.post.fields.problemPlaceholder')}
               className={inputStyles}
             />
@@ -110,7 +121,7 @@ export default function PostChallenge() {
               name="deliverables"
               required
               rows={3}
-              defaultValue={'One-page illustrated guide\nEditable source file'}
+              defaultValue={draft ? L(draft.deliverables).join('\n') : 'One-page illustrated guide\nEditable source file'}
               className={inputStyles}
             />
           </Field>
@@ -142,6 +153,7 @@ export default function PostChallenge() {
                 name="reward"
                 type="number"
                 min="500"
+                max="1000000"
                 step="500"
                 required
                 value={reward}
@@ -151,7 +163,7 @@ export default function PostChallenge() {
               <p className="mt-1.5 text-xs text-ink-2">{t('industry.post.fields.rewardHint')}</p>
             </Field>
             <Field id="post-deadline" label={t('industry.post.fields.deadline')}>
-              <input id="post-deadline" name="deadline" type="date" required defaultValue="2026-11-30" className={inputStyles} />
+              <input id="post-deadline" name="deadline" type="date" required min={dayFromNow(0)} defaultValue={dayFromNow(30)} className={inputStyles} />
             </Field>
           </div>
           <fieldset>

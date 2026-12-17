@@ -1,16 +1,17 @@
-import { ArrowLeft, BadgeCheck, Check, Clock3, FileText, Landmark, Lock, ShieldCheck, Star, Users } from 'lucide-react'
+import { ArrowLeft, BadgeCheck, Check, Clock3, FileText, Lock, Star, Undo2, Users } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import Avatar from '../../components/Avatar'
 import { usePasscode } from '../../components/Passcode'
 import { useToast } from '../../components/Toast'
 import { buttonStyles, Dialog, inputStyles, Panel, SkillChip, StatusPill } from '../../components/ui'
+import { useFileReader } from '../../components/pdf/useFileReader'
 import { useI18n } from '../../i18n/I18nProvider'
 import { matchScore, useDemo } from '../../store/DemoStore'
 import PublicProfileLink from '../../components/PublicProfileLink'
 
 // Lifecycle position of each status on the six-step tracker
-const STEP_INDEX = { review: 1, open: 2, in_progress: 3, submitted: 4, paid: 6 }
+const STEP_INDEX = { review: 1, returned: 1, open: 2, in_progress: 3, submitted: 4, paid: 6 }
 
 function Lifecycle({ status }) {
   const { t } = useI18n()
@@ -41,7 +42,7 @@ function StudentLine({ student, skills, action }) {
       <div className="min-w-0 flex-1">
         <p className="flex items-center gap-1 truncate font-semibold">
           {student.name} <BadgeCheck className="size-4 shrink-0 text-primary" />
-          <PublicProfileLink name={student.name} />
+          <PublicProfileLink id={student.id} name={student.name} />
         </p>
         <p className="truncate text-sm text-ink-2">
           {student.university} · {L(student.dept)}
@@ -60,7 +61,7 @@ function StudentLine({ student, skills, action }) {
 export default function ChallengeDetail() {
   const { id } = useParams()
   const { t, L, money, date } = useI18n()
-  const { challenges, studentById, dispatch } = useDemo()
+  const { challenges, studentById, dispatch, actorId } = useDemo()
   const toast = useToast()
   const confirmPasscode = usePasscode()
   const [rateOpen, setRateOpen] = useState(false)
@@ -68,7 +69,9 @@ export default function ChallengeDetail() {
   const [revising, setRevising] = useState(false)
   const [revisionNote, setRevisionNote] = useState('')
 
-  const challenge = challenges.find((c) => c.id === id)
+  const [openFile, viewer] = useFileReader()
+
+  const challenge = challenges.find((c) => c.id === id && c.orgId === actorId)
   if (!challenge) return <Navigate to="/industry/challenges" replace />
 
   const solver = challenge.solver ? studentById[challenge.solver] : null
@@ -76,28 +79,23 @@ export default function ChallengeDetail() {
     .map((sid) => studentById[sid])
     .filter(Boolean)
     .sort((a, b) => matchScore(b, challenge.skills) - matchScore(a, challenge.skills))
-  const invited = challenge.invited.filter((sid) => !challenge.applicants.includes(sid)).map((sid) => studentById[sid])
+  const invited = challenge.invited.filter((sid) => !challenge.applicants.includes(sid)).map((sid) => studentById[sid]).filter(Boolean)
 
-  function approve() {
-    dispatch({ type: 'approve', id: challenge.id })
-    toast(t('industry.detail.approved'))
-  }
-
-  function assign(student) {
-    dispatch({ type: 'assign', id: challenge.id, studentId: student.id })
+  async function assign(student) {
+    if (!(await dispatch({ type: 'assign', id: challenge.id, studentId: student.id }))) return
     toast(t('industry.detail.assigned', { name: student.name }))
   }
 
   async function pay() {
     if (!(await confirmPasscode(t('passcode.actions.releasePayment', { amount: money(challenge.reward), name: solver.name })))) return
-    dispatch({ type: 'accept', id: challenge.id, rating })
+    if (!(await dispatch({ type: 'accept', id: challenge.id, rating }))) return
     setRateOpen(false)
     toast(t('industry.detail.paidToast', { amount: money(challenge.reward), name: solver.name }))
   }
 
-  function sendRevision(event) {
+  async function sendRevision(event) {
     event.preventDefault()
-    dispatch({ type: 'revise', id: challenge.id, note: revisionNote.trim() })
+    if (!(await dispatch({ type: 'revise', id: challenge.id, note: revisionNote.trim() }))) return
     setRevising(false)
     setRevisionNote('')
     toast(t('industry.detail.revisionToast'))
@@ -170,7 +168,7 @@ export default function ChallengeDetail() {
         </div>
 
         <div className="grid content-start gap-4">
-          <p
+          {challenge.status !== 'returned' && <p
             className={`flex items-center gap-2.5 rounded-2xl px-4 py-3 text-sm font-semibold ${
               challenge.status === 'paid' ? 'bg-ok-soft text-ok' : 'bg-brand text-brand-ink'
             }`}
@@ -179,7 +177,7 @@ export default function ChallengeDetail() {
             {challenge.status === 'paid'
               ? t('industry.detail.escrowPaid', { amount: money(challenge.reward), name: solver?.name })
               : t('industry.detail.escrowHeld', { amount: money(challenge.reward) })}
-          </p>
+          </p>}
 
           {challenge.status === 'review' && (
             <Panel>
@@ -189,15 +187,21 @@ export default function ChallengeDetail() {
                 </span>
                 <h3 className="mt-3 font-semibold">{t('industry.detail.reviewTitle')}</h3>
                 <p className="mt-1 text-sm text-ink-2">{t('industry.detail.reviewBody')}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <button type="button" onClick={approve} className={buttonStyles.primary}>
-                    <ShieldCheck className="size-4" /> {t('industry.detail.approveDemo')}
-                    <span className="rounded-full bg-primary-ink/20 px-2 py-0.5 text-[10px] tracking-wide uppercase">{t('onboarding.verify.demoTag')}</span>
-                  </button>
-                  <Link to="/government" className={buttonStyles.ghost}>
-                    <Landmark className="size-4" /> {t('industry.detail.openReviewDesk')}
-                  </Link>
-                </div>
+              </div>
+            </Panel>
+          )}
+
+          {challenge.status === 'returned' && (
+            <Panel>
+              <div className="p-5">
+                <span className="grid size-10 place-items-center rounded-xl bg-bad-soft text-bad">
+                  <Undo2 className="size-5" />
+                </span>
+                <h3 className="mt-3 font-semibold">{t('account.work.returnedTitle')}</h3>
+                <p className="mt-2 rounded-xl bg-bad-soft px-3 py-2.5 text-sm text-ink">{challenge.reviewNote}</p>
+                <Link to={`/industry/post?from=${challenge.id}`} className={`${buttonStyles.primary} mt-4`}>
+                  {t('account.work.editAgain')}
+                </Link>
               </div>
             </Panel>
           )}
@@ -257,9 +261,18 @@ export default function ChallengeDetail() {
                 <p className="text-xs text-ink-2">{t('industry.detail.submittedOn', { date: date(challenge.submission.at) })}</p>
                 <p className="leading-relaxed">{L(challenge.submission.note)}</p>
                 <ul className="grid gap-2">
+                  {/* The sample submissions only name their files; uploaded ones open */}
                   {challenge.submission.files.map((file) => (
-                    <li key={file} className="flex items-center gap-2.5 rounded-xl border border-line px-3 py-2.5 text-sm">
-                      <FileText className="size-4 text-primary" /> <span className="truncate">{file}</span>
+                    <li key={file.id ?? file}>
+                      {file.id ? (
+                        <button type="button" onClick={() => openFile(file)} className="flex w-full items-center gap-2.5 rounded-xl border border-line px-3 py-2.5 text-left text-sm font-semibold hover:border-primary">
+                          <FileText className="size-4 shrink-0 text-primary" /> <span className="truncate">{file.name}</span>
+                        </button>
+                      ) : (
+                        <span className="flex items-center gap-2.5 rounded-xl border border-line px-3 py-2.5 text-sm">
+                          <FileText className="size-4 shrink-0 text-primary" /> <span className="truncate">{file}</span>
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -317,6 +330,7 @@ export default function ChallengeDetail() {
         </div>
       </div>
 
+      {viewer}
       <Dialog open={rateOpen} title={solver ? t('industry.detail.rateTitle', { name: solver.name }) : ''} onClose={() => setRateOpen(false)}>
         <p className="text-ink-2">{t('industry.detail.rateBody')}</p>
         <div className="mt-5 flex justify-center gap-1" role="radiogroup" aria-label={t('industry.detail.rating')}>

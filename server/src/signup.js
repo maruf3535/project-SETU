@@ -11,6 +11,8 @@ const levels = {
   student: ['school', 'college', 'university'],
   teacher: ['primary', 'highSchool', 'collegeTeacher', 'universityTeacher'],
 }
+// Nobody has to give a phone number to try the demo
+const OPTIONAL = ['phone']
 const MAX_LENGTH = 200
 
 export const ROLES = Object.keys(fields)
@@ -21,6 +23,7 @@ export function readDetails(role, input) {
   const invalid = []
   for (const id of fields[role]) {
     const value = typeof input[id] === 'string' ? input[id].trim() : ''
+    if (!value && OPTIONAL.includes(id)) continue
     const ok = value && value.length <= MAX_LENGTH && (id !== 'level' || levels[role].includes(value))
     if (ok) details[id] = value
     else invalid.push(id)

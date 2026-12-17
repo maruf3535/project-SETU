@@ -212,7 +212,7 @@ function TopicCard({ topic, students, studentById, onInvite }) {
                       <p className="flex flex-wrap items-center gap-x-2 font-semibold">
                         <span className="inline-flex items-center gap-1">
                           {student.name} <BadgeCheck className="size-4 text-primary" />
-                          <PublicProfileLink name={student.name} />
+                          <PublicProfileLink id={student.id} name={student.name} />
                         </span>
                         <span className="text-xs font-semibold text-ok tabular-nums">{t('common.match', { n: num(matchScore(student, topic.skills)) })}</span>
                       </p>

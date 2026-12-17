@@ -50,7 +50,7 @@ export function QueueRow({ item }) {
 function IdSummary({ pending }) {
   const { t, num } = useI18n()
   const waitLabel = useWaitLabel()
-  const byRole = ['student', 'teacher', 'publisher', 'industry']
+  const byRole = ['student', 'teacher', 'publisher', 'industry', 'government']
     .map((role) => [role, pending.filter((r) => r.role === role).length])
     .filter(([, n]) => n)
   const oldest = Math.max(0, ...pending.map((r) => hoursWaiting(r.submittedAt)))
@@ -84,13 +84,13 @@ function IdSummary({ pending }) {
 
 export default function Queue() {
   const { t, num } = useI18n()
-  const { portalState } = useDemo()
+  const { portalState, idRequests: live } = useDemo()
   const [params, setParams] = useSearchParams()
   const queue = useReviewQueue()
   const reviewed = useReviewedToday()
 
   const idDecisions = portalState?.['government.ids'] ?? {}
-  const pendingIds = idRequests.filter((r) => !idDecisions[r.id])
+  const pendingIds = [...live.filter((r) => r.status === 'pending'), ...idRequests.filter((r) => !idDecisions[r.id])]
   const tab = TABS.includes(params.get('tab')) ? params.get('tab') : 'content'
   const counts = {
     content: queue.filter((i) => i.tab === 'content').length,

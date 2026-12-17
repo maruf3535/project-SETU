@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { portals, ROLES } from './data/portals'
+import RequireRole from './components/RequireRole'
 import PortalLayout from './layouts/PortalLayout'
 import Landing from './pages/landing/Landing'
 import Details from './pages/onboarding/Details'
@@ -23,9 +24,9 @@ export default function App() {
       <Route path="/signin" element={<SignIn />} />
       <Route path="/onboarding" element={<RoleSelect />} />
       <Route path="/onboarding/:role/details" element={<Details />} />
-      <Route path="/onboarding/:role/verify" element={<Verify />} />
+      <Route path="/verify" element={<Verify />} />
       {ROLES.map((role) => (
-        <Route key={role} path={`/${role}`} element={<PortalLayout role={role} />}>
+        <Route key={role} path={`/${role}`} element={<RequireRole role={role}><PortalLayout role={role} /></RequireRole>}>
           {portals[role].nav.map((item) => {
             const Page = pages[`${role}:${item.key}`]
             const element = Page ? <Page /> : <PortalPlaceholder role={role} item={item} />

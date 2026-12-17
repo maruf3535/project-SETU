@@ -64,6 +64,8 @@ export const profiles = {
 
 // Which profile belongs to the signed-in user of a portal right now
 export function profileIdFor(role, demo) {
+  // A signed-in account is its own profile
+  if (demo.user?.role === role) return demo.actorId
   if (role === 'student') return studentLevels[demo.studentLevel].studentId
   if (role === 'teacher') return demo.portalState?.['teacher.level'] === 'university' ? 'teacher-mahbub' : 'teacher-kamrul'
   return { publisher: 'brightpage', industry: 'agrosense', government: 'gov-dhaka' }[role]

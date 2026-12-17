@@ -2,6 +2,7 @@ import { LogOut, PencilLine, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n/I18nProvider'
+import { useSession } from '../store/Session'
 import { useProfile } from '../pages/profile/useProfile'
 import Avatar from './Avatar'
 import { useDismiss } from './useDismiss'
@@ -10,6 +11,7 @@ import { useDismiss } from './useDismiss'
 export default function ProfileMenu({ role }) {
   const { t } = useI18n()
   const profile = useProfile(role)
+  const { signOut } = useSession()
   const [open, setOpen] = useState(false)
   const dismissRef = useDismiss(open, () => setOpen(false))
   const close = () => setOpen(false)
@@ -45,9 +47,9 @@ export default function ProfileMenu({ role }) {
               <PencilLine className="size-4 text-ink-2" /> {t('profile.edit')}
             </Link>
             <div className="my-1 border-t border-line" />
-            <Link to="/signin" role="menuitem" onClick={close} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-ink-2 hover:bg-surface-2 hover:text-ink">
+            <button type="button" role="menuitem" onClick={signOut} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-ink-2 hover:bg-surface-2 hover:text-ink">
               <LogOut className="size-4" /> {t('profile.signOut')}
-            </Link>
+            </button>
           </div>
         </>
       )}

@@ -2,7 +2,16 @@ import cookie from '@fastify/cookie'
 import rateLimit from '@fastify/rate-limit'
 import Fastify from 'fastify'
 import { authRoutes } from './auth.js'
+import { canReadWork, challengeRoutes } from './challenges.js'
+import { createChanges } from './changes.js'
+import { demoRoutes } from './demo.js'
 import { ApiError } from './errors.js'
+import { fileRoutes } from './files.js'
+import { profileRoutes } from './profile.js'
+import { stateRoutes } from './state.js'
+import { canReadNote, noteRoutes } from './notes.js'
+import { createStudent, studentRoutes } from './students.js'
+import { verificationRoutes } from './verifications.js'
 
 export async function buildApp({ pool, origin, logger = false }) {
   const app = Fastify({
@@ -43,6 +52,21 @@ export async function buildApp({ pool, origin, logger = false }) {
     await pool.query('SELECT 1')
     return { ok: true }
   })
-  await app.register(authRoutes, { prefix: '/api/auth', pool, secureCookies: origin.startsWith('https:') })
+  const changes = createChanges()
+  await app.register(authRoutes, { prefix: '/api/auth', pool, changes, secureCookies: origin.startsWith('https:') })
+  await app.register(profileRoutes, { prefix: '/api', pool, changes })
+  // Besides its owner, a file opens only for the people who need it
+  const readers = {
+    id: async (file, user) => user.role === 'government',
+    note: (file, user) => canReadNote(pool, file, user),
+    work: (file, user) => canReadWork(pool, file, user),
+  }
+  await app.register(fileRoutes, { prefix: '/api', pool, readers })
+  await app.register(verificationRoutes, { prefix: '/api', pool, changes, onApproved: createStudent })
+  await app.register(studentRoutes, { prefix: '/api', pool, changes })
+  await app.register(challengeRoutes, { prefix: '/api', pool, changes })
+  await app.register(noteRoutes, { prefix: '/api', pool, changes })
+  await app.register(demoRoutes, { prefix: '/api', pool, changes })
+  await app.register(stateRoutes, { prefix: '/api', pool, changes })
   return app
 }

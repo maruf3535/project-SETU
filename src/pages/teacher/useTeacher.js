@@ -1,20 +1,24 @@
+import { initialsOf } from '../../data/demo/profiles'
 import { teacherLevels, writtenQuestions } from '../../data/demo/teacher'
 import { useDemo } from '../../store/DemoStore'
 
-export const LEVEL_KEY = 'teacher.level'
-
-// Reads the level from the demo store; 'school' until the switcher is used
-export function teacherLevelOf(portalState) {
-  return portalState?.[LEVEL_KEY] === 'university' ? 'university' : 'school'
+// The signed-in teacher with the sample classes of their level
+export function personaFor({ user }) {
+  const level = user?.role === 'teacher' && user.details.level === 'universityTeacher' ? 'university' : 'school'
+  const sample = teacherLevels[level]
+  if (user?.role !== 'teacher' || user.persona) return { level, persona: sample }
+  const detail = `${user.details.subject} · ${user.details.institution}`
+  return { level, persona: { ...sample, id: user.actorId, name: user.name, initials: initialsOf(user.name), detail } }
 }
 
 // The signed-in teacher for the current level, plus a reader/writer for this portal's saved state
 export function useTeacher() {
-  const { portalState, dispatch } = useDemo()
-  const level = teacherLevelOf(portalState)
+  const demo = useDemo()
+  const { portalState, dispatch } = demo
+  const { level, persona } = personaFor(demo)
   return {
     level,
-    persona: teacherLevels[level],
+    persona,
     saved: (name, fallback) => portalState?.[`teacher.${name}`] ?? fallback,
     save: (name, value) => dispatch({ type: 'setPortalState', key: `teacher.${name}`, value }),
   }

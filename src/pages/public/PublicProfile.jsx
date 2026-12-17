@@ -55,7 +55,7 @@ function StudentDetails({ record }) {
     <>
       <dl className="grid grid-cols-3 gap-3">
         {[
-          record.privacy.rating && [t('publicProfile.rating'), `★ ${num(s.rating)}`],
+          record.privacy.rating && [t('publicProfile.rating'), s.rating ? `★ ${num(s.rating)}` : '–'],
           [t('publicProfile.paidWork'), num(s.completed)],
           record.privacy.earnings && [t('publicProfile.earned'), money(s.earned)],
         ]
@@ -68,6 +68,7 @@ function StudentDetails({ record }) {
           ))}
       </dl>
       <Section title={t('publicProfile.verifiedSkills')}>
+        {!verified.length && <p className="text-sm text-ink-2">{t('account.work.publicEmpty')}</p>}
         <div className="flex flex-wrap gap-2">
           {verified.map((x) => (
             <SkillChip key={x.name} name={x.name} level={x.level} verified />
@@ -85,6 +86,7 @@ function StudentDetails({ record }) {
         )}
       </Section>
       <Section title={t('publicProfile.evidence')}>
+        {!s.evidence.length && <p className="text-sm text-ink-2">{t('account.work.publicEmpty')}</p>}
         <ul className="grid gap-3">
           {s.evidence.map((item, i) => {
             const Icon = evidenceIcons[item.kind]
@@ -356,7 +358,7 @@ export default function PublicProfile() {
                   <p className="mt-0.5 text-sm text-ink">{t('publicProfile.sealBody', { by: L(record.verifiedBy), date: date(record.verifiedAt) })}</p>
                   <p className="mt-1 text-xs text-ink-2">
                     {t('publicProfile.setuId')}: <span className="font-mono font-semibold text-ink">{record.setuId}</span> · {t('publicProfile.status')}:{' '}
-                    <span className="font-semibold text-ok">{t('publicProfile.active')}</span> · {t('publicProfile.checked', { date: date('2026-10-18') })}
+                    <span className="font-semibold text-ok">{t('publicProfile.active')}</span> · {t('publicProfile.checked', { date: date(new Date().toISOString()) })}
                   </p>
                 </div>
                 <button type="button" onClick={copyLink} className={`${buttonStyles.ghost} shrink-0`}>

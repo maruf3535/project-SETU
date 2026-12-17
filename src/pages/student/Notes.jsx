@@ -1,7 +1,9 @@
 import { BookOpenText, CircleCheck, Clock3, FileUp, Gift, Plus, Star, Undo2 } from 'lucide-react'
 import { notePdf } from '../../components/pdf/pdfSources'
+import { useFileReader } from '../../components/pdf/useFileReader'
 import { useReader } from '../../components/pdf/useReader'
 import { useState } from 'react'
+import { sendNoteFile } from '../../api/sendNote'
 import Avatar from '../../components/Avatar'
 import { usePasscode } from '../../components/Passcode'
 import { useToast } from '../../components/Toast'
@@ -36,8 +38,8 @@ function RateDialog({ note, onClose }) {
   const [tags, setTags] = useState([0, 1])
   const tagLabels = t('student.notes.tags')
 
-  function submit() {
-    dispatch({ type: 'rateNote', noteId: note.id, stars, studentId: student.id })
+  async function submit() {
+    if (!(await dispatch({ type: 'rateNote', noteId: note.id, stars, studentId: student.id }))) return onClose()
     toast(t('student.notes.ratedToast'))
     onClose()
   }
@@ -81,19 +83,22 @@ function RateDialog({ note, onClose }) {
 
 function UploadDialog({ onClose }) {
   const { t } = useI18n()
-  const { dispatch } = useDemo()
+  const { dispatch, explain, user } = useDemo()
   const { student, level, config } = useCurrentStudent()
   const toast = useToast()
   const confirmPasscode = usePasscode()
-  const [file, setFile] = useState('')
+  const [file, setFile] = useState(null)
+  const [sending, setSending] = useState(false)
 
   async function submit(event) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
+    if (!file) return explain({ code: 'file_needed' })
     if (!(await confirmPasscode(t('passcode.actions.uploadNote', { title: form.get('title').trim() })))) return
-    dispatch({
-      type: 'uploadNote',
-      note: {
+    setSending(true)
+    try {
+      const uploaded = await sendNoteFile(file)
+      const note = {
         id: `nt-${Date.now()}`,
         level,
         authorId: student.id,
@@ -101,15 +106,20 @@ function UploadDialog({ onClose }) {
         initials: student.initials,
         title: form.get('title').trim(),
         subject: form.get('subject').trim(),
-        pages: 3,
+        ...uploaded,
         rating: 0,
         ratings: 0,
         status: 'in_review',
         createdAt: new Date().toISOString().slice(0, 10),
-      },
-    })
-    toast(t('student.notes.sentToast'))
-    onClose()
+      }
+      if (!(await dispatch({ type: 'uploadNote', note }))) return
+      toast(t('student.notes.sentToast'))
+      onClose()
+    } catch (error) {
+      explain(error)
+    } finally {
+      setSending(false)
+    }
   }
 
   const subject = Object.values(config.subjects)[0]
@@ -120,22 +130,22 @@ function UploadDialog({ onClose }) {
       <form onSubmit={submit} className="mt-5 grid gap-4">
         <label htmlFor="note-title" className="text-sm font-medium">
           {t('student.notes.fieldTitle')}
-          <input id="note-title" name="title" required defaultValue={level === 'university' ? 'Dynamic programming, solved past questions' : 'Important board questions, solved'} className={`${inputStyles} mt-1.5`} />
+          <input id="note-title" name="title" required defaultValue={!user.persona ? '' : level === 'university' ? 'Dynamic programming, solved past questions' : 'Important board questions, solved'} className={`${inputStyles} mt-1.5`} />
         </label>
         <label htmlFor="note-subject" className="text-sm font-medium">
           {t('student.notes.fieldSubject')}
-          <input id="note-subject" name="subject" required defaultValue={subject.en} className={`${inputStyles} mt-1.5`} />
+          <input id="note-subject" name="subject" required defaultValue={user.persona ? subject.en : ''} className={`${inputStyles} mt-1.5`} />
         </label>
         <div>
           <p className="text-sm font-medium">{t('student.notes.fieldFile')}</p>
           <label htmlFor="note-file" className="mt-1.5 flex items-center gap-3 rounded-xl border-2 border-dashed border-line px-4 py-3 text-sm text-ink-2 hover:border-primary">
             <FileUp className="size-5 text-primary" />
-            <span className="truncate">{file || t('student.notes.choose')}</span>
-            <input id="note-file" type="file" accept="application/pdf,image/*" className="sr-only" onChange={(e) => setFile(e.target.files?.[0]?.name ?? '')} />
+            <span className="truncate">{file?.name ?? t('student.notes.choose')}</span>
+            <input id="note-file" type="file" accept="application/pdf,image/*" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           </label>
         </div>
-        <button type="submit" className={`${buttonStyles.primary} py-3`}>
-          {t('student.notes.send')}
+        <button type="submit" disabled={sending} className={`${buttonStyles.primary} py-3`}>
+          {sending ? t('account.verify.sending') : t('student.notes.send')}
         </button>
       </form>
     </Dialog>
@@ -150,8 +160,10 @@ export default function Notes() {
   const [rating, setRating] = useState(null)
   const [uploading, setUploading] = useState(false)
   const [openReader, reader] = useReader()
+  const [openFile, viewer] = useFileReader()
 
   function readNote(note, page) {
+    if (note.file) return openFile(note.file, { title: L(note.title), initialPage: page })
     const pdf = notePdf(note.id)
     openReader({
       src: pdf.file,
@@ -294,6 +306,7 @@ export default function Notes() {
 
       {rating && <RateDialog note={rating} onClose={() => setRating(null)} />}
       {reader}
+      {viewer}
       {uploading && <UploadDialog onClose={() => setUploading(false)} />}
     </div>
   )

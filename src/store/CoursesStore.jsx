@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useReducer } from 'react'
+import { useSession } from './Session'
 import { assignments, courses, enrollments, ratings, watched } from '../data/demo/courses'
 
 // Courses and video lectures keep their own browser-only store, next to the shared demo store.
@@ -20,9 +21,9 @@ function seed() {
   })
 }
 
-function readStored() {
+function readStored(key) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(key)
     // Keys added to the seed after a browser saved its copy are filled in from the seed
     return raw ? { ...seed(), ...JSON.parse(raw) } : seed()
   } catch {
@@ -126,16 +127,29 @@ function reducer(state, action) {
 
 const CoursesContext = createContext(null)
 
+// Each account keeps its own sample state, like the demo store
 export function CoursesStoreProvider({ children }) {
-  const [state, dispatch] = useReducer(reducer, undefined, readStored)
+  const { user, shared } = useSession()
+  // A reset of the demo starts a new run, so every device drops its old sample state too.
+  // Not for visitors: a new key remounts the page, which would empty a sign-up form while they type.
+  const key = user ? `${STORAGE_KEY}:${user.id}:${shared.run}` : `${STORAGE_KEY}:guest`
+  return (
+    <CoursesStore key={key} storageKey={key}>
+      {children}
+    </CoursesStore>
+  )
+}
+
+function CoursesStore({ storageKey, children }) {
+  const [state, dispatch] = useReducer(reducer, storageKey, readStored)
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+      localStorage.setItem(storageKey, JSON.stringify(state))
     } catch {
       // storage can be blocked; the demo still works until the page reloads
     }
-  }, [state])
+  }, [state, storageKey])
 
   const value = useMemo(() => {
     const courseById = Object.fromEntries(state.courses.map((c) => [c.id, c]))

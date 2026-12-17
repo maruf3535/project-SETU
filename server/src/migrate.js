@@ -2,6 +2,8 @@ import { readdir, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import mysql from 'mysql2/promise'
 import { config } from './config.js'
+import { seedRegistry } from './registry.js'
+import { seedSampleIfEmpty } from './sample.js'
 
 const folder = new URL('../migrations/', import.meta.url)
 
@@ -22,6 +24,8 @@ export async function migrate(log = console.log) {
       await db.query('INSERT INTO schema_migrations (name) VALUES (?)', [name])
       log(`Applied ${name}`)
     }
+    await seedRegistry(db)
+    await seedSampleIfEmpty(db)
   } finally {
     await db.end()
   }

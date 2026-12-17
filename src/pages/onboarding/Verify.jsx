@@ -1,113 +1,97 @@
-import { BadgeCheck, Check, CircleCheck, ImageUp, Info, LoaderCircle, ShieldCheck } from 'lucide-react'
+import { BadgeCheck, CircleCheck, CircleX, IdCard, ImageUp, Info, LoaderCircle, LogOut, RotateCcw, Send } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
-import { signupFields } from '../../data/onboarding'
-import { portals, ROLES } from '../../data/portals'
+import { Link, Navigate } from 'react-router-dom'
+import { fileUrl, uploadFile } from '../../api/client'
+import { shrinkPhoto } from '../../api/shrinkPhoto'
+import { SessionWait } from '../../components/RequireRole'
 import { useI18n } from '../../i18n/I18nProvider'
+import { useSession } from '../../store/Session'
+import { recallCardNumber } from './cardNumber'
+import { FormError, inputClass } from './fields'
 import OnboardingLayout from './OnboardingLayout'
 
-// Screen 03 · Verify your ID. phase: idle → review → approving → verified
+// Step 3: send a photo of the ID and wait. The page follows the account's status on the server,
+// so the reviewer's decision appears here without a reload.
 export default function Verify() {
-  const { role } = useParams()
-  const { t, lang } = useI18n()
-  const [phase, setPhase] = useState('idle')
-  const [upload, setUpload] = useState(null)
-  const [submittedAt, setSubmittedAt] = useState(null)
+  const { t, date } = useI18n()
+  const { user, shared, signOut } = useSession()
+  const [again, setAgain] = useState(false)
 
-  useEffect(() => {
-    if (phase !== 'approving') return undefined
-    const timer = setTimeout(() => setPhase('verified'), 1600)
-    return () => clearTimeout(timer)
-  }, [phase])
+  if (!shared) return <SessionWait />
+  if (!user) return <Navigate to="/signin" replace />
 
-  useEffect(() => () => upload?.url && URL.revokeObjectURL(upload.url), [upload])
+  const request = user.verification
+  const verified = user.status === 'verified'
+  const rejected = !verified && request?.status === 'rejected'
+  const waiting = !verified && request?.status === 'pending'
+  const clock = (iso) => date(iso, { hour: 'numeric', minute: '2-digit' })
 
-  if (!ROLES.includes(role)) return <Navigate to="/onboarding" replace />
-
-  const holderName = signupFields[role][0].value
-
-  function submit(nextUpload) {
-    setUpload(nextUpload)
-    setSubmittedAt(new Date())
-    setPhase('review')
-  }
-
-  function handleFile(event) {
-    const file = event.target.files?.[0]
-    if (file) submit({ name: file.name, url: URL.createObjectURL(file) })
-  }
-
-  const time = submittedAt?.toLocaleTimeString(lang === 'bn' ? 'bn-BD' : 'en-US', { hour: 'numeric', minute: '2-digit' })
-  const verified = phase === 'verified'
-
-  // Each step: done / current / upcoming
+  // Each step: done / current / failed / upcoming
   const steps = [
     {
       title: t('onboarding.verify.submitted'),
-      note: upload ? t('onboarding.verify.submittedAt', { time }) : t('onboarding.verify.waiting'),
-      state: upload ? 'done' : 'current',
+      note: request ? t('onboarding.verify.submittedAt', { time: clock(request.submittedAt) }) : t('onboarding.verify.waiting'),
+      state: request || verified ? 'done' : 'current',
     },
     {
       title: t('onboarding.verify.review'),
       note: verified
-        ? t('onboarding.verify.approvedNote')
-        : phase === 'approving'
-          ? t('onboarding.verify.reviewing')
-          : t('onboarding.verify.reviewNote'),
-      state: verified ? 'done' : upload ? 'current' : 'upcoming',
-      busy: phase === 'approving',
+        ? t('account.verify.approvedBy', { by: user.verifiedBy })
+        : rejected
+          ? t('account.verify.notApproved')
+          : waiting
+            ? t('onboarding.verify.reviewing')
+            : t('account.verify.reviewNote'),
+      state: verified ? 'done' : rejected ? 'failed' : request ? 'current' : 'upcoming',
+      busy: waiting,
     },
-    {
-      title: t('onboarding.verify.badge'),
-      note: t(`onboarding.verify.unlocks.${role}`),
-      state: verified ? 'done' : 'upcoming',
-    },
+    { title: t('onboarding.verify.badge'), note: t(`onboarding.verify.unlocks.${user.role}`), state: verified ? 'done' : 'upcoming' },
   ]
 
   return (
-    <OnboardingLayout step={3} backTo={`/onboarding/${role}/details`}>
-      <h1 className="font-display text-3xl font-semibold">{t('onboarding.verify.title')}</h1>
-      <p className="mt-2 text-ink-2">{t('onboarding.verify.body', { doc: t(`onboarding.verify.docs.${role}`) })}</p>
-
-      {upload ? (
-        <div className="mt-8 flex items-center gap-4 rounded-2xl border border-line bg-surface p-4">
-          {upload.url ? (
-            <img src={upload.url} alt="" className="h-16 w-24 shrink-0 rounded-lg object-cover" />
-          ) : (
-            <SampleCard role={role} name={holderName} />
-          )}
-          <div className="min-w-0 flex-1">
-            <p className="truncate font-semibold">{upload.name}</p>
-            <p className="mt-0.5 inline-flex items-center gap-1 text-sm font-medium text-ok">
-              <Check className="size-4" /> {t('onboarding.verify.uploaded')}
-            </p>
-          </div>
+    <OnboardingLayout step={3} backTo="/">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="font-display text-3xl font-semibold">{t(verified ? 'account.verify.welcome' : 'onboarding.verify.title', { name: user.name })}</h1>
+          <p className="mt-2 truncate text-sm text-ink-2">
+            {user.name} · {user.email}
+          </p>
         </div>
-      ) : (
-        <div className="mt-8 grid gap-3 rounded-2xl border-2 border-dashed border-line bg-surface p-6 text-center">
-          <ImageUp className="mx-auto size-8 text-primary" />
-          <label className="cursor-pointer rounded-xl bg-primary py-3 font-semibold text-primary-ink">
-            {t('onboarding.verify.choose')}
-            <input id="verify-upload" type="file" accept="image/*" onChange={handleFile} className="sr-only" />
-          </label>
-          <button
-            type="button"
-            onClick={() => submit({ name: `${t(`onboarding.verify.docs.${role}`)} · ${holderName}` })}
-            className="rounded-xl border border-line py-3 font-semibold text-ink hover:bg-surface-2"
-          >
-            {t('onboarding.verify.sample')}
+        <button type="button" onClick={signOut} className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm text-ink-2 hover:text-ink">
+          <LogOut className="size-4" /> {t('profile.signOut')}
+        </button>
+      </div>
+
+      {rejected && !again && (
+        <div role="status" className="mt-6 rounded-2xl bg-bad-soft p-5">
+          <p className="flex items-center gap-2 font-semibold text-bad">
+            <CircleX className="size-5 shrink-0" /> {t('account.verify.rejected')}
+          </p>
+          <p className="mt-2">{request.reason}</p>
+          <button type="button" onClick={() => setAgain(true)} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 font-semibold text-primary-ink">
+            <RotateCcw className="size-4" /> {t('account.verify.tryAgain')}
           </button>
         </div>
       )}
 
-      <section className="mt-5 rounded-2xl border border-line bg-surface p-5">
+      {!verified && (!request || (rejected && again)) && <IdForm user={user} onSent={() => setAgain(false)} />}
+
+      {(waiting || verified) && request?.fileId && (
+        <div className="mt-6 flex items-center gap-4 rounded-2xl border border-line bg-surface p-4">
+          <img src={fileUrl(request.fileId)} alt="" className="h-16 w-24 shrink-0 rounded-lg object-cover" />
+          <div className="min-w-0">
+            <p className="truncate font-semibold tabular-nums">{request.idNumber}</p>
+            <p className="mt-0.5 text-sm font-medium text-ok">{t('onboarding.verify.uploaded')}</p>
+          </div>
+        </div>
+      )}
+
+      <section aria-live="polite" className="mt-5 rounded-2xl border border-line bg-surface p-5">
         <h2 className="text-xs font-semibold tracking-[0.14em] text-ink-2 uppercase">{t('onboarding.verify.statusTitle')}</h2>
         <ol className="mt-4">
           {steps.map((step, index) => (
             <li key={step.title} className="relative flex gap-3 pb-5 last:pb-0">
-              {index < steps.length - 1 && (
-                <span className={`absolute top-7 bottom-0 left-[13px] w-0.5 ${step.state === 'done' ? 'bg-primary' : 'bg-line'}`} />
-              )}
+              {index < steps.length - 1 && <span className={`absolute top-7 bottom-0 left-[13px] w-0.5 ${step.state === 'done' ? 'bg-primary' : 'bg-line'}`} />}
               <StepDot state={step.state} busy={step.busy} />
               <div className="pt-0.5">
                 <p className={`font-semibold ${step.state === 'upcoming' ? 'text-ink-2' : ''}`}>{step.title}</p>
@@ -123,41 +107,93 @@ export default function Verify() {
           <p className="mt-5 flex items-center gap-2 rounded-2xl bg-ok-soft p-4 font-semibold text-ok">
             <BadgeCheck className="size-5 shrink-0" /> {t('onboarding.verify.done')}
           </p>
-          <Link to={`/${role}`} className="mt-5 rounded-2xl bg-accent py-3.5 text-center font-semibold text-accent-ink transition-transform hover:-translate-y-px">
+          <Link to={`/${user.role}`} className="mt-5 rounded-2xl bg-accent py-3.5 text-center font-semibold text-accent-ink transition-transform hover:-translate-y-px">
             {t('onboarding.verify.enter')}
           </Link>
         </>
       ) : (
-        <>
-          <p className="mt-5 flex gap-2.5 rounded-2xl bg-accent-soft p-4 text-sm text-ink">
-            <Info className="mt-0.5 size-4 shrink-0 text-warn" /> {t('onboarding.verify.info')}
-          </p>
-          <div className="mt-5 grid gap-3">
-            <button
-              type="button"
-              disabled={phase !== 'review'}
-              onClick={() => setPhase('approving')}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-primary py-3.5 font-semibold text-primary-ink transition-opacity disabled:opacity-45"
-            >
-              {phase === 'approving' ? <LoaderCircle className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
-              {t('onboarding.verify.simulate')}
-              <span className="rounded-full bg-primary-ink/20 px-2 py-0.5 text-[11px] tracking-wide uppercase">{t('onboarding.verify.demoTag')}</span>
-            </button>
-            <Link to={`/${role}`} className="rounded-2xl border border-line py-3.5 text-center font-semibold text-ink hover:bg-surface-2">
-              {t('onboarding.verify.explore')}
-            </Link>
-          </div>
-        </>
+        <p className="mt-5 flex gap-2.5 rounded-2xl bg-accent-soft p-4 text-sm text-ink">
+          <Info className="mt-0.5 size-4 shrink-0 text-warn" /> {t(waiting ? 'account.verify.keepOpen' : 'account.verify.lockedUntil')}
+        </p>
       )}
     </OnboardingLayout>
   )
 }
 
+function IdForm({ user, onSent }) {
+  const { t } = useI18n()
+  const { send } = useSession()
+  // Publishers, companies and reviewers already gave their number when they signed up
+  const [number, setNumber] = useState(recallCardNumber() || user.details.pubId || user.details.license || user.details.employeeId || '')
+  const [photo, setPhoto] = useState(null)
+  const [preview, setPreview] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(null)
+
+  useEffect(() => () => preview && URL.revokeObjectURL(preview), [preview])
+
+  async function pick(event) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    setError(null)
+    try {
+      const small = await shrinkPhoto(file)
+      setPhoto(small)
+      setPreview(URL.createObjectURL(small))
+    } catch {
+      setError({ code: 'bad_file' })
+    }
+  }
+
+  async function submit(event) {
+    event.preventDefault()
+    if (!photo) {
+      setError({ code: 'photo_needed' })
+      return
+    }
+    setBusy(true)
+    setError(null)
+    try {
+      const { id } = await uploadFile('id', photo)
+      await send('POST', 'verifications', { idNumber: number.trim(), fileId: id })
+      onSent()
+    } catch (caught) {
+      setError(caught)
+      setBusy(false)
+    }
+  }
+
+  return (
+    <form onSubmit={submit} className="mt-6 grid gap-5">
+      <p className="text-ink-2">{t('onboarding.verify.body', { doc: t(`onboarding.verify.docs.${user.role}`) })}</p>
+      <label htmlFor="verify-number" className="text-sm font-medium">
+        {t('account.verify.number')}
+        <input id="verify-number" required maxLength={60} autoComplete="off" autoCapitalize="characters" value={number} onChange={(e) => setNumber(e.target.value)} placeholder={t(`account.verify.numberExample.${user.role}`)} className={inputClass} />
+      </label>
+      <label htmlFor="verify-upload" className="grid cursor-pointer justify-items-center gap-3 rounded-2xl border-2 border-dashed border-line bg-surface p-5 text-center focus-within:border-primary hover:border-primary">
+        {preview ? <img src={preview} alt="" className="max-h-44 rounded-xl object-contain" /> : <ImageUp className="size-8 text-primary" />}
+        <span className="inline-flex items-center gap-2 font-semibold text-primary">
+          <IdCard className="size-5" /> {t(preview ? 'account.verify.changePhoto' : 'onboarding.verify.choose')}
+        </span>
+        <input id="verify-upload" type="file" accept="image/*" onChange={pick} className="sr-only" />
+      </label>
+      <p className="text-sm text-ink-2">{t('account.demoNotice')}</p>
+      <FormError error={error} />
+      <button type="submit" disabled={busy} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-primary py-3.5 font-semibold text-primary-ink disabled:opacity-80">
+        {busy ? <LoaderCircle className="size-4 animate-spin" /> : <Send className="size-4" />}
+        {t(busy ? 'account.verify.sending' : 'account.verify.send')}
+      </button>
+    </form>
+  )
+}
+
 function StepDot({ state, busy }) {
-  if (state === 'done') {
+  if (state === 'done' || state === 'failed') {
+    const Icon = state === 'done' ? CircleCheck : CircleX
     return (
-      <span className="relative grid size-7 shrink-0 place-items-center rounded-full bg-primary text-primary-ink">
-        <CircleCheck className="size-4" />
+      <span className={`relative grid size-7 shrink-0 place-items-center rounded-full ${state === 'done' ? 'bg-primary text-primary-ink' : 'bg-bad text-surface'}`}>
+        <Icon className="size-4" />
       </span>
     )
   }
@@ -169,28 +205,4 @@ function StepDot({ state, busy }) {
     )
   }
   return <span className="relative size-7 shrink-0 rounded-full border-2 border-line bg-surface" />
-}
-
-// A drawn stand-in for an ID card when the presenter uses the sample instead of a real photo
-function SampleCard({ role, name }) {
-  const Icon = portals[role].icon
-  return (
-    <span
-      style={{ '--role': portals[role].color }}
-      className="flex h-16 w-24 shrink-0 flex-col justify-between rounded-lg bg-[color-mix(in_oklab,var(--role)_14%,var(--surface))] p-2"
-      aria-hidden="true"
-    >
-      <span className="flex items-center gap-1">
-        <Icon className="size-3 text-role" />
-        <span className="h-1 flex-1 rounded-full bg-role/40" />
-      </span>
-      <span className="flex items-end gap-1.5">
-        <span className="size-6 rounded bg-role/30" />
-        <span className="grid flex-1 gap-1">
-          <span className="truncate text-[7px] leading-none font-semibold text-ink">{name}</span>
-          <span className="h-1 w-3/4 rounded-full bg-ink/15" />
-        </span>
-      </span>
-    </span>
-  )
 }

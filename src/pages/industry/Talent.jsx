@@ -33,8 +33,8 @@ export default function Talent() {
     return [s.name, s.university, ...s.skills.map((x) => x.name)].some((text) => text.toLowerCase().includes(q))
   })
 
-  function invite(challenge) {
-    dispatch({ type: 'invite', id: challenge.id, studentId: inviting.id })
+  async function invite(challenge) {
+    if (!(await dispatch({ type: 'invite', id: challenge.id, studentId: inviting.id }))) return
     toast(t('industry.talent.invitedToast', { name: inviting.name, title: L(challenge.title) }))
     setInviting(null)
   }
@@ -104,7 +104,7 @@ export default function Talent() {
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-1 font-semibold">
                       {student.name} <BadgeCheck className="size-4 text-primary" />
-                      <PublicProfileLink name={student.name} />
+                      <PublicProfileLink id={student.id} name={student.name} />
                     </p>
                     <p className="text-sm text-ink-2">
                       {student.university} · {L(student.dept)}
@@ -114,7 +114,7 @@ export default function Talent() {
                         <MapPin className="size-3.5" /> {t(`common.divisions.${student.division}`)}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Star className="size-3.5 fill-accent text-accent" /> {num(student.rating)}
+                        <Star className="size-3.5 fill-accent text-accent" /> {student.rating ? num(student.rating) : '–'}
                       </span>
                       <span>{t('common.completed', { n: num(student.completed) })}</span>
                     </p>

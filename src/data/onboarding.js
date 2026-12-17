@@ -1,49 +1,36 @@
-// Prefilled sign-up details per role. `label` keys into onboarding.details.fields,
-// select options key into onboarding.details.levels.
+// Sign-up details per role, the same ids as server/src/signup.js. `label` keys into
+// onboarding.details.fields, select options key into onboarding.details.levels.
+const phone = { id: 'phone', label: 'phone', type: 'tel', optional: true }
+
 export const signupFields = {
   student: [
-    { id: 'name', label: 'name', value: 'Nusrat Akter' },
-    { id: 'level', label: 'level', type: 'select', value: 'university', options: ['school', 'college', 'university'] },
-    { id: 'institution', label: 'institution', value: 'University of Dhaka' },
-    { id: 'phone', label: 'phone', value: '+880 1712-345678', type: 'tel' },
+    { id: 'name', label: 'name' },
+    { id: 'level', label: 'level', type: 'select', options: ['school', 'college', 'university'] },
+    { id: 'institution', label: 'institution' },
+    phone,
   ],
   teacher: [
-    { id: 'name', label: 'name', value: 'Md. Kamrul Hasan' },
-    {
-      id: 'level',
-      label: 'level',
-      type: 'select',
-      value: 'highSchool',
-      options: ['primary', 'highSchool', 'collegeTeacher', 'universityTeacher'],
-    },
-    { id: 'institution', label: 'institution', value: 'Mymensingh Zilla School' },
-    { id: 'subject', label: 'subject', value: 'Physics' },
+    { id: 'name', label: 'name' },
+    { id: 'level', label: 'level', type: 'select', options: ['primary', 'highSchool', 'collegeTeacher', 'universityTeacher'] },
+    { id: 'institution', label: 'institution' },
+    { id: 'subject', label: 'subject' },
   ],
   publisher: [
-    { id: 'org', label: 'org', value: 'Brightpage Publications' },
-    { id: 'pubId', label: 'pubId', value: 'BD-PUB-2041' },
-    { id: 'contact', label: 'contact', value: 'Shahidul Islam' },
-    { id: 'phone', label: 'phone', value: '+880 1819-552041', type: 'tel' },
+    { id: 'org', label: 'org' },
+    { id: 'pubId', label: 'pubId', example: 'BD-PUB-0000' },
+    { id: 'contact', label: 'contact' },
+    phone,
   ],
   industry: [
-    { id: 'org', label: 'org', value: 'AgroSense Ltd.' },
-    { id: 'license', label: 'license', value: 'TRAD/DNCC/041218/2024' },
-    { id: 'contact', label: 'contact', value: 'Tanvir Ahmed' },
-    { id: 'phone', label: 'phone', value: '+880 1911-208840', type: 'tel' },
+    { id: 'org', label: 'org' },
+    { id: 'license', label: 'license', example: 'TRAD/DNCC/000000/2026' },
+    { id: 'contact', label: 'contact' },
+    phone,
   ],
   government: [
-    { id: 'name', label: 'name', value: 'Farhana Yasmin' },
-    { id: 'office', label: 'office', value: 'Dhaka Division Review Team' },
-    { id: 'employeeId', label: 'employeeId', value: 'GOV-DHK-1187' },
-    { id: 'phone', label: 'phone', value: '+880 1552-118700', type: 'tel' },
+    { id: 'name', label: 'name' },
+    { id: 'office', label: 'office' },
+    { id: 'employeeId', label: 'employeeId', example: 'GOV-DHK-0000' },
+    phone,
   ],
-}
-
-// Demo sign-in accounts; any password works
-export const demoAccounts = {
-  student: 'nusrat.akter@setu.demo',
-  teacher: 'kamrul.hasan@setu.demo',
-  publisher: 'brightpage@setu.demo',
-  industry: 'tanvir@agrosense.setu.demo',
-  government: 'review.dhaka@setu.demo',
 }

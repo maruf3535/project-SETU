@@ -1,15 +1,17 @@
-import { ArrowLeft, BookOpenText, Check, ChevronLeft, ChevronRight, CircleCheck, Clock3, Lock, ShieldCheck, TriangleAlert, Undo2 } from 'lucide-react'
+import { ArrowLeft, BookOpenText, Check, ChevronLeft, ChevronRight, CircleCheck, Clock3, Eye, Lock, ShieldCheck, TriangleAlert, Undo2 } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { bookPdf, notePdf, reviewPage } from '../../components/pdf/pdfSources'
+import { useFileReader } from '../../components/pdf/useFileReader'
 import { useReader } from '../../components/pdf/useReader'
+import { fileUrl } from '../../api/client'
 import { usePasscode } from '../../components/Passcode'
 import { useToast } from '../../components/Toast'
 import { buttonStyles, inputStyles, Panel, SkillChip } from '../../components/ui'
 import { bookChecks, challengeFlags } from '../../data/demo/government'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useDemo } from '../../store/DemoStore'
-import { useCountReview, useReviewQueue, useWaitLabel } from './review'
+import { partsOf, useCountReview, useReviewQueue, useWaitLabel } from './review'
 import { PriorityPill, SectionLabel } from './shared'
 
 // Who reads the reviewer's note, per item kind
@@ -175,8 +177,11 @@ function NotePreview({ note }) {
   const [openReader, reader] = useReader()
   const shown = Math.min(note.pages, 6)
   const pdf = notePdf(note.id)
+  const [openFile, viewer] = useFileReader()
+  const photo = note.file?.mime.startsWith('image/')
 
   function read(page) {
+    if (note.file) return openFile(note.file, { title: L(note.title), initialPage: page, note: t('pdf.reviewNote') })
     openReader({
       src: pdf.file,
       title: L(note.title),
@@ -197,7 +202,8 @@ function NotePreview({ note }) {
             <BookOpenText className="size-4" /> {t('pdf.openPdf')}
           </button>
         </div>
-        <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6">
+        {photo && <img src={fileUrl(note.file.id)} alt={L(note.title)} className="mt-3 max-h-96 rounded-xl border border-line object-contain" />}
+        <div className={`mt-3 grid-cols-3 gap-3 sm:grid-cols-6 ${photo ? 'hidden' : 'grid'}`}>
           {Array.from({ length: shown }, (_, i) => (
             <PageThumb key={i} label={t('government.review.page', { n: num(i + 1) })} handwritten onOpen={() => read(i + 1)} />
           ))}
@@ -205,6 +211,7 @@ function NotePreview({ note }) {
         {note.pages > shown && <p className="mt-2 text-sm text-ink-2">{t('government.review.morePages', { n: num(note.pages - shown) })}</p>}
       </section>
       {reader}
+      {viewer}
     </div>
   )
 }
@@ -235,7 +242,9 @@ function ExamPreview({ exam }) {
   )
 }
 
-// AI pre-check results for an item: { result: pass | flag, label, tag, detail? }
+// Pre-check results for an item: { result: pass | flag | manual, label, tag, detail? }.
+// Sample items carry sample AI results. A record someone just sent gets only checks that really ran;
+// the rest is marked for the reviewer.
 function useChecks(item) {
   const { t, L, money, num } = useI18n()
   const r = item.record
@@ -243,9 +252,25 @@ function useChecks(item) {
   const flag = (label, tag, detail) => ({ result: 'flag', label, tag, detail })
   const aiCheck = t('government.review.aiCheck')
   const aiScan = t('government.review.aiScan')
+  const ran = t('account.desk.autoCheck')
+  const manual = (label) => ({ result: 'manual', label, tag: t('account.desk.youDecide') })
+
+  if (r.sentAt && item.kind === 'challenge') {
+    const parts = partsOf(r)
+    const reward = t('government.checks.reward', { amount: money(r.reward) })
+    return [
+      r.reward / parts >= 1000 ? pass(reward, ran) : flag(reward, t('government.review.flagged'), t('government.checks.rewardLow')),
+      pass(t('account.desk.deadlineAhead'), ran),
+      manual(t('government.checks.scope')),
+      manual(t('government.checks.safe')),
+    ]
+  }
+  if (r.sentAt && item.kind === 'note') {
+    return [pass(t('account.desk.fileOpens', { name: r.file?.name ?? '' }), ran), ...['noteSubject', 'readable', 'copied', 'personal'].map((key) => manual(t(`government.checks.${key}`)))]
+  }
 
   if (item.kind === 'challenge') {
-    const parts = r.deliverables?.en?.length || 1
+    const parts = partsOf(r) || 1
     const risk = challengeFlags[r.id]?.safe
     return [
       pass(t('government.checks.scope'), aiCheck, t('government.checks.scopeDetail', { n: num(parts) })),
@@ -265,27 +290,28 @@ function useChecks(item) {
   return [pass(t('government.checks.noteSubject'), aiCheck), pass(t('government.checks.readable'), aiCheck), pass(t('government.checks.copied'), aiScan), pass(t('government.checks.personal'), aiScan)]
 }
 
-function Checklist({ checks }) {
+function Checklist({ checks, live }) {
   const { t, num } = useI18n()
   const passed = checks.filter((c) => c.result === 'pass').length
-  const flagged = checks.length - passed
+  const automatic = checks.filter((c) => c.result !== 'manual').length
+  const flagged = automatic - passed
   return (
-    <Panel title={t('government.review.checklist')}>
+    <Panel title={t(live ? 'account.desk.checklist' : 'government.review.checklist')}>
       <p className="px-5 pt-4 text-sm text-ink-2">
-        {t('government.review.checkSummary', { passed: num(passed), total: num(checks.length) })}
+        {t('government.review.checkSummary', { passed: num(passed), total: num(automatic) })}
         {flagged > 0 && <span className="font-semibold text-warn"> · {t('government.review.flagCount', { n: num(flagged) })}</span>}
       </p>
       <ul className="grid gap-1 p-3">
         {checks.map((c) => (
           <li key={c.label} className={`flex gap-3 rounded-xl px-2.5 py-2.5 ${c.result === 'flag' ? 'bg-warn-soft' : ''}`}>
-            {c.result === 'pass' ? <CircleCheck className="mt-0.5 size-5 shrink-0 text-ok" /> : <TriangleAlert className="mt-0.5 size-5 shrink-0 text-warn" />}
+            {c.result === 'manual' ? <Eye className="mt-0.5 size-5 shrink-0 text-ink-2" /> : c.result === 'pass' ? <CircleCheck className="mt-0.5 size-5 shrink-0 text-ok" /> : <TriangleAlert className="mt-0.5 size-5 shrink-0 text-warn" />}
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-semibold">{c.label}</span>
               {c.detail && <span className="mt-0.5 block text-sm text-ink-2">{c.detail}</span>}
             </span>
             <span
               className={`h-fit shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap ${
-                c.result === 'pass' ? 'bg-ok-soft text-ok' : 'bg-surface text-warn'
+                { pass: 'bg-ok-soft text-ok', flag: 'bg-surface text-warn', manual: 'bg-surface-2 text-ink-2' }[c.result]
               }`}
             >
               {c.tag}
@@ -293,7 +319,7 @@ function Checklist({ checks }) {
           </li>
         ))}
       </ul>
-      <p className="border-t border-line px-5 py-3 text-xs text-ink-2">{t('government.review.aiNote')}</p>
+      <p className="border-t border-line px-5 py-3 text-xs text-ink-2">{t(live ? 'account.desk.liveChecks' : 'account.desk.sampleChecks')}</p>
     </Panel>
   )
 }
@@ -320,7 +346,7 @@ function Decision({ item, queue }) {
 
   function setContentDecision(status) {
     const current = portalState?.['government.content'] ?? {}
-    dispatch({ type: 'setPortalState', key: 'government.content', value: { ...current, [item.id]: { status, note: note.trim() } } })
+    return dispatch({ type: 'setPortalState', key: 'government.content', value: { ...current, [item.id]: { status, note: note.trim() } } })
   }
 
   function finish(message) {
@@ -331,11 +357,13 @@ function Decision({ item, queue }) {
 
   async function approve() {
     if (!(await confirmPasscode(t('passcode.actions.approve', { title })))) return
-    if (item.kind === 'challenge') dispatch({ type: 'approve', id: item.id })
-    if (item.kind === 'book') dispatch({ type: 'reviewBook', bookId: item.id, status: 'live' })
-    if (item.kind === 'note') dispatch({ type: 'reviewNote', noteId: item.id, status: 'reviewed' })
-    if (item.kind === 'exam') setContentDecision('approved')
-    finish(t(`government.review.approved.${item.kind}`, { title }))
+    const decide = {
+      challenge: () => dispatch({ type: 'approve', id: item.id }),
+      book: () => dispatch({ type: 'reviewBook', bookId: item.id, status: 'live' }),
+      note: () => dispatch({ type: 'reviewNote', noteId: item.id, status: 'reviewed' }),
+      exam: () => setContentDecision('approved'),
+    }
+    if (await decide[item.kind]()) finish(t(`government.review.approved.${item.kind}`, { title }))
   }
 
   async function sendBack() {
@@ -346,11 +374,13 @@ function Decision({ item, queue }) {
       return
     }
     if (!(await confirmPasscode(t('passcode.actions.sendBack', { title })))) return
-    if (item.kind === 'challenge') dispatch({ type: 'returnChallenge', id: item.id, note: text })
-    if (item.kind === 'book') dispatch({ type: 'reviewBook', bookId: item.id, status: 'fix', note: text })
-    if (item.kind === 'note') dispatch({ type: 'reviewNote', noteId: item.id, status: 'rejected', note: text })
-    if (item.kind === 'exam') setContentDecision('returned')
-    finish(t('government.review.returned', { name: item.by }))
+    const decide = {
+      challenge: () => dispatch({ type: 'returnChallenge', id: item.id, note: text }),
+      book: () => dispatch({ type: 'reviewBook', bookId: item.id, status: 'fix', note: text }),
+      note: () => dispatch({ type: 'reviewNote', noteId: item.id, status: 'rejected', note: text }),
+      exam: () => setContentDecision('returned'),
+    }
+    if (await decide[item.kind]()) finish(t('government.review.returned', { name: item.by }))
   }
 
   return (
@@ -405,7 +435,7 @@ function Decision({ item, queue }) {
         </Panel>
 
         <div className="grid content-start gap-4">
-          <Checklist checks={checks} />
+          <Checklist checks={checks} live={Boolean(item.record.sentAt)} />
 
           <Panel title={t('government.review.decision')}>
             <div className="grid gap-3 p-5">

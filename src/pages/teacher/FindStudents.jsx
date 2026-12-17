@@ -219,7 +219,7 @@ export default function FindStudents({ topics, onInvite }) {
                 <div className="min-w-0 flex-1">
                   <p className="flex items-center gap-1 font-semibold">
                     {s.name} <BadgeCheck className="size-4 shrink-0 text-primary" />
-                    <PublicProfileLink name={s.name} />
+                    <PublicProfileLink id={s.id} name={s.name} />
                   </p>
                   <p className="truncate text-sm text-ink-2">
                     {s.university} · {L(s.dept)}

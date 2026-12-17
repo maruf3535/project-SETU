@@ -20,6 +20,7 @@ import {
   NotebookPen,
   PenLine,
   Presentation,
+  QrCode,
   ScanLine,
   ShoppingBag,
   Sparkles,
@@ -42,7 +43,6 @@ export const portals = {
   student: {
     icon: GraduationCap,
     color: 'var(--role-student)',
-    user: { name: 'Nusrat Akter', initials: 'NA' },
     nav: [
       { path: '', key: 'home', icon: House, tab: true },
       { path: 'learn', key: 'learn', icon: BookOpen, tab: true },
@@ -59,7 +59,6 @@ export const portals = {
   teacher: {
     icon: Presentation,
     color: 'var(--role-teacher)',
-    user: { name: 'Md. Kamrul Hasan', initials: 'KH' },
     nav: [
       { path: '', key: 'home', icon: House, tab: true },
       { path: 'generator', key: 'generator', icon: WandSparkles, tab: true },
@@ -74,7 +73,6 @@ export const portals = {
   publisher: {
     icon: BookMarked,
     color: 'var(--role-publisher)',
-    user: { name: 'Brightpage Publications', initials: 'BP' },
     nav: [
       { path: '', key: 'overview', icon: LayoutDashboard, tab: true },
       { path: 'listings', key: 'listings', icon: Library, tab: true },
@@ -86,7 +84,6 @@ export const portals = {
   industry: {
     icon: Factory,
     color: 'var(--role-industry)',
-    user: { name: 'AgroSense', initials: 'AS' },
     nav: [
       { path: '', key: 'overview', icon: LayoutDashboard, tab: true },
       { path: 'challenges', key: 'challenges', icon: Target, tab: true },
@@ -99,13 +96,13 @@ export const portals = {
   government: {
     icon: Landmark,
     color: 'var(--role-government)',
-    user: { name: 'Dhaka Review Team', initials: 'DR' },
     nav: [
       { path: '', key: 'queue', icon: Inbox, tab: true },
       { path: 'ids', key: 'ids', icon: IdCard, tab: true },
       { path: 'integrity', key: 'integrity', icon: ShieldAlert, tab: true },
       { path: 'courses', key: 'courseReview', icon: ListVideo },
       { path: 'insights', key: 'insights', icon: ChartColumn, tab: true },
+      { path: 'demo-kit', key: 'demoKit', icon: QrCode },
     ],
   },
 }
@@ -117,4 +114,13 @@ export function portalPath(role, item) {
 export function currentNavItem(role, pathname) {
   const { nav } = portals[role]
   return nav.find((item) => item.path && pathname.startsWith(`/${role}/${item.path}`)) ?? nav[0]
+}
+
+// Screens that work on the live database. The others are marked as sample data.
+export const LIVE_PAGES = {
+  student: ['home', 'notes', 'portfolio', 'opportunities'],
+  teacher: ['classNotes'],
+  publisher: [],
+  industry: ['overview', 'challenges', 'postChallenge', 'talent'],
+  government: ['queue', 'ids', 'demoKit'],
 }

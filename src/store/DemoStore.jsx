@@ -1,16 +1,21 @@
-import { createContext, useContext, useEffect, useMemo, useReducer } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer } from 'react'
+import { useToast } from '../components/Toast'
 import { books } from '../data/demo/books'
 import { challenges } from '../data/demo/challenges'
 import { notes } from '../data/demo/notes'
+import { initialsOf } from '../data/demo/profiles'
 import { projects } from '../data/demo/projects'
 import { bookReviews, reviewCalls, reviewCopies, reviewerCases } from '../data/demo/reviews'
 import { studentLevels } from '../data/demo/studentLevels'
 import { students } from '../data/demo/talent'
+import { useI18n } from '../i18n/I18nProvider'
+import { serverActions } from './serverActions'
+import { useSession } from './Session'
 
-// One shared, browser-only store so an action in one portal shows up in the others
-// (industry posts → government approves → student applies → industry pays).
+// Accounts, challenges, students and notes come from the server (see serverActions.js) and win over
+// the sample copies below. Everything else is still sample data kept in this browser, per account.
 // Bump the version whenever the seed data changes, so browsers drop their old copy
-const STORAGE_KEY = 'setu.demo.v6'
+const STORAGE_KEY = 'setu.demo.v7'
 
 function seed() {
   return structuredClone({
@@ -31,6 +36,8 @@ function seed() {
     profiles: {},
     portalState: {},
     seen: [],
+    // What sample-only screens (book reviews) add to a student, on top of the server's record
+    extras: {},
     // Purchase details for My library: { studentId, bookId, paid, pointsUsed, at }
     purchaseLog: [],
     // Free copies given to students by their teachers
@@ -48,9 +55,9 @@ function seed() {
   })
 }
 
-function readStored() {
+function readStored(key) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(key)
     // Keys added to the seed after a browser saved its copy are filled in from the seed
     return raw ? { ...seed(), ...JSON.parse(raw) } : seed()
   } catch {
@@ -206,7 +213,7 @@ function reducer(state, action) {
       const copy = state.reviewCopies.find((c) => c.id === action.id)
       const book = state.books.find((b) => b.id === copy.bookId)
       const gift =
-        action.status === 'reading' && copy.reviewerId.startsWith('st-') && !state.freeCopies.some((f) => f.studentId === copy.reviewerId && f.bookId === copy.bookId)
+        action.status === 'reading' && /^(st|u)-/.test(copy.reviewerId) && !state.freeCopies.some((f) => f.studentId === copy.reviewerId && f.bookId === copy.bookId)
       return {
         ...state,
         reviewCopies: state.reviewCopies.map((c) => (c.id === action.id ? { ...c, status: action.status, at: new Date().toISOString() } : c)),
@@ -228,18 +235,16 @@ function reducer(state, action) {
         ...state,
         bookReviews: [action.review, ...state.bookReviews],
         reviewCopies: state.reviewCopies.map((c) => (c.id === copy.id ? { ...c, status: 'reviewed' } : c)),
-        students: state.students.map((st) =>
-          st.id === copy.reviewerId
-            ? {
-                ...st,
-                earned: st.earned + copy.honorarium,
-                evidence: [
-                  { title: { en: `Book review: ${book.title.en}`, bn: `বই রিভিউ: ${book.title.bn}` }, kind: 'review', by: { en: `Review copy · ${book.publisher}`, bn: `রিভিউ কপি · ${book.publisher}` } },
-                  ...st.evidence,
-                ],
-              }
-            : st,
-        ),
+        extras: {
+          ...state.extras,
+          [copy.reviewerId]: {
+            earned: (state.extras[copy.reviewerId]?.earned ?? 0) + copy.honorarium,
+            evidence: [
+              { title: { en: `Book review: ${book.title.en}`, bn: `বই রিভিউ: ${book.title.bn}` }, kind: 'review', by: { en: `Review copy · ${book.publisher}`, bn: `রিভিউ কপি · ${book.publisher}` } },
+              ...(state.extras[copy.reviewerId]?.evidence ?? []),
+            ],
+          },
+        },
       }
     }
     case 'replyReview':
@@ -274,24 +279,96 @@ function reducer(state, action) {
 }
 
 const DemoContext = createContext(null)
+const seedPoints = seed().points
 
-export function DemoStoreProvider({ children }) {
-  const [state, dispatch] = useReducer(reducer, undefined, readStored)
+// The server's records on top of the sample ones
+function merge(local, shared, user) {
+  const people = shared?.students ?? local.students
+  const students = people.map((s) => {
+    const extra = local.extras[s.id]
+    return extra ? { ...s, earned: s.earned + extra.earned, evidence: [...extra.evidence, ...s.evidence] } : s
+  })
+  // Points earned or spent on sample-only screens (exams, book store) count on top of the server's
+  const points = { ...local.points }
+  for (const [id, n] of Object.entries(shared?.points ?? {})) points[id] = n + (local.points[id] ?? 0) - (seedPoints[id] ?? 0)
+  return {
+    ...local,
+    students,
+    points,
+    challenges: shared?.challenges ?? local.challenges,
+    notes: shared?.notes ?? local.notes,
+    ratedNotes: shared?.ratedNotes ?? local.ratedNotes,
+    profiles: shared?.profiles ?? local.profiles,
+    people: shared?.people ?? [],
+    idRequests: shared?.idRequests ?? [],
+    user,
+    actorId: user?.actorId ?? null,
+    studentLevel: user?.role === 'student' ? user.details.level : local.studentLevel,
+  }
+}
+
+function DemoStore({ storageKey, children }) {
+  const { shared, user, send } = useSession()
+  const { t } = useI18n()
+  const toast = useToast()
+  const [local, dispatchLocal] = useReducer(reducer, storageKey, readStored)
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+      localStorage.setItem(storageKey, JSON.stringify(local))
     } catch {
-      // storage can be blocked; the demo still works until the page reloads
+      // storage can be blocked; the sample data still works until the page reloads
     }
-  }, [state])
+  }, [local, storageKey])
+
+  // Says in the user's language why the server refused
+  const explain = useCallback(
+    (error) => {
+      const text = t(`account.errors.${error.code}`)
+      toast(text.startsWith('account.errors.') ? t('account.errors.server_error') : text, 'error')
+    },
+    [t, toast],
+  )
+
+  // Resolves to the server's answer (or true), and to false when it refused, after showing why:
+  // if (!(await dispatch({ type: 'apply', id }))) return
+  const dispatch = useCallback(
+    async (action) => {
+      const server = serverActions[action.type]
+      if (!server || !shared?.[server.slice]) {
+        dispatchLocal(action)
+        return true
+      }
+      try {
+        return (await send(...server.request(action))) ?? true
+      } catch (error) {
+        explain(error)
+        return false
+      }
+    },
+    [shared, send, explain],
+  )
 
   const value = useMemo(() => {
+    const state = merge(local, shared, user)
     const studentById = Object.fromEntries(state.students.map((s) => [s.id, s]))
-    return { ...state, dispatch, studentById }
-  }, [state])
+    return { ...state, dispatch, explain, studentById }
+  }, [local, shared, user, dispatch, explain])
 
   return <DemoContext.Provider value={value}>{children}</DemoContext.Provider>
+}
+
+// Two people can use one browser after each other, so each account keeps its own sample state
+export function DemoStoreProvider({ children }) {
+  const { user, shared } = useSession()
+  // A reset of the demo starts a new run, so every device drops its old sample state too.
+  // Not for visitors: a new key remounts the page, which would empty a sign-up form while they type.
+  const key = user ? `${STORAGE_KEY}:${user.id}:${shared.run}` : `${STORAGE_KEY}:guest`
+  return (
+    <DemoStore key={key} storageKey={key}>
+      {children}
+    </DemoStore>
+  )
 }
 
 export function useDemo() {
@@ -310,10 +387,26 @@ export function matchScore(student, skills) {
 
 export const ESCROW_STATUSES = ['review', 'open', 'in_progress', 'submitted']
 
-// The demo student for the current level of the student portal
+// The signed-in student, with the sample lessons for their level.
+// A new account starts its lessons at zero; only the sample identities have a history.
 export function useCurrentStudent() {
-  const { studentLevel, studentById, points } = useDemo()
-  const level = studentLevels[studentLevel]
-  const student = studentById[level.studentId]
-  return { level: studentLevel, config: level, student, points: points[student.id] ?? 0 }
+  const { user, actorId, studentLevel, studentById, points } = useDemo()
+  const sample = studentLevels[studentLevel]
+  const student = (user?.role === 'student' && (studentById[actorId] ?? accountStudent(user))) || studentById[sample.studentId]
+  const config = user?.role === 'student' && !user.persona ? { ...sample, curriculum: user.details.institution, streak: 1, continue: { ...sample.continue, done: 0 } } : sample
+  return { level: studentLevel, config, student, points: points[student.id] ?? 0 }
+}
+
+const LEVEL_LABELS = {
+  school: { en: 'School', bn: 'স্কুল' },
+  college: { en: 'College', bn: 'কলেজ' },
+  university: { en: 'University', bn: 'বিশ্ববিদ্যালয়' },
+}
+
+// A student record for an account the server's student list does not carry yet
+function accountStudent(user) {
+  return {
+    id: user.actorId, level: user.details.level, name: user.name, initials: initialsOf(user.name), university: user.details.institution,
+    dept: LEVEL_LABELS[user.details.level], division: user.profile.division ?? 'dhaka', rating: 0, completed: 0, earned: 0, skills: [], evidence: [],
+  }
 }

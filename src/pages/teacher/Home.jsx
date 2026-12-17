@@ -4,7 +4,6 @@ import { PageIntro, Panel, Stat, StatusPill } from '../../components/ui'
 import { omrBatches, researchTopics } from '../../data/demo/teacher'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useDemo } from '../../store/DemoStore'
-import LevelSwitcher from './LevelSwitcher'
 import { ExamStatePill, Eyebrow } from './shared'
 import { sectionLabel, useExams, useWrittenProgress, useTeacher } from './useTeacher'
 
@@ -26,10 +25,6 @@ export default function TeacherHome() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <div className="mb-5 lg:hidden">
-        <LevelSwitcher />
-      </div>
-
       <p className="text-sm text-ink-2">{L(persona.curriculum)}</p>
       <PageIntro title={t('teacher.home.greeting', { name: persona.name })} body={uni ? t('teacher.home.bodyUni') : t('teacher.home.body')} />
 

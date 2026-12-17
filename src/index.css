@@ -33,6 +33,31 @@
   color-scheme: light;
 }
 
+/* A page with a .print-area prints that part only */
+@media print {
+  body:has(.print-area) * {
+    visibility: hidden;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+    print-color-adjust: exact;
+  }
+
+  .print-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}
+
+/* Long text inside a grid must shrink or wrap, not push the page wider than a phone */
+:where(.grid) > * {
+  min-width: 0;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --canvas: #0d191b;

@@ -2,6 +2,7 @@ import { useLocation } from 'react-router-dom'
 import { subjectLabel } from '../../data/curriculum'
 import { COURSE_QUALIFY_SCORE, PLATFORM_FEE_PERCENT, RATE_AFTER, studentSections, SUBJECT_LABELS } from '../../data/demo/courses'
 import { reviewerPool } from '../../data/demo/reviews'
+import { initialsOf } from '../../data/demo/profiles'
 import { teacherLevels } from '../../data/demo/teacher'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useCourses } from '../../store/CoursesStore'
@@ -9,7 +10,6 @@ import { useCurrentStudent, useDemo } from '../../store/DemoStore'
 import { useTeacher } from '../teacher/useTeacher'
 
 export const CREATOR_ROLES = ['student', 'teacher', 'industry']
-export const INDUSTRY_USER = { id: 'agrosense', name: 'AgroSense Ltd.', initials: 'AS' }
 
 // The portal these pages are mounted under, from the first part of the path (/student/courses → student)
 export function useCourseRole(roleProp) {
@@ -22,9 +22,10 @@ export function useCourseRole(roleProp) {
 export function useCourseUser(role) {
   const { student } = useCurrentStudent()
   const { persona } = useTeacher()
+  const { user } = useDemo()
   if (role === 'student') return { id: student.id, name: student.name, initials: student.initials, role }
   if (role === 'teacher') return { id: persona.id, name: persona.name, initials: persona.initials, role, sections: persona.sections }
-  if (role === 'industry') return { ...INDUSTRY_USER, role }
+  if (role === 'industry') return { id: user.actorId, name: user.name, initials: initialsOf(user.name), role }
   return null
 }
 

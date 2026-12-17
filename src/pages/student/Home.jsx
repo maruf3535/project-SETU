@@ -4,7 +4,6 @@ import { Panel } from '../../components/ui'
 import { FREE_BOOK_POINTS } from '../../data/demo/notes'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useCurrentStudent } from '../../store/DemoStore'
-import LevelSwitcher from './LevelSwitcher'
 import { useMatchedOpportunities } from './useMatchedOpportunities'
 
 export default function StudentHome() {
@@ -22,10 +21,6 @@ export default function StudentHome() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <div className="mb-5 lg:hidden">
-        <LevelSwitcher />
-      </div>
-
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm text-ink-2">{L(config.curriculum)}</p>

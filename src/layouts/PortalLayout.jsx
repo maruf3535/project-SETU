@@ -5,11 +5,11 @@ import Avatar from '../components/Avatar'
 import LanguageToggle from '../components/LanguageToggle'
 import NotificationBell from '../components/NotificationBell'
 import ProfileMenu from '../components/ProfileMenu'
-import RoleSwitcher from '../components/RoleSwitcher'
 import SetuMark from '../components/SetuMark'
 import ThemeToggle from '../components/ThemeToggle'
-import { currentNavItem, portalPath, portals } from '../data/portals'
+import { currentNavItem, LIVE_PAGES, portalPath, portals } from '../data/portals'
 import { useI18n } from '../i18n/I18nProvider'
+import { initialsOf } from '../data/demo/profiles'
 import { useProfile } from '../pages/profile/useProfile'
 import { sidebarExtras, sidebarUsers } from '../pages/registry'
 import { useDemo } from '../store/DemoStore'
@@ -20,7 +20,8 @@ function usePortalUser(role) {
   const i18n = useI18n()
   const demo = useDemo()
   const profile = useProfile(role)
-  const user = sidebarUsers[role]?.({ demo, i18n }) ?? { ...portals[role].user, detail: i18n.t(`users.${role}`) }
+  const account = demo.user
+  const user = sidebarUsers[role]?.({ demo, i18n }) ?? { name: account.name, initials: initialsOf(account.name), detail: account.details.contact ?? account.details.office }
   return profile.edited ? { ...user, name: profile.name, initials: profile.initials, photo: profile.photo } : user
 }
 
@@ -120,6 +121,7 @@ export default function PortalLayout({ role }) {
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const portal = portals[role]
   const current = currentNavItem(role, pathname)
+  const onProfile = pathname === `/${role}/profile`
   const tabs = portal.nav.filter((item) => item.tab)
 
   function toggleSidebar() {
@@ -189,8 +191,13 @@ export default function PortalLayout({ role }) {
               <p className="truncate text-[11px] font-semibold tracking-[0.14em] text-role uppercase">
                 {t(`portalTitles.${role}`)}
               </p>
-              <h1 className="truncate font-display text-xl leading-tight font-semibold">
-                {pathname === `/${role}/profile` ? t('profile.title') : t(`nav.${current.key}`)}
+              <h1 className="flex items-center gap-2 font-display text-xl leading-tight font-semibold">
+                <span className="truncate">{onProfile ? t('profile.title') : t(`nav.${current.key}`)}</span>
+                {!onProfile && !LIVE_PAGES[role].includes(current.key) && (
+                  <span title={t('account.sampleHint')} className="shrink-0 rounded-full bg-surface-2 px-2 py-0.5 font-sans text-[10px] font-semibold text-ink-2">
+                    {t('account.sampleTag')}
+                  </span>
+                )}
               </h1>
             </div>
             <LanguageToggle />
@@ -198,7 +205,6 @@ export default function PortalLayout({ role }) {
               <ThemeToggle />
             </span>
             <NotificationBell role={role} />
-            <RoleSwitcher current={role} />
             <ProfileMenu role={role} />
           </div>
         </header>

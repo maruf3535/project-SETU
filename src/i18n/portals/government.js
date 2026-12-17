@@ -113,12 +113,12 @@ export default {
 
     ids: {
       title: 'ID verification',
-      body: 'Check each document against the AI pre-check, then approve to give the verified badge or reject with a reason.',
+      body: 'Check each document against the registry check, then approve to give the verified badge or reject with a reason.',
       privacy: 'ID documents are visible only on this desk. Students, teachers, publishers and employers never see them.',
       filterLabel: 'Show requests',
       filters: { pending: 'Waiting', done: 'Decided' },
       submitted: 'Submitted {wait} ago',
-      precheck: 'AI pre-check',
+      precheck: 'Pre-check',
       checks: {
         name: 'Name matches',
         institution: 'Institution found in registry',
@@ -310,12 +310,12 @@ export default {
 
     ids: {
       title: 'আইডি যাচাই',
-      body: 'এআই প্রাথমিক যাচাইয়ের সাথে প্রতিটি কাগজ মিলিয়ে দেখুন, তারপর অনুমোদন করে যাচাইকৃত ব্যাজ দিন অথবা কারণসহ বাতিল করুন।',
+      body: 'নিবন্ধনের তথ্যের সাথে প্রতিটি কাগজ মিলিয়ে দেখুন, তারপর অনুমোদন করে যাচাইকৃত ব্যাজ দিন অথবা কারণসহ বাতিল করুন।',
       privacy: 'আইডির কাগজ শুধু এই ডেস্কেই দেখা যায়। শিক্ষার্থী, শিক্ষক, প্রকাশক বা নিয়োগদাতা কেউ কখনো তা দেখতে পান না।',
       filterLabel: 'অনুরোধ দেখান',
       filters: { pending: 'অপেক্ষমাণ', done: 'সিদ্ধান্ত হয়েছে' },
       submitted: '{wait} আগে জমা',
-      precheck: 'এআই প্রাথমিক যাচাই',
+      precheck: 'প্রাথমিক যাচাই',
       checks: {
         name: 'নাম মিলেছে',
         institution: 'প্রতিষ্ঠান নিবন্ধনে পাওয়া গেছে',

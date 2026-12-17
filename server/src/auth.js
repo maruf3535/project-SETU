@@ -1,9 +1,9 @@
-import { createHash, randomBytes } from 'node:crypto'
+import { randomBytes } from 'node:crypto'
 import { ApiError } from './errors.js'
 import { hashPassword, verifyPassword } from './passwords.js'
 import { readDetails, ROLES } from './signup.js'
+import { COOKIE, findSessionUser, hashToken, ownUser } from './users.js'
 
-const COOKIE = 'setu_session'
 const SESSION_DAYS = 30
 
 const email = { type: 'string', format: 'email', maxLength: 254 }
@@ -19,13 +19,7 @@ const loginBody = {
   properties: { email, password: { type: 'string', minLength: 1, maxLength: 200 } },
 }
 
-const hashToken = (token) => createHash('sha256').update(token).digest()
-
-function publicUser(row) {
-  return { id: row.id, email: row.email, role: row.role, status: row.status, name: row.display_name, details: row.details }
-}
-
-export async function authRoutes(app, { pool, secureCookies }) {
+export async function authRoutes(app, { pool, secureCookies, changes }) {
   const cookieOptions = { path: '/', httpOnly: true, sameSite: 'lax', secure: secureCookies }
   // Compared against when the email is unknown, so response time does not reveal who has an account
   const dummyHash = await hashPassword(randomBytes(16).toString('hex'))
@@ -38,19 +32,16 @@ export async function authRoutes(app, { pool, secureCookies }) {
     reply.setCookie(COOKIE, token, { ...cookieOptions, expires })
   }
 
-  async function currentUser(request) {
-    const token = request.cookies[COOKIE]
-    if (!token) return null
-    const [rows] = await pool.execute(
-      `SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id
-       WHERE s.token_hash = ? AND s.expires_at > UTC_TIMESTAMP() AND u.status <> 'suspended'`,
-      [hashToken(token)],
-    )
-    return rows[0] ?? null
-  }
+  // At the venue the whole team shares one internet address, so the tight limit is per address and
+  // account together; the limit per address alone is wide.
+  const loginTries = app.createRateLimit({
+    max: 10,
+    timeWindow: '5 minutes',
+    keyGenerator: (request) => `login:${request.ip}:${request.body.email.toLowerCase()}`,
+  })
 
   // Every new account is `pending`. Nobody becomes verified, or a government reviewer, by signing up.
-  app.post('/register', { schema: { body: registerBody }, config: { rateLimit: { max: 30, timeWindow: '1 hour' } } }, async (request, reply) => {
+  app.post('/register', { schema: { body: registerBody }, config: { rateLimit: { max: 100, timeWindow: '1 hour' } } }, async (request, reply) => {
     const { role } = request.body
     const { details, invalid, displayName } = readDetails(role, request.body.details)
     if (invalid.length) throw new ApiError(400, 'invalid_details', 'Some details are missing or not valid', { fields: invalid })
@@ -69,19 +60,22 @@ export async function authRoutes(app, { pool, secureCookies }) {
       if (error.code === 'ER_DUP_ENTRY') throw new ApiError(409, 'email_taken', 'This email already has an account')
       throw error
     }
+    changes.bump()
     await startSession(reply, userId)
     const [rows] = await pool.execute('SELECT * FROM users WHERE id = ?', [userId])
-    return reply.code(201).send({ user: publicUser(rows[0]) })
+    return reply.code(201).send({ user: ownUser(rows[0]) })
   })
 
-  app.post('/login', { schema: { body: loginBody }, config: { rateLimit: { max: 20, timeWindow: '5 minutes' } } }, async (request, reply) => {
+  app.post('/login', { schema: { body: loginBody }, config: { rateLimit: { max: 200, timeWindow: '5 minutes' } } }, async (request, reply) => {
+    const tries = await loginTries(request)
+    if (tries.isExceeded) throw new ApiError(429, 'too_many_requests', 'Too many tries. Wait a few minutes')
     const [rows] = await pool.execute('SELECT * FROM users WHERE email = ?', [request.body.email.toLowerCase()])
     const user = rows[0]
     const matches = await verifyPassword(request.body.password, user?.password_hash ?? dummyHash)
     if (!user || !matches) throw new ApiError(401, 'wrong_login', 'Wrong email or password')
     if (user.status === 'suspended') throw new ApiError(403, 'suspended', 'This account is suspended')
     await startSession(reply, user.id)
-    return { user: publicUser(user) }
+    return { user: ownUser(user) }
   })
 
   app.post('/logout', async (request, reply) => {
@@ -92,8 +86,8 @@ export async function authRoutes(app, { pool, secureCookies }) {
   })
 
   app.get('/me', async (request) => {
-    const user = await currentUser(request)
+    const user = await findSessionUser(pool, request)
     if (!user) throw new ApiError(401, 'not_signed_in', 'You are not signed in')
-    return { user: publicUser(user) }
+    return { user: ownUser(user) }
   })
 }

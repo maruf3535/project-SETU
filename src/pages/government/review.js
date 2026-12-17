@@ -7,16 +7,20 @@ import { bookSubmittedAt, DEMO_NOW, posterTypes, PRIORITY_HOURS, REVIEWED_TODAY_
 
 export const KIND_ICONS = { challenge: Target, book: BookOpen, note: FileText, exam: ClipboardList, course: MonitorPlay, courseUpdate: MonitorPlay }
 
+// Sample challenges list their deliverables in both languages, posted ones in one
+export const partsOf = (challenge) => (challenge.deliverables.en ?? challenge.deliverables).length
+
 // Date-only stamps (e.g. a challenge posted today) count from the start of office hours
 function parseStamp(stamp) {
   if (!stamp) return null
   return new Date(stamp.length === 10 ? `${stamp}T09:00:00` : stamp)
 }
 
-export function hoursWaiting(stamp) {
+// Sample items wait on the fixed demo clock; records from the database on the real one
+export function hoursWaiting(stamp, now = new Date(DEMO_NOW)) {
   const at = parseStamp(stamp)
   if (!at) return 0
-  return Math.max(0, Math.floor((new Date(DEMO_NOW) - at) / 36e5))
+  return Math.max(0, Math.floor((now - at) / 36e5))
 }
 
 // "Just now" / "5 h" / "3 days"
@@ -45,8 +49,9 @@ export function useReviewQueue() {
         title: c.title,
         source: posterTypes[c.orgId] ?? 'industry',
         by: c.org,
-        size: { key: 'deliverables', n: c.deliverables?.en?.length ?? 0 },
-        stamp: c.postedAt,
+        size: { key: 'deliverables', n: partsOf(c) },
+        stamp: c.sentAt ?? c.postedAt,
+        now: new Date(),
         record: c,
       })),
     ...books
@@ -83,7 +88,8 @@ export function useReviewQueue() {
         source: n.authorRole === 'teacher' || n.role === 'teacher' ? 'teacher' : 'studentNote',
         by: n.author,
         size: { key: 'pages', n: n.pages },
-        stamp: n.createdAt,
+        stamp: n.sentAt ?? n.createdAt,
+        now: new Date(),
         record: n,
       })),
     // New video courses and edits of live courses; they open on the Courses review page
@@ -98,7 +104,7 @@ export function useReviewQueue() {
       href: `/government/courses/${c.id}`,
     })),
   ].map((item) => {
-    const hours = hoursWaiting(item.stamp)
+    const hours = hoursWaiting(item.stamp, item.now)
     return { ...item, hours, priority: hours >= PRIORITY_HOURS, tab: item.kind === 'note' ? 'notes' : 'content' }
   })
 

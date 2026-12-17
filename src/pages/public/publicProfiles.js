@@ -11,6 +11,9 @@ export const slugify = (name) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 
+// Names can repeat or be in Bangla, so a real account's address also carries its number: arif-hossain-12
+export const slugFor = (id, name) => (/^u-\d+$/.test(id ?? '') ? [slugify(name), id.slice(2)].filter(Boolean).join('-') : slugify(name))
+
 const ROLE_CODE = { student: 'ST', teacher: 'TC', publisher: 'PB', industry: 'IN', government: 'GV' }
 const reviewTeam = { en: 'Dhaka Division Review Team', bn: 'ঢাকা বিভাগ পর্যালোচনা টিম' }
 const divisionTeam = (division) => ({
@@ -31,7 +34,7 @@ export function defaultPrivacy(role) {
   return { public: true, contact: !person, rating: true, earnings: role !== 'student' }
 }
 
-export const slugForProfile = (profileId, name) => (profileId === 'gov-dhaka' ? 'dhaka-review-team' : slugify(name))
+export const slugForProfile = (profileId, name) => (profileId === 'gov-dhaka' ? 'dhaka-review-team' : slugFor(profileId, name))
 
 // Every public record, merged with any saved profile edits
 export function publicDirectory(demo) {
@@ -57,7 +60,7 @@ export function publicDirectory(demo) {
     return {
       ...base,
       id: s.id,
-      slug: slugify(s.name),
+      slug: slugFor(s.id, s.name),
       name: s.name,
       initials: s.initials,
       setuId: setuId('student', s.id),
@@ -101,8 +104,8 @@ export function publicDirectory(demo) {
     headline: { en: 'Verified publisher', bn: 'যাচাইকৃত প্রকাশক' },
     publisher: { books: demo.books.filter((b) => b.publisherId === 'brightpage' && b.status === 'live') },
   }))
-  const industry = orgRecord('agrosense', 'industry', () => {
-    const posted = demo.challenges.filter((c) => c.orgId === 'agrosense')
+  const companyDetails = (id) => {
+    const posted = demo.challenges.filter((c) => c.orgId === id)
     return {
       headline: { en: 'Verified organisation', bn: 'যাচাইকৃত প্রতিষ্ঠান' },
       industry: {
@@ -111,6 +114,22 @@ export function publicDirectory(demo) {
         solvers: new Set(posted.filter((c) => c.solver).map((c) => c.solver)).size,
       },
     }
+  }
+  const industry = orgRecord('agrosense', 'industry', () => companyDetails('agrosense'))
+
+  // Teachers and organisations that signed up themselves
+  const accountRecords = (demo.people ?? []).map((p) => {
+    const common = { ...withEdits(p.id, { role: p.role }), id: p.id, slug: slugFor(p.id, p.name), name: p.name, initials: initialsOf(p.name), setuId: setuId(p.role, p.id) }
+    if (p.role === 'teacher') {
+      return {
+        ...common,
+        headline: { en: `${p.subject} teacher`, bn: `${p.subject} শিক্ষক` },
+        org: p.institution,
+        teacher: { persona: { subjects: [{ id: 'own', label: p.subject }] }, topics: [], mentored: [], projects: [] },
+      }
+    }
+    if (p.role === 'publisher') return { ...common, headline: { en: 'Verified publisher', bn: 'যাচাইকৃত প্রকাশক' }, publisher: { books: [] } }
+    return { ...common, ...companyDetails(p.id) }
   })
   const government = orgRecord('gov-dhaka', 'government', (record) => ({
     name: record.fields.office,
@@ -119,7 +138,7 @@ export function publicDirectory(demo) {
     government: { lead: record.fields.name, reviewed: 8430 + (demo.portalState?.['government.reviewed'] ?? 0) },
   }))
 
-  return [...studentRecords, ...teacherRecords, publisher, industry, { ...government, slug: 'dhaka-review-team' }]
+  return [...studentRecords, ...teacherRecords, ...accountRecords, publisher, industry, { ...government, slug: 'dhaka-review-team' }]
 }
 
 export function publicPathFor(record) {
