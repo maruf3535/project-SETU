@@ -609,7 +609,9 @@ export default {
     },
     opps: {
       body: 'Matched to your verified skills. Anyone with the skills can apply, from school to university.',
-      tabs: { forYou: 'For you', challenge: 'Paid challenges', parttime: 'Part-time', research: 'Research', govt: 'Govt projects' },
+      filterSource: 'Filter by who offers the work',
+      filterKind: 'Filter by type of work',
+      tabs: { forYou: 'For you', all: 'All', industry: 'Industry', government: 'Government', research: 'Research (professors & teachers)' },
       kinds: { challenge: 'Paid challenge', parttime: 'Part-time', research: 'Research', govt: 'Govt project' },
       invited: 'Invited',
       applied: 'Applied',

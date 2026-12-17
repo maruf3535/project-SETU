@@ -9,7 +9,9 @@ import { useI18n } from '../../i18n/I18nProvider'
 import { useCurrentStudent, useDemo } from '../../store/DemoStore'
 import { useMatchedOpportunities } from './useMatchedOpportunities'
 
-const TABS = ['forYou', 'challenge', 'parttime', 'research', 'govt']
+// Filters by who offers the work. A source with more than one kind of work gets a second row.
+const SOURCES = { industry: ['challenge', 'parttime'], government: ['govt'], research: ['research'] }
+const TABS = ['forYou', 'all', ...Object.keys(SOURCES)]
 const kindIcons = { challenge: Target, parttime: Briefcase, research: FlaskConical, govt: Landmark }
 
 function PayLabel({ item }) {
@@ -120,33 +122,56 @@ function ActiveWork() {
   )
 }
 
+function FilterRow({ label, options, value, onChange }) {
+  return (
+    <div role="group" aria-label={label} className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1">
+      {options.map((option) => (
+        <button
+          key={option.key}
+          type="button"
+          aria-pressed={value === option.key}
+          onClick={() => onChange(option.key)}
+          className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium ${value === option.key ? 'border-brand bg-brand text-brand-ink' : 'border-line bg-surface text-ink-2 hover:text-ink'}`}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 export default function Opportunities() {
   const { t, L, num } = useI18n()
   const [tab, setTab] = useState('forYou')
+  const [kind, setKind] = useState('all')
   const all = useMatchedOpportunities().filter((item) => item.kind !== 'challenge' || item.challenge.status === 'open')
   const matched = all.filter((item) => item.match >= 50 || item.invited)
   // A new student has no skills to match yet, and should still find work
   const noMatch = tab === 'forYou' && !matched.length
-  const shown = tab === 'forYou' ? (noMatch ? all : matched) : all.filter((item) => item.kind === tab)
+  const kinds = SOURCES[tab] ?? []
+  const forYou = noMatch ? all : matched
+  const inTab = tab === 'forYou' ? forYou : tab === 'all' ? all : all.filter((item) => kinds.includes(item.kind))
+  const shown = kind === 'all' ? inTab : inTab.filter((item) => item.kind === kind)
+
+  function chooseTab(next) {
+    setTab(next)
+    setKind('all')
+  }
 
   return (
     <div className="mx-auto max-w-5xl">
       <PageIntro title={t('nav.opportunities')} body={t('student.opps.body')} />
       <ActiveWork />
 
-      <div className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1">
-        {TABS.map((key) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={tab === key}
-            onClick={() => setTab(key)}
-            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium ${tab === key ? 'border-brand bg-brand text-brand-ink' : 'border-line bg-surface text-ink-2 hover:text-ink'}`}
-          >
-            {t(`student.opps.tabs.${key}`)}
-          </button>
-        ))}
-      </div>
+      <FilterRow label={t('student.opps.filterSource')} options={TABS.map((key) => ({ key, label: t(`student.opps.tabs.${key}`) }))} value={tab} onChange={chooseTab} />
+      {kinds.length > 1 && (
+        <FilterRow
+          label={t('student.opps.filterKind')}
+          options={['all', ...kinds].map((key) => ({ key, label: t(key === 'all' ? 'student.opps.tabs.all' : `student.opps.kinds.${key}`) }))}
+          value={kind}
+          onChange={setKind}
+        />
+      )}
 
       {noMatch && <p className="mb-4 rounded-xl bg-surface-2 px-4 py-3 text-sm">{t('account.work.noMatch')}</p>}
       {shown.length ? (
