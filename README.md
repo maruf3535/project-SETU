@@ -159,10 +159,13 @@ src/
 
 ## Deployment
 
-The demo is deployed to two places:
+The demo is deployed to three places:
 
+- **Hostnin server**, at https://setu.marufrafsan.xyz/
 - **Vercel**, served from the root path (`/`).
 - **GitHub Pages**, at https://maruf3535.github.io/project-SETU/
+
+Every push to `maruf` deploys to the Hostnin server through `.github/workflows/deploy-hostnin.yml`. It needs one repository secret, `SETU_DEPLOY_KEY`.
 
 GitHub Pages deployment runs through the workflow in `.github/workflows/deploy.yml`. It builds with `DEPLOY_TARGET=gh-pages`, which sets the base path to `/project-SETU/`.
 

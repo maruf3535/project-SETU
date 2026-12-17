@@ -1,0 +1,49 @@
+name: Deploy to Hostnin
+
+on:
+  push:
+    branches: [maruf]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostnin
+  cancel-in-progress: false
+
+env:
+  SITE_HOST: setu.marufrafsan.xyz
+  # Public host key of the server, so the upload only goes to the real one
+  SITE_HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG4QEsX+TYEcc8N6eGNXcyPD9syz0kvihLZTN0RV3hHS
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      # The key can only run /usr/local/bin/setu-deploy on the server,
+      # which unpacks the upload and switches the live site to it
+      - name: Upload and go live
+        env:
+          SETU_DEPLOY_KEY: ${{ secrets.SETU_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$SETU_DEPLOY_KEY" > ~/.ssh/setu)
+          echo "$SITE_HOST $SITE_HOST_KEY" > ~/.ssh/known_hosts
+          tar -czf - -C dist . | ssh -T -i ~/.ssh/setu -o IdentitiesOnly=yes -o BatchMode=yes "setu@$SITE_HOST"
+
+      - name: Check the live site
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-all-errors "https://$SITE_HOST/" -o live.html
+          cmp live.html dist/index.html
