@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import { ApiError } from './errors.js'
 import { ownFile } from './files.js'
+import { msg } from './messages.js'
 import { inTransaction } from './transaction.js'
 import { actorOf, requireUser } from './users.js'
 
@@ -67,20 +68,26 @@ export async function canReadWork(pool, file, user) {
   return Boolean(row)
 }
 
-export async function challengeRoutes(app, { pool, changes }) {
+export async function challengeRoutes(app, { pool, changes, push = { later: () => {} } }) {
   // One step of a challenge's life: locks it, checks who is asking and that it is in the right status, then changes it
-  function step(path, { role, body, from, mine }, change) {
+  // `tell` names who hears about the step, once it is saved
+  function step(path, { role, body, from, mine, tell }, change) {
     app.post(`/challenges/:id/${path}`, body ? { schema: { body } } : {}, async (request, reply) => {
       const user = await requireUser(pool, request, { roles: [role] })
       const me = actorOf(user)
-      await inTransaction(pool, async (db) => {
+      const done = await inTransaction(pool, async (db) => {
         const [[challenge]] = await db.execute('SELECT * FROM challenges WHERE id = ? FOR UPDATE', [request.params.id])
         if (!challenge || (mine === 'org' && challenge.org_id !== me)) throw new ApiError(404, 'not_found', 'Not found')
         if (mine === 'solver' && challenge.solver_id !== me) throw new ApiError(403, 'wrong_role', 'Someone else is working on this')
         if (challenge.status !== from) throw new ApiError(409, 'wrong_status', `This challenge is ${challenge.status}, not ${from}`)
         await change(db, { challenge, me, user, body: request.body })
+        return { challenge, me, user, body: request.body }
       })
       changes.bump()
+      if (tell) {
+        const { to, message, url } = tell(done)
+        push.later({ ...to, except: user.id }, { ...message, url, tag: `${done.challenge.id}-${path}` })
+      }
       return reply.code(204).send()
     })
   }
@@ -99,24 +106,28 @@ export async function challengeRoutes(app, { pool, changes }) {
     const content = { title: title.trim(), summary: summary.trim(), deliverables, skills, deadline, formats, mentor: mentor || null, postedAt: today(), sentAt: new Date().toISOString() }
     await pool.execute('INSERT INTO challenges (id, org_id, org, content, reward) VALUES (?, ?, ?, ?, ?)', [id, actorOf(user), user.display_name, JSON.stringify(content), reward])
     changes.bump()
+    push.later({ role: 'government' }, { ...msg.challengeSent(user.display_name, title.trim()), url: `/government/review/challenge/${id}`, tag: id })
     return reply.code(201).send({ id })
   })
 
-  step('approve', { role: 'government', from: 'review' }, (db, { challenge }) => db.execute("UPDATE challenges SET status = 'open' WHERE id = ?", [challenge.id]))
-  step('return', { role: 'government', from: 'review', body: noteBody }, (db, { challenge, body }) =>
+  const company = (c) => `/industry/challenges/${c.id}`
+  const student = (c) => `/student/opportunities/${c.id}`
+  const org = (c) => ({ actors: [c.org_id] })
+  step('approve', { role: 'government', from: 'review', tell: ({ challenge: c }) => ({ to: org(c), message: msg.challengeLive(c.content.title), url: company(c) }) }, (db, { challenge }) => db.execute("UPDATE challenges SET status = 'open' WHERE id = ?", [challenge.id]))
+  step('return', { role: 'government', from: 'review', body: noteBody, tell: ({ challenge: c, body }) => ({ to: org(c), message: msg.challengeReturned(body.note.trim()), url: company(c) }) }, (db, { challenge, body }) =>
     db.execute("UPDATE challenges SET status = 'returned', review_note = ? WHERE id = ?", [body.note.trim(), challenge.id]),
   )
-  step('apply', { role: 'student', from: 'open' }, (db, { challenge, me }) => link(db, challenge, me, 'applied'))
-  step('invite', { role: 'industry', mine: 'org', from: 'open', body: studentBody }, async (db, { challenge, body }) => {
+  step('apply', { role: 'student', from: 'open', tell: ({ challenge: c, user }) => ({ to: org(c), message: msg.applied(user.display_name, c.content.title), url: company(c) }) }, (db, { challenge, me }) => link(db, challenge, me, 'applied'))
+  step('invite', { role: 'industry', mine: 'org', from: 'open', body: studentBody, tell: ({ challenge: c, body }) => ({ to: { actors: [body.studentId] }, message: msg.invited(c.org, c.content.title), url: student(c) }) }, async (db, { challenge, body }) => {
     await mustExist(db, body.studentId)
     await link(db, challenge, body.studentId, 'invited')
   })
-  step('assign', { role: 'industry', mine: 'org', from: 'open', body: studentBody }, async (db, { challenge, body }) => {
+  step('assign', { role: 'industry', mine: 'org', from: 'open', body: studentBody, tell: ({ challenge: c, body }) => ({ to: { actors: [body.studentId] }, message: msg.assigned(c.org, c.content.title), url: student(c) }) }, async (db, { challenge, body }) => {
     const [[applied]] = await db.execute("SELECT 1 FROM challenge_students WHERE challenge_id = ? AND student_id = ? AND kind = 'applied'", [challenge.id, body.studentId])
     if (!applied) throw new ApiError(409, 'not_applied', 'This student has not applied')
     await db.execute("UPDATE challenges SET status = 'in_progress', solver_id = ?, revision_note = NULL WHERE id = ?", [body.studentId, challenge.id])
   })
-  step('submit', { role: 'student', mine: 'solver', from: 'in_progress', body: submitBody }, async (db, { challenge, user, body }) => {
+  step('submit', { role: 'student', mine: 'solver', from: 'in_progress', body: submitBody, tell: ({ challenge: c, user }) => ({ to: org(c), message: msg.submitted(user.display_name, c.content.title), url: company(c) }) }, async (db, { challenge, user, body }) => {
     const files = []
     for (const id of body.fileIds) {
       const file = await ownFile(db, user.id, id, 'work')
@@ -124,12 +135,12 @@ export async function challengeRoutes(app, { pool, changes }) {
     }
     await db.execute("UPDATE challenges SET status = 'submitted', submission = ?, revision_note = NULL WHERE id = ?", [JSON.stringify({ note: body.note.trim(), files, at: today() }), challenge.id])
   })
-  step('revise', { role: 'industry', mine: 'org', from: 'submitted', body: noteBody }, (db, { challenge, body }) =>
+  step('revise', { role: 'industry', mine: 'org', from: 'submitted', body: noteBody, tell: ({ challenge: c, body }) => ({ to: { actors: [c.solver_id] }, message: msg.revise(body.note.trim()), url: student(c) }) }, (db, { challenge, body }) =>
     db.execute("UPDATE challenges SET status = 'in_progress', revision_note = ? WHERE id = ?", [body.note.trim(), challenge.id]),
   )
   // Pays the solver from escrow (demo money) and turns the work into portfolio evidence. The amount is
   // the challenge's own reward, never a number from the browser, and the status check makes it happen once.
-  step('accept', { role: 'industry', mine: 'org', from: 'submitted', body: acceptBody }, async (db, { challenge, body }) => {
+  step('accept', { role: 'industry', mine: 'org', from: 'submitted', body: acceptBody, tell: ({ challenge: c }) => ({ to: { actors: [c.solver_id] }, message: msg.paid(c.reward, c.content.title), url: '/student/portfolio' }) }, async (db, { challenge, body }) => {
     const student = await mustExist(db, challenge.solver_id)
     const { title, skills: used } = challenge.content
     const evidence = [{ title, kind: 'challenge', by: { en: `Paid challenge · ${challenge.org}`, bn: `পেইড চ্যালেঞ্জ · ${challenge.org}` } }, ...student.evidence]

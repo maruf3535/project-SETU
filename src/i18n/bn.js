@@ -9,6 +9,7 @@ export default {
     publisher: 'প্রকাশক',
     industry: 'ইন্ডাস্ট্রি',
     government: 'সরকারি পর্যালোচনা',
+    owner: 'সেতু মালিক',
   },
   portalTitles: {
     student: 'শিক্ষার্থী পোর্টাল',
@@ -16,6 +17,7 @@ export default {
     publisher: 'প্রকাশক পোর্টাল',
     industry: 'ইন্ডাস্ট্রি পোর্টাল',
     government: 'পর্যালোচনা ডেস্ক',
+    owner: 'সেতু নিয়ন্ত্রণ',
   },
   nav: {
     home: 'হোম',
@@ -42,6 +44,8 @@ export default {
     queue: 'পর্যালোচনার তালিকা',
     ids: 'পরিচয় যাচাই',
     insights: 'বিশ্লেষণ',
+    control: 'নিয়ন্ত্রণ',
+    users: 'অ্যাকাউন্ট',
     demoKit: 'ডেমো কিট',
     reviewCopies: 'রিভিউ কপি',
     reviewers: 'রিভিউয়ার',
@@ -70,6 +74,8 @@ export default {
     queue: 'তালিকা',
     ids: 'পরিচয়',
     insights: 'বিশ্লেষণ',
+    control: 'নিয়ন্ত্রণ',
+    users: 'অ্যাকাউন্ট',
     demoKit: 'ডেমো কিট',
     reviewCopies: 'রিভিউ',
     reviewers: 'রিভিউয়ার',

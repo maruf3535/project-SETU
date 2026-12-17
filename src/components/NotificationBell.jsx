@@ -5,6 +5,7 @@ import { useI18n } from '../i18n/I18nProvider'
 import { useCourses } from '../store/CoursesStore'
 import { useDemo } from '../store/DemoStore'
 import { useRecommendations } from '../pages/courses/courseUtils'
+import PushSwitch from './PushSwitch'
 import { useDismiss } from './useDismiss'
 
 // Builds the signed-in role's notifications from the shared demo data, newest decisions first
@@ -157,6 +158,7 @@ export default function NotificationBell({ role }) {
                 <CircleCheck className="size-4 text-ok" /> {t('notify.empty')}
               </p>
             )}
+            <PushSwitch />
           </div>
         </>
       )}

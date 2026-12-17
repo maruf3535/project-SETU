@@ -31,6 +31,7 @@ function Sidebar({ role, onNavigate, collapsed = false }) {
   const portal = portals[role]
   const user = usePortalUser(role)
   const SidebarExtra = sidebarExtras[role]
+  const userPath = portal.noProfile ? `/${role}` : `/${role}/profile`
 
   return (
     <>
@@ -40,12 +41,12 @@ function Sidebar({ role, onNavigate, collapsed = false }) {
       </Link>
 
       {collapsed ? (
-        <Link to={`/${role}/profile`} onClick={onNavigate} className="flex justify-center" title={`${user.name} · ${user.detail}`}>
+        <Link to={userPath} onClick={onNavigate} className="flex justify-center" title={`${user.name} · ${user.detail}`}>
           <Avatar initials={user.initials} photo={user.photo} />
         </Link>
       ) : (
         <>
-          <Link to={`/${role}/profile`} onClick={onNavigate} className="mx-3 flex items-center gap-3 rounded-2xl bg-brand-ink/[0.07] p-3 transition-colors hover:bg-brand-ink/[0.11]">
+          <Link to={userPath} onClick={onNavigate} className="mx-3 flex items-center gap-3 rounded-2xl bg-brand-ink/[0.07] p-3 transition-colors hover:bg-brand-ink/[0.11]">
             <Avatar initials={user.initials} photo={user.photo} />
             <div className="min-w-0">
               <p className="flex items-center gap-1 truncate text-sm font-semibold">

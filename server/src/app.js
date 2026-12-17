@@ -7,13 +7,15 @@ import { createChanges } from './changes.js'
 import { demoRoutes } from './demo.js'
 import { ApiError } from './errors.js'
 import { fileRoutes } from './files.js'
+import { ownerRoutes } from './owner.js'
 import { profileRoutes } from './profile.js'
+import { createPush } from './push.js'
 import { stateRoutes } from './state.js'
 import { canReadNote, noteRoutes } from './notes.js'
 import { createStudent, studentRoutes } from './students.js'
 import { verificationRoutes } from './verifications.js'
 
-export async function buildApp({ pool, origin, logger = false }) {
+export async function buildApp({ pool, origin, storage, logger = false, push: pushOptions = {} }) {
   const app = Fastify({
     logger,
     // nginx on the same machine sends the visitor's real address
@@ -53,6 +55,9 @@ export async function buildApp({ pool, origin, logger = false }) {
     return { ok: true }
   })
   const changes = createChanges()
+  const push = createPush({ pool, log: app.log, ...pushOptions })
+  app.decorate('push', push)
+  await app.register(push.routes, { prefix: '/api' })
   await app.register(authRoutes, { prefix: '/api/auth', pool, changes, secureCookies: origin.startsWith('https:') })
   await app.register(profileRoutes, { prefix: '/api', pool, changes })
   // Besides its owner, a file opens only for the people who need it
@@ -61,12 +66,13 @@ export async function buildApp({ pool, origin, logger = false }) {
     note: (file, user) => canReadNote(pool, file, user),
     work: (file, user) => canReadWork(pool, file, user),
   }
-  await app.register(fileRoutes, { prefix: '/api', pool, readers })
-  await app.register(verificationRoutes, { prefix: '/api', pool, changes, onApproved: createStudent })
+  await app.register(fileRoutes, { prefix: '/api', pool, storage, readers })
+  await app.register(verificationRoutes, { prefix: '/api', pool, changes, push, onApproved: createStudent })
   await app.register(studentRoutes, { prefix: '/api', pool, changes })
-  await app.register(challengeRoutes, { prefix: '/api', pool, changes })
-  await app.register(noteRoutes, { prefix: '/api', pool, changes })
-  await app.register(demoRoutes, { prefix: '/api', pool, changes })
+  await app.register(challengeRoutes, { prefix: '/api', pool, changes, push })
+  await app.register(noteRoutes, { prefix: '/api', pool, changes, push })
+  await app.register(ownerRoutes, { prefix: '/api', pool, changes })
+  await app.register(demoRoutes, { prefix: '/api', pool, changes, storage })
   await app.register(stateRoutes, { prefix: '/api', pool, changes })
   return app
 }

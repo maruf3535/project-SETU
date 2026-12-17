@@ -174,7 +174,9 @@ Every push to `maruf` deploys to the Hostnin server through `.github/workflows/d
 The API lives in `server/` (Node 24, Fastify, MySQL). Open pages ask `GET /api/state` every few seconds, so a decision on one device shows on the others. For local work, run the API on port 3200 (or set `API_PORT`) next to `npm run dev`.
 
 - `npm run accounts -- create-team` in `server/` creates the team accounts and prints their passwords once. `reset-password <email>` sets a new one.
-- The review desk has a **Demo kit** page for team accounts: printable sample ID cards, a sign-up QR code and a reset. **The reset deletes every account that is not a team account.**
+- The project team has its own **owner** accounts (`npm run accounts -- create-owners`). Their control page has the passcode popup switch, live counts, the list of accounts (suspend, new password) and the **Demo kit**: printable sample ID cards, a sign-up QR code and a reset. **The reset deletes every account that is not a team account.**
+- Uploaded files are kept in the folder named by `FILES_DIR`, outside the releases. They open only through the API, which checks who is asking.
+- Push notifications need `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` in the server's settings (`npx web-push generate-vapid-keys`). Without them the site works the same, with no notifications.
 - `server/seed/records.json` holds the sample records. `npm run seed:build` makes it again from `src/data/demo/`.
 
 - Database changes go in a new numbered file in `server/migrations/`. Each file runs once, during the deploy.

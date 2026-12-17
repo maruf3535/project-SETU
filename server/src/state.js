@@ -1,6 +1,7 @@
 import { listChallenges } from './challenges.js'
 import { currentRun } from './demo.js'
 import { listNotes } from './notes.js'
+import { controlState, readSettings } from './owner.js'
 import { listProfiles, listStudents } from './students.js'
 import { actorOf, findSessionUser, ownUser } from './users.js'
 import { idRequests, latestVerification } from './verifications.js'
@@ -14,7 +15,7 @@ export async function stateRoutes(app, { pool, changes }) {
     // The account is part of the mark, so a page never keeps data of an account that signed out
     const mark = `${rev}:${user?.id ?? 0}`
     if (request.query.rev === mark) return { unchanged: true }
-    const state = { rev: mark, run: await currentRun(pool), me: user && { ...ownUser(user), verification: await latestVerification(pool, user.id) } }
+    const state = { rev: mark, run: await currentRun(pool), settings: await readSettings(pool), me: user && { ...ownUser(user), verification: await latestVerification(pool, user.id) } }
     // Visitors and unverified accounts get what the public profile pages show
     const viewer = user?.status === 'verified' ? user : null
     const { profiles, people, hidden } = await listProfiles(pool)
@@ -27,6 +28,7 @@ export async function stateRoutes(app, { pool, changes }) {
     Object.assign(state, await listNotes(pool, viewer))
     if (user.role === 'student') state.points = { [actorOf(user)]: points[actorOf(user)] ?? 0 }
     if (user.role === 'government') state.idRequests = await idRequests(pool)
+    if (user.role === 'owner') state.control = await controlState(pool)
     return state
   })
 }

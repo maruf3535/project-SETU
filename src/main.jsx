@@ -5,6 +5,7 @@ import App from './App.jsx'
 import { cleanUrls, openOldLink } from './appUrl'
 import ScrollTopButton from './components/ScrollTopButton'
 import { PasscodeProvider } from './components/Passcode'
+import PushSync from './components/PushSync'
 import { ToastProvider } from './components/Toast'
 import UnderDevelopmentBanner from './components/UnderDevelopmentBanner'
 import { I18nProvider } from './i18n/I18nProvider'
@@ -28,6 +29,7 @@ createRoot(document.getElementById('root')).render(
                 <CoursesStoreProvider>
                   <PasscodeProvider>
                     <UnderDevelopmentBanner />
+                    <PushSync />
                     <App />
                     <ScrollTopButton />
                   </PasscodeProvider>

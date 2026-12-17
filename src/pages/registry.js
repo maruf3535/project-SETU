@@ -6,11 +6,12 @@ import PostChallenge from './industry/PostChallenge'
 import Projects from './industry/Projects'
 import Talent from './industry/Talent'
 import { CourseDetail, CoursePlayer, CreateCourse, IndustryCourses } from './courses'
+import * as owner from './owner/index.jsx'
 import * as publisher from './publisher/index.jsx'
 import * as student from './student/index.jsx'
 import * as teacher from './teacher/index.jsx'
 
-const portalModules = { student, teacher, government, publisher }
+const portalModules = { student, teacher, government, publisher, owner }
 
 // Built portal pages, keyed by `${role}:${nav key}`. Anything missing falls back to the placeholder.
 export const pages = {

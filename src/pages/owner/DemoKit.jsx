@@ -9,6 +9,7 @@ import { buttonStyles, Dialog, inputStyles, PageIntro, Panel } from '../../compo
 import { signupFields } from '../../data/onboarding'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useDemo } from '../../store/DemoStore'
+import { useSession } from '../../store/Session'
 
 // What the QR code on a card opens: the sign-up form with the card's details filled in
 function cardUrl(card) {
@@ -92,23 +93,20 @@ function ResetDialog({ onClose }) {
 
 export default function DemoKit() {
   const { t } = useI18n()
-  const { user, idRequests, explain } = useDemo()
+  const { explain } = useDemo()
+  const { shared } = useSession()
   const [cards, setCards] = useState(null)
   const [resetting, setResetting] = useState(false)
-  const allowed = user.isTeam
-  const decided = idRequests.filter((r) => r.status === 'approved').length
+  // Which cards are used changes with every approval and reset
+  const mark = `${shared.run}:${shared.control?.counts.idsApproved}`
 
   useEffect(() => {
-    if (!allowed) return undefined
     let live = true
     api('GET', 'demo/cards').then((answer) => live && setCards(answer.cards), (error) => live && explain(error))
     return () => {
       live = false
     }
-    // Which cards are used changes with every approval
-  }, [allowed, decided, explain])
-
-  if (!allowed) return <p className="mx-auto max-w-5xl text-ink-2">{t('account.kit.teamOnly')}</p>
+  }, [mark, explain])
 
   return (
     <div className="mx-auto max-w-5xl">

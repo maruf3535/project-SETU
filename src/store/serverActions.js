@@ -14,7 +14,10 @@ export const serverActions = {
   // Government decision on a real ID: approve, or reject with a reason
   decideId: { slice: 'idRequests', request: (a) => ['POST', `verifications/${a.id}/decide`, { approve: a.approve, reason: a.reason }] },
   // Clears everything people did in the demo
-  resetDemo: { slice: 'idRequests', request: (a) => ['POST', 'demo/reset', { confirm: a.confirm }] },
+  resetDemo: { slice: 'control', request: (a) => ['POST', 'demo/reset', { confirm: a.confirm }] },
+  // Owner only: the passcode popup for everyone, and letting an account in or out
+  setPasscode: { slice: 'control', request: (a) => ['POST', 'owner/settings', { passcode: a.on }] },
+  suspendUser: { slice: 'control', request: (a) => ['POST', `owner/users/${id(a.id)}/suspend`, { suspended: a.suspended }] },
   post: { slice: 'challenges', request: ({ challenge }) => ['POST', 'challenges', challenge] },
   approve: { slice: 'challenges', request: (a) => ['POST', `challenges/${id(a.id)}/approve`] },
   returnChallenge: { slice: 'challenges', request: (a) => ['POST', `challenges/${id(a.id)}/return`, { note: a.note }] },

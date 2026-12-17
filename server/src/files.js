@@ -24,7 +24,7 @@ export async function ownFile(db, userId, fileId, purpose) {
 }
 
 // Who may open a file, per purpose. `readers` gets (pool, file, user) and answers true or false.
-export async function fileRoutes(app, { pool, readers }) {
+export async function fileRoutes(app, { pool, storage, readers }) {
   app.addContentTypeParser('application/octet-stream', { parseAs: 'buffer', bodyLimit: MAX_FILE }, (request, body, done) => done(null, body))
 
   app.post('/files/:purpose', { bodyLimit: MAX_FILE, config: { rateLimit: { max: 300, timeWindow: '1 hour' } } }, async (request, reply) => {
@@ -40,7 +40,13 @@ export async function fileRoutes(app, { pool, readers }) {
     if (n >= FILES_PER_ACCOUNT) throw new ApiError(409, 'too_many_files', 'This account has uploaded too many files')
     const id = randomBytes(16).toString('base64url')
     const name = String(request.query.name ?? 'file').replace(/[\p{Cc}/\\]/gu, '').slice(0, 200) || 'file'
-    await pool.execute('INSERT INTO files (id, owner_id, purpose, name, mime, size, data) VALUES (?, ?, ?, ?, ?, ?, ?)', [id, user.id, purpose, name, mime, data.length, data])
+    await storage.save(id, data)
+    try {
+      await pool.execute('INSERT INTO files (id, owner_id, purpose, name, mime, size) VALUES (?, ?, ?, ?, ?, ?)', [id, user.id, purpose, name, mime, data.length])
+    } catch (error) {
+      await storage.remove([id])
+      throw error
+    }
     return reply.code(201).send({ id, name, mime, size: data.length })
   })
 
@@ -50,11 +56,14 @@ export async function fileRoutes(app, { pool, readers }) {
     // Someone who may not see a file is not told that it exists
     const allowed = file && (file.owner_id === user.id || (user.status === 'verified' && (await readers[file.purpose]?.(file, { ...user, actorId: actorOf(user) }))))
     if (!allowed) throw new ApiError(404, 'not_found', 'Not found')
+    const content = file.data ?? (await storage.read(file.id))
+    if (!content) throw new ApiError(404, 'not_found', 'Not found')
     return reply
       .header('content-type', file.mime)
+      .header('content-length', file.size)
       .header('content-disposition', `inline; filename*=UTF-8''${encodeURIComponent(file.name).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16)}`)}`)
       .header('x-content-type-options', 'nosniff')
       .header('content-security-policy', "default-src 'none'; style-src 'unsafe-inline'; sandbox")
-      .send(file.data)
+      .send(content)
   })
 }

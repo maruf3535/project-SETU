@@ -1,4 +1,5 @@
 import { ApiError } from './errors.js'
+import { msg } from './messages.js'
 import { ownFile } from './files.js'
 import { compare, normalNumber } from './registry.js'
 import { inTransaction } from './transaction.js'
@@ -53,7 +54,7 @@ export async function idRequests(pool) {
 }
 
 // `onApproved(db, user)` runs in the same transaction, for records that start with the approval
-export async function verificationRoutes(app, { pool, changes, onApproved = async () => {} }) {
+export async function verificationRoutes(app, { pool, changes, push = { later: () => {} }, onApproved = async () => {} }) {
   app.post('/verifications', { schema: { body: submitBody } }, async (request, reply) => {
     const user = await requireUser(pool, request, { pending: true })
     if (user.status === 'verified') throw new ApiError(409, 'already_decided', 'This account is already verified')
@@ -67,6 +68,7 @@ export async function verificationRoutes(app, { pool, changes, onApproved = asyn
       await db.execute("UPDATE users SET status = 'pending' WHERE id = ?", [user.id])
     })
     changes.bump()
+    push.later({ role: 'government' }, { ...msg.idSent(user.display_name), url: '/government/ids', tag: `id-${user.id}` })
     return reply.code(201).send({ ok: true })
   })
 
@@ -75,7 +77,7 @@ export async function verificationRoutes(app, { pool, changes, onApproved = asyn
     const { approve } = request.body
     const reason = request.body.reason?.trim() || null
     if (!approve && !reason) throw new ApiError(400, 'reason_needed', 'Say why the ID is rejected')
-    await inTransaction(pool, async (db) => {
+    const decided = await inTransaction(pool, async (db) => {
       const [[row]] = await db.execute('SELECT * FROM verifications WHERE id = ? FOR UPDATE', [request.params.id])
       if (!row) throw new ApiError(404, 'not_found', 'Not found')
       if (row.status !== 'pending') throw new ApiError(409, 'already_decided', 'Someone has already decided this')
@@ -93,8 +95,10 @@ export async function verificationRoutes(app, { pool, changes, onApproved = asyn
       } else {
         await db.execute("UPDATE users SET status = 'rejected' WHERE id = ?", [row.user_id])
       }
+      return row
     })
     changes.bump()
+    push.later({ users: [decided.user_id] }, { ...(approve ? msg.idApproved() : msg.idRejected(reason)), url: '/verify', tag: 'verification' })
     return reply.code(204).send()
   })
 }

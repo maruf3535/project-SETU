@@ -23,6 +23,7 @@ import {
   QrCode,
   ScanLine,
   ShoppingBag,
+  SlidersHorizontal,
   Sparkles,
   SquarePlus,
   Target,
@@ -37,6 +38,8 @@ import {
 } from 'lucide-react'
 
 export const ROLES = ['student', 'teacher', 'publisher', 'industry', 'government']
+// The project team's own area. Nobody can sign up for it, so it is not among the roles above.
+export const PORTAL_ROLES = [...ROLES, 'owner']
 
 // Each nav item: `path` under /<role>, `key` into nav.* / navShort.*, `tab` = shown in the phone tab bar (max 5)
 export const portals = {
@@ -102,7 +105,17 @@ export const portals = {
       { path: 'integrity', key: 'integrity', icon: ShieldAlert, tab: true },
       { path: 'courses', key: 'courseReview', icon: ListVideo },
       { path: 'insights', key: 'insights', icon: ChartColumn, tab: true },
-      { path: 'demo-kit', key: 'demoKit', icon: QrCode },
+    ],
+  },
+  owner: {
+    icon: SlidersHorizontal,
+    color: 'var(--primary)',
+    // Owner accounts are kept on the server and have no profile page
+    noProfile: true,
+    nav: [
+      { path: '', key: 'control', icon: SlidersHorizontal, tab: true },
+      { path: 'users', key: 'users', icon: Users, tab: true },
+      { path: 'demo-kit', key: 'demoKit', icon: QrCode, tab: true },
     ],
   },
 }
@@ -122,5 +135,6 @@ export const LIVE_PAGES = {
   teacher: ['classNotes'],
   publisher: [],
   industry: ['overview', 'challenges', 'postChallenge', 'talent'],
-  government: ['queue', 'ids', 'demoKit'],
+  government: ['queue', 'ids'],
+  owner: ['control', 'users', 'demoKit'],
 }

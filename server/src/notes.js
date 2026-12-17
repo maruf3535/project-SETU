@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import { ApiError } from './errors.js'
 import { ownFile } from './files.js'
+import { msg } from './messages.js'
 import { initialsOf } from './students.js'
 import { inTransaction } from './transaction.js'
 import { actorOf, requireUser } from './users.js'
@@ -45,7 +46,7 @@ export async function canReadNote(pool, file, user) {
   return Boolean(note)
 }
 
-export async function noteRoutes(app, { pool, changes }) {
+export async function noteRoutes(app, { pool, changes, push = { later: () => {} } }) {
   async function locked(db, id) {
     const [[note]] = await db.execute('SELECT * FROM notes WHERE id = ? FOR UPDATE', [id])
     if (!note) throw new ApiError(404, 'not_found', 'Not found')
@@ -72,6 +73,7 @@ export async function noteRoutes(app, { pool, changes }) {
     const id = `nt-${randomBytes(8).toString('hex')}`
     await pool.execute('INSERT INTO notes (id, author_id, user_id, content, file_id) VALUES (?, ?, ?, ?, ?)', [id, actorOf(user), user.id, JSON.stringify(content), file.id])
     changes.bump()
+    push.later({ role: 'government' }, { ...msg.noteSent(user.display_name, content.title), url: '/government', tag: id })
     return reply.code(201).send({ id })
   })
 
@@ -79,13 +81,16 @@ export async function noteRoutes(app, { pool, changes }) {
     await requireUser(pool, request, { roles: ['government'] })
     const { approve, note: reason = '' } = request.body
     if (!approve && !reason.trim()) throw new ApiError(400, 'reason_needed', 'Write what to change')
-    await inTransaction(pool, async (db) => {
+    const note = await inTransaction(pool, async (db) => {
       const note = await locked(db, request.params.id)
       if (note.status !== 'in_review') throw new ApiError(409, 'already_decided', 'This note is already decided')
       await db.execute('UPDATE notes SET status = ?, review_note = ? WHERE id = ?', [approve ? 'reviewed' : 'rejected', approve ? null : reason.trim(), note.id])
       if (approve) await addPoints(db, note.author_id, APPROVED_POINTS)
+      return note
     })
     changes.bump()
+    const to = note.user_id ? { users: [note.user_id] } : { actors: [note.author_id] }
+    push.later(to, { ...(approve ? msg.noteLive(note.content.title, APPROVED_POINTS) : msg.noteReturned(reason.trim())), url: `/${note.content.authorRole ?? 'student'}/notes`, tag: note.id })
     return reply.code(204).send()
   })
 

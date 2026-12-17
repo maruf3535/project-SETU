@@ -9,6 +9,7 @@ export default {
     publisher: 'Publisher',
     industry: 'Industry',
     government: 'Government review',
+    owner: 'Setu owner',
   },
   portalTitles: {
     student: 'Student portal',
@@ -16,6 +17,7 @@ export default {
     publisher: 'Publisher portal',
     industry: 'Industry portal',
     government: 'Review desk',
+    owner: 'Setu control',
   },
   nav: {
     home: 'Home',
@@ -42,6 +44,8 @@ export default {
     queue: 'Review queue',
     ids: 'ID verification',
     insights: 'Insights',
+    control: 'Control',
+    users: 'Accounts',
     demoKit: 'Demo kit',
     reviewCopies: 'Review copies',
     reviewers: 'Reviewers',
@@ -70,6 +74,8 @@ export default {
     queue: 'Queue',
     ids: 'IDs',
     insights: 'Insights',
+    control: 'Control',
+    users: 'Accounts',
     demoKit: 'Demo kit',
     reviewCopies: 'Reviews',
     reviewers: 'Reviewers',

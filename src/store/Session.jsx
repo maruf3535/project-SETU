@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api/client'
+import { pausePush } from '../api/push'
 
 // How often an open page asks whether anything changed. This is what makes an approval on the
 // government desk show up on the student's phone.
@@ -61,7 +62,11 @@ export function SessionProvider({ children }) {
       refresh,
       signUp: (body) => thenRefresh(api('POST', 'auth/register', body)),
       signIn: (email, password) => thenRefresh(api('POST', 'auth/login', { email, password })),
-      signOut: () => thenRefresh(api('POST', 'auth/logout')),
+      signOut: async () => {
+        // Signing out goes on even when the notifications cannot be reached
+        await Promise.race([pausePush().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 3000))])
+        return thenRefresh(api('POST', 'auth/logout'))
+      },
       // A change on the server, followed by the new state
       send: (method, path, body) => thenRefresh(api(method, path, body)),
     }

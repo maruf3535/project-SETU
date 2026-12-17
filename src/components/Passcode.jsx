@@ -1,6 +1,7 @@
 import { KeyRound, ShieldCheck, Sparkles, X } from 'lucide-react'
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n/I18nProvider'
+import { useSession } from '../store/Session'
 
 const LENGTH = 6
 const MAX_TRIES = 3
@@ -139,13 +140,17 @@ function PasscodeDialog({ request, onDone }) {
 
 export function PasscodeProvider({ children }) {
   const [request, setRequest] = useState(null)
+  // The owners switch the popup on and off for everyone; while it is off, actions go straight through
+  const needed = useSession().shared?.settings?.passcode === true
 
   const confirm = useCallback(
     (action) =>
-      new Promise((resolve) => {
-        setRequest({ action, resolve, id: Date.now() })
-      }),
-    [],
+      needed
+        ? new Promise((resolve) => {
+            setRequest({ action, resolve, id: Date.now() })
+          })
+        : Promise.resolve(true),
+    [needed],
   )
 
   function done(ok) {

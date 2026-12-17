@@ -38,7 +38,7 @@ export async function studentRoutes(app, { pool, changes }) {
 
 // Profile text others may see. Contact details only when the person chose to show them.
 export async function listProfiles(pool) {
-  const [rows] = await pool.query("SELECT * FROM users WHERE status = 'verified' ORDER BY id")
+  const [rows] = await pool.query("SELECT * FROM users WHERE status = 'verified' AND role <> 'owner' ORDER BY id")
   const profiles = {}
   const people = []
   const hidden = new Set()

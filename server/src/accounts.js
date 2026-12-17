@@ -1,5 +1,6 @@
 // Team accounts, run on the server:
 //   npm run accounts -- create-team               one account per sample identity, plus spares; prints the passwords once
+//   npm run accounts -- create-owners             owner1..owner4@setu.demo, the project team's control logins
 //   npm run accounts -- create <identity> <email> another login for a sample identity, for example a friend
 //   npm run accounts -- reset-password <email>
 //   npm run accounts -- list
@@ -27,6 +28,23 @@ export async function createTeamAccount(db, persona, email) {
   return result.affectedRows ? password : null
 }
 
+// The project team's control logins (owner1..owner4@setu.demo). Returns the password, or null if it exists.
+export async function createOwner(db, email, name) {
+  const password = newPassword()
+  const [result] = await db.execute(
+    `INSERT IGNORE INTO users (email, password_hash, role, status, display_name, details, is_team, verified_by, verified_at)
+     VALUES (?, ?, 'owner', 'verified', ?, ?, 1, 'Setu team', UTC_TIMESTAMP())`,
+    [email.toLowerCase(), await hashPassword(password), name, JSON.stringify({ name, office: 'Setu project team' })],
+  )
+  return result.affectedRows ? password : null
+}
+
+export async function createOwners(db, count = 4) {
+  const made = []
+  for (let i = 1; i <= count; i++) made.push({ email: `owner${i}@setu.demo`, role: 'owner', password: await createOwner(db, `owner${i}@setu.demo`, `Setu owner ${i}`) })
+  return made
+}
+
 export async function createTeam(db) {
   const wanted = [...Object.entries(PERSONAS).map(([persona, { email }]) => [persona, email]), ...Object.entries(SPARES)]
   const created = []
@@ -47,10 +65,11 @@ async function main([command, ...args]) {
   const db = await mysql.createConnection(config.db)
   try {
     if (command === 'create-team') console.table((await createTeam(db)).map((a) => ({ ...a, password: a.password ?? '(already exists, unchanged)' })))
+    else if (command === 'create-owners') console.table((await createOwners(db)).map((a) => ({ ...a, password: a.password ?? '(already exists, unchanged)' })))
     else if (command === 'create' && args.length === 2) console.log((await createTeamAccount(db, ...args)) ?? 'This email already has an account')
     else if (command === 'reset-password' && args.length === 1) console.log(await resetPassword(db, args[0]))
     else if (command === 'list') console.table((await db.query('SELECT id, email, role, status, display_name, persona, is_team FROM users ORDER BY id'))[0])
-    else throw new Error('Use: create-team | create <identity> <email> | reset-password <email> | list')
+    else throw new Error('Use: create-team | create-owners | create <identity> <email> | reset-password <email> | list')
   } finally {
     await db.end()
   }

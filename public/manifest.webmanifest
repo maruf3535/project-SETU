@@ -1,0 +1,14 @@
+{
+  "name": "Setu",
+  "short_name": "Setu",
+  "description": "One platform from learning to real opportunity",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#16363d",
+  "theme_color": "#16363d",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "logo-mark.png", "sizes": "256x256", "type": "image/png" }
+  ]
+}

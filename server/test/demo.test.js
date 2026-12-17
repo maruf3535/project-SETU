@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { as, call, ctx, post, setUpTestApp, state, upload, verified } from './helpers.js'
+import { as, call, ctx, owner, post, setUpTestApp, state, upload, verified } from './helpers.js'
 
 setUpTestApp()
 
 test('reset clears what visitors did and keeps the team', async () => {
-  const [gov, org] = [await as('gov-dhaka'), await as('agrosense')]
+  const [gov, org] = [await owner(), await as('agrosense')]
   const before = await state(org)
   const visitor = await verified('student', { name: 'Arif Hossain', level: 'university', institution: 'University of Dhaka' })
   const file = (await upload(visitor.cookies, 'note', Buffer.from('%PDF-1.4'))).json()
@@ -22,10 +22,10 @@ test('reset clears what visitors did and keeps the team', async () => {
   assert.equal(n, 0)
 })
 
-test('only a team reviewer can reset or see the cards', async () => {
-  const [org, gov] = [await as('agrosense'), await as('gov-dhaka')]
+test('only an owner can reset or see the cards, not even the team government desk', async () => {
+  const [org, desk, gov] = [await as('agrosense'), await as('gov-dhaka'), await owner()]
   const reviewer = await verified('government', { name: 'R', office: 'O', employeeId: 'G-1' })
-  for (const cookies of [org, reviewer.cookies]) {
+  for (const cookies of [org, desk, reviewer.cookies]) {
     assert.equal((await post('demo/reset', cookies, { confirm: 'RESET' })).statusCode, 403)
     assert.equal((await call('GET', 'demo/cards', { cookies })).statusCode, 403)
   }

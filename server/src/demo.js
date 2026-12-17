@@ -9,14 +9,10 @@ export async function currentRun(pool) {
   return run
 }
 
-// Tools for the people presenting: a team account on the government desk
-async function requirePresenter(pool, request) {
-  const user = await requireUser(pool, request, { roles: ['government'] })
-  if (!user.is_team) throw new ApiError(403, 'wrong_role', 'Only for the Setu team')
-  return user
-}
+// Tools for the people presenting: the project owners
+const requirePresenter = (pool, request) => requireUser(pool, request, { roles: ['owner'] })
 
-export async function demoRoutes(app, { pool, changes }) {
+export async function demoRoutes(app, { pool, changes, storage }) {
   app.get('/demo/cards', async (request) => {
     await requirePresenter(pool, request)
     const [rows] = await pool.query("SELECT DISTINCT id_number FROM verifications WHERE status = 'approved'")
@@ -29,17 +25,21 @@ export async function demoRoutes(app, { pool, changes }) {
   const body = { type: 'object', required: ['confirm'], properties: { confirm: { const: 'RESET' } } }
   app.post('/demo/reset', { schema: { body } }, async (request, reply) => {
     const user = await requirePresenter(pool, request)
-    await inTransaction(pool, async (db) => {
+    const uploads = await inTransaction(pool, async (db) => {
       // Held until the end, so two resets cannot run into each other
       await db.execute('INSERT INTO demo_runs (reset_by) VALUES (?)', [user.id])
       await db.query('SELECT id FROM users FOR UPDATE')
       await clearSample(db)
       await db.query('DELETE FROM verifications')
+      const [files] = await db.query('SELECT id FROM files FOR UPDATE')
       await db.query('DELETE FROM files')
-      await db.query('DELETE FROM users WHERE is_team = 0')
+      await db.query("DELETE FROM users WHERE is_team = 0 AND role <> 'owner'")
       await db.query('UPDATE users SET profile = NULL')
       await seedSample(db)
+      return files.map((f) => f.id)
     })
+    // Only after the reset is saved: a failed reset must not lose files
+    await storage.remove(uploads)
     request.log.info({ by: user.id }, 'demo reset')
     changes.bump()
     return reply.code(204).send()

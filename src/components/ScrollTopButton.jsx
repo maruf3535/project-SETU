@@ -1,7 +1,7 @@
 import { ArrowUp } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { ROLES } from '../data/portals'
+import { PORTAL_ROLES } from '../data/portals'
 import { useI18n } from '../i18n/I18nProvider'
 
 // Appears after the reader has scrolled a screen's worth; inside portals it clears the phone tab bar
@@ -9,7 +9,7 @@ export default function ScrollTopButton() {
   const { t } = useI18n()
   const { pathname } = useLocation()
   const [visible, setVisible] = useState(false)
-  const inPortal = ROLES.some((role) => pathname === `/${role}` || pathname.startsWith(`/${role}/`))
+  const inPortal = PORTAL_ROLES.some((role) => pathname === `/${role}` || pathname.startsWith(`/${role}/`))
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 480)

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { fileUrl, uploadFile } from '../../api/client'
 import { shrinkPhoto } from '../../api/shrinkPhoto'
+import PushSwitch from '../../components/PushSwitch'
 import { SessionWait } from '../../components/RequireRole'
 import { useI18n } from '../../i18n/I18nProvider'
 import { useSession } from '../../store/Session'
@@ -85,6 +86,8 @@ export default function Verify() {
           </div>
         </div>
       )}
+
+      {waiting && <PushSwitch prominent />}
 
       <section aria-live="polite" className="mt-5 rounded-2xl border border-line bg-surface p-5">
         <h2 className="text-xs font-semibold tracking-[0.14em] text-ink-2 uppercase">{t('onboarding.verify.statusTitle')}</h2>
